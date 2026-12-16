@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru">
   <head>
+    <meta name="robots" content="noindex, nofollow" />
     <meta charset="utf-8" />
-  <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Вакансии в ТЦ «Вишневый», Зеленоградск — работа в ТЦ и у арендаторов</title>
     <meta
@@ -20,6 +20,7 @@
       content="Вакансии управляющей компании ТЦ «Вишневый» и магазинов на территории в Зеленоградске. Фильтры, отклик на сайте."
     />
     <meta property="og:locale" content="ru_RU" />
+    <link rel="stylesheet" href="../common/nav.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -27,15 +28,20 @@
 
     <header class="site-header">
       <div class="site-header__inner">
-        <a class="site-header__logo" href="#" title="Главная [ссылка будет]">
+        <button type="button" class="mg-burger site-burger" aria-expanded="false" aria-controls="site-main-nav" aria-label="Открыть меню">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+        <a class="site-header__logo" href="../">
           <img src="assets/logo-tekushchiy.png" width="180" height="36" alt="ТЦ Вишневый, Зеленоградск" />
         </a>
-        <nav class="site-nav" aria-label="Основное меню">
-          <a href="#" title="[ссылка будет]">Главная</a>
-          <a href="#" title="[ссылка будет]">Аренда</a>
-          <a href="#" title="[ссылка будет]">Карта ТЦ</a>
-          <a href="index.html" aria-current="page">Вакансии</a>
-          <a href="#" title="[ссылка будет]">Контакты</a>
+        <nav class="site-nav" id="site-main-nav" aria-label="Основное меню">
+          <a href="../">Главная</a>
+          <a href="../karta/">Схема ТЦ</a>
+          <a href="../magaziny/">Магазины</a>
+          <a href="../arenda/">Арендаторам</a>
+          <a href="../proezd/karta/">Как доехать</a>
+          <a href="./" aria-current="page">Вакансии</a>
+          <a href="../pravila/">Правила для арендаторов</a>
         </nav>
       </div>
     </header>
@@ -44,7 +50,7 @@
 
     <main id="main" class="page-main">
       <nav class="breadcrumbs" aria-label="Хлебные крошки">
-        <a href="#">Главная</a>
+        <a href="../">Главная</a>
         <span aria-hidden="true"> / </span>
         <span aria-current="page">Вакансии</span>
       </nav>
@@ -253,15 +259,15 @@
         <strong>Ещё на сайте</strong>
         <ul>
           <li>
-            <a href="#">Аренда торговых площадей</a>
+            <a href="../arenda/">Аренда торговых площадей</a>
             <span class="stub-note">[ссылка будет]</span>
           </li>
           <li>
-            <a href="#">Карта ТЦ</a>
+            <a href="../karta/">Схема ТЦ</a>
             <span class="stub-note">[ссылка будет]</span>
           </li>
           <li>
-            <a href="#">Контакты ТЦ</a>
+            <span>Контакты ТЦ</span>
             <span class="stub-note">[ссылка будет]</span>
           </li>
         </ul>
@@ -270,6 +276,15 @@
 
     <footer class="site-footer">
       <div class="site-footer__inner">
+        <nav class="site-footer__nav" aria-label="Разделы сайта">
+          <a href="../">Главная</a>
+          <a href="../karta/">Схема ТЦ</a>
+          <a href="../magaziny/">Магазины</a>
+          <a href="../arenda/">Арендаторам</a>
+          <a href="../proezd/karta/">Как доехать</a>
+          <a href="./" aria-current="page">Вакансии</a>
+          <a href="../pravila/">Правила для арендаторов</a>
+        </nav>
         <p>ТЦ «Вишневый», г. Зеленоградск, ул. Волонтёров, 2а</p>
         <p>
           Телефон:
@@ -279,7 +294,7 @@
           <span class="stub-note">[заглушка, нужно уточнить]</span>
         </p>
         <p>
-          <a href="#">Политика обработки персональных данных</a>
+          <a href="../politika-pdn/">Политика обработки персональных данных</a>
           <span class="stub-note">[ссылка будет]</span>
         </p>
         <p>© Черновик сайта, 2026. Не для публикации без согласования владельца.</p>
@@ -370,7 +385,7 @@
                 Я даю согласие [нужно уточнить: полное наименование оператора] (ИНН [нужно уточнить]) на обработку
                 моих персональных данных, указанных в форме и в прикреплённом резюме (при наличии), в целях
                 рассмотрения отклика на вакансию и связи со мной по вопросам трудоустройства. Ознакомлен(а) с
-                <a href="#" target="_blank" rel="noopener">Политикой обработки персональных данных</a>.
+                <a href="../politika-pdn/" target="_blank" rel="noopener">Политикой обработки персональных данных</a>.
                 <span class="consent-note">[нужно уточнить: URL политики]. Текст согласования уточняется.</span>
               </span>
             </label>
@@ -393,7 +408,7 @@
             <p><strong>Куда писать:</strong> [нужно уточнить: e-mail или адрес для обращений по ПДн оператора].</p>
             <p>
               Подробности — в
-              <a href="#" target="_blank" rel="noopener">политике обработки персональных данных</a>.
+              <a href="../politika-pdn/" target="_blank" rel="noopener">политике обработки персональных данных</a>.
             </p>
           </div>
           <button type="submit" class="btn btn--primary" id="apply-submit" disabled>Отправить отклик</button>
@@ -423,6 +438,7 @@
       }
     </style>
 
+    <script src="../common/nav.js"></script>
     <script src="app.js" defer></script>
   </body>
 </html>

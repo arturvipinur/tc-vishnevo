@@ -5,12 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>ТЦ «Вишневый» — предпросмотр сайта</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=PT+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="magaziny/magaziny.css">
+  <link rel="stylesheet" href="common/nav.css">
   <style>
     *{box-sizing:border-box}
     body{margin:0;min-height:100vh;font-family:"PT Sans",Arial,sans-serif;background:#faf7f5;color:#2b2b2b;display:flex;flex-direction:column}
-    header{padding:36px 20px 8px;text-align:center}
-    header img{width:200px;height:auto}
-    h1{font-size:28px;margin:18px 0 4px;color:#C4144A}
+    .home-hero{padding:12px 20px 0;text-align:center}
+    .home-hero h1{font-size:28px;margin:12px 0 4px;color:#C4144A}
     .sub{margin:0;color:#666;font-size:15px}
     main{flex:1;width:100%;max-width:480px;margin:0 auto;padding:28px 20px 24px;display:flex;flex-direction:column;gap:18px;justify-content:center}
     a.big{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:120px;border-radius:18px;text-decoration:none;font-size:28px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.10)}
@@ -19,21 +22,53 @@
     a.outline{background:#fff;color:#C4144A;border:3px solid #C4144A}
     .more{text-align:center;margin-top:6px}
     .more a{color:#666;font-size:15px}
-    footer{text-align:center;color:#888;font-size:13px;padding:0 20px 26px}
   </style>
 </head>
 <body>
-  <header>
-    <img src="karta/img/logo-tekushchiy.png" alt="ТЦ Вишневый">
+  <header class="mg-head">
+    <button type="button" class="mg-burger" aria-expanded="false" aria-controls="mg-site-nav" aria-label="Открыть меню">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <a href="./" class="mg-logo" aria-label="На главную сайта ТЦ"><img src="karta/img/logo-tekushchiy.png" alt="ТЦ Вишневый" width="120" height="27"></a>
+    <span class="mg-head__title">ТЦ «Вишневый»</span>
+    <span class="mg-head__addr">г. Зеленоградск, ул. Волонтёров, 2а</span>
+    <nav class="mg-head__nav" id="mg-site-nav" aria-label="Разделы сайта">
+      <a href="./" aria-current="page">Главная</a>
+      <a href="karta/">Схема ТЦ</a>
+      <a href="magaziny/">Магазины</a>
+      <a href="arenda/">Арендаторам</a>
+      <a href="proezd/karta/">Как доехать</a>
+      <a href="vakansii/">Вакансии</a>
+      <a href="pravila/">Правила для арендаторов</a>
+    </nav>
+  </header>
+  <div class="home-hero">
     <h1>ТЦ «Вишневый»</h1>
     <p class="sub">г. Зеленоградск, ул. Волонтёров, 2а · предпросмотр, не запуск</p>
-  </header>
+  </div>
   <main>
     <a class="big cherry" href="karta/">Карта ТЦ<small>1 этаж и павильоны</small></a>
     <a class="big outline" href="magaziny/">Магазины<small>Список помещений и страницы магазинов</small></a>
+    <a class="big outline" href="proezd/karta/">Как доехать<small>Маршруты на машине до ТЦ</small></a>
     <a class="big outline" href="arenda/">Арендаторам<small>Помещения, киоски, вендинг и заявка</small></a>
     <p class="more"><a href="vakansii/">Вакансии</a> · <a href="pravila/">Правила для арендаторов</a></p>
   </main>
-  <footer>Черновик для просмотра. Контакты на страницах пока заглушки.</footer>
+    <footer class="mg-foot">
+    <div class="mg-foot__in">
+      <span>ТЦ «Вишневый», г. Зеленоградск, ул. Волонтёров, 2а</span>
+          <nav class="mg-foot__nav" aria-label="Разделы сайта">
+          <a href="./" aria-current="page">Главная</a>
+          <a href="karta/">Схема ТЦ</a>
+          <a href="magaziny/">Магазины</a>
+          <a href="arenda/">Арендаторам</a>
+          <a href="proezd/karta/">Как доехать</a>
+          <a href="vakansii/">Вакансии</a>
+          <a href="pravila/">Правила для арендаторов</a>
+    </nav>
+      <span>Телефон: 8 (4012) 00-00-00 · Почта: mail@почта.рф</span>
+      <a href="politika-pdn/">Политика обработки персональных данных</a>
+    </div>
+  </footer>
+  <script src="common/nav.js"></script>
 </body>
 </html>

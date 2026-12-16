@@ -1,0 +1,116 @@
+/* Общее мобильное меню для mg-head и site-header (задача 69). karta/ не подключает этот файл. */
+.mg-burger{
+  display:none;
+  flex:none;
+  width:44px;height:44px;
+  padding:0;margin:0 -4px 0 0;
+  border:0;background:transparent;color:#fff;
+  cursor:pointer;
+  align-items:center;justify-content:center;
+}
+.mg-burger span{
+  display:block;width:22px;height:2px;background:currentColor;margin:4px 0;border-radius:1px;
+  transition:transform .2s,opacity .2s;
+}
+.mg-head.is-nav-open .mg-burger span:nth-child(1),
+.site-header.is-nav-open .mg-burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.mg-head.is-nav-open .mg-burger span:nth-child(2),
+.site-header.is-nav-open .mg-burger span:nth-child(2){opacity:0}
+.mg-head.is-nav-open .mg-burger span:nth-child(3),
+.site-header.is-nav-open .mg-burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+.mg-foot__nav{
+  display:flex;flex-wrap:wrap;gap:6px 18px;width:100%;
+}
+.mg-foot__nav a{color:#fff;text-decoration:none;font-size:13px}
+.mg-foot__nav a:hover{text-decoration:underline}
+.mg-foot__nav a[aria-current]{color:#FFD54F}
+
+@media (max-width:900px){
+  .mg-burger{display:inline-flex}
+  .mg-head{
+    position:sticky;
+    top:0;
+    z-index:500;
+    flex-wrap:wrap;
+    height:auto;
+    min-height:56px;
+    padding-bottom:0;
+  }
+  .mg-head__title{order:3;flex:1 1 auto}
+  .mg-head__addr{order:4;display:none}
+  .mg-head__nav{
+    order:10;
+    flex:none;
+    display:none;
+    flex-direction:column;
+    gap:0;
+    margin:0;
+    padding:8px 14px 14px;
+    background:#16202e;
+    border-top:1px solid rgba(255,255,255,.08);
+    font-size:15px;
+    position:absolute;
+    left:0;
+    right:0;
+    top:100%;
+    z-index:501;
+    box-shadow:0 10px 28px rgba(15,22,33,.35);
+  }
+  .mg-head.is-nav-open .mg-head__nav{display:flex}
+  .mg-head__nav a{
+    padding:12px 4px;
+    border-bottom:1px solid transparent;
+  }
+  .mg-head__nav a[data-hide-mob]{display:block}
+
+  /* Вакансии: шапка site-header */
+  .site-header .site-burger{
+    display:inline-flex;
+    margin-left:auto;
+    order:2;
+  }
+  .site-header{
+    position:sticky;
+    top:0;
+    z-index:500;
+  }
+  .site-header__inner{
+    position:relative;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .site-header__logo{order:1}
+  .site-header .site-nav{
+    order:10;
+    flex:none;
+    width:100%;
+    display:none;
+    flex-direction:column;
+    gap:0;
+    overflow:visible;
+    margin:0 -16px;
+    padding:8px 16px 14px;
+    background:#1a2433;
+    border-top:1px solid rgba(255,255,255,.08);
+    position:absolute;
+    left:0;
+    right:0;
+    top:100%;
+    z-index:501;
+    box-shadow:0 10px 28px rgba(15,22,33,.35);
+  }
+  .site-header.is-nav-open .site-nav{display:flex}
+  .site-header .site-nav a{
+    white-space:normal;
+    width:100%;
+    border-radius:0;
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+}
+
+body.mg-nav-open main,
+body.mg-nav-open .page-main{
+  position:relative;
+  z-index:0;
+}
