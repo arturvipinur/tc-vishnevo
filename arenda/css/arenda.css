@@ -1257,3 +1257,51 @@ a:hover {
   outline: 2px solid var(--v-color-hex-blue);
   outline-offset: 2px;
 }
+
+/* Заявка, тип «Вендинг и банкоматы»: скрытые блоки и раздел «Требования к размещению» */
+.arenda-form-section[hidden],
+.arenda-field[hidden],
+.arenda-field__hint[hidden] {
+  display: none !important;
+}
+
+.arenda-field__caption {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.arenda-check-list label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 400;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.arenda-check-list input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--v-color-hex-blue);
+}
+
+.arenda-dims {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.arenda-dims label {
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+  .arenda-dims {
+    grid-template-columns: 1fr 1fr;
+  }
+}

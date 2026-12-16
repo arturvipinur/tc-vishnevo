@@ -219,7 +219,7 @@
                   <option value="gt10">более 10 лет</option>
                 </select>
               </div>
-              <div class="arenda-field arenda-field--full">
+              <div class="arenda-field arenda-field--full" id="area-range-block">
                 <label>Размер торговой площади, м² *</label>
                 <div class="arenda-area-row">
                   <div class="arenda-field">
@@ -235,6 +235,10 @@
                     <input type="number" id="area_optimal" name="area_optimal" min="0" step="1" />
                   </div>
                 </div>
+              </div>
+              <div class="arenda-field" id="area-needed-block" hidden>
+                <label for="area_needed">Необходимая площадь, м² *</label>
+                <input type="number" id="area_needed" name="area_needed" min="0" step="any" disabled />
               </div>
               <div class="arenda-field arenda-field--full">
                 <label for="presentation_file">Файл презентации о компании</label>
@@ -254,6 +258,114 @@
                   Прикрепляя файл, вы подтверждаете правомерность передачи содержащихся в нём данных и отсутствие
                   нарушения прав третьих лиц.
                 </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="arenda-form-section" id="vending-requirements" aria-labelledby="sec-vending-req" hidden>
+            <h2 id="sec-vending-req">Требования к размещению</h2>
+            <p class="arenda-field__hint">Необязательно. Укажите, что нужно вашему аппарату или банкомату, чтобы мы подобрали подходящее место.</p>
+            <div class="arenda-form-grid">
+              <div class="arenda-field">
+                <label for="req_power_kw">Электропитание: мощность, кВт</label>
+                <input type="number" id="req_power_kw" name="req_power_kw" min="0" step="0.1" disabled />
+              </div>
+              <div class="arenda-field">
+                <span class="arenda-field__caption" id="req-power-caption">Электропитание: подключение</span>
+                <div class="arenda-check-list" role="group" aria-labelledby="req-power-caption">
+                  <label><input type="checkbox" id="req_power_grounded" name="req_power_grounded" value="1" disabled /> Розетка 220 В с заземлением</label>
+                  <label><input type="checkbox" id="req_power_dedicated" name="req_power_dedicated" value="1" disabled /> Нужна отдельная линия</label>
+                </div>
+              </div>
+              <div class="arenda-field">
+                <label for="req_internet">Интернет</label>
+                <select id="req_internet" name="req_internet" disabled>
+                  <option value="">Не указано</option>
+                  <option value="own_sim">Свой, через сим-карту</option>
+                  <option value="mall_wifi">Нужен Wi‑Fi от ТЦ</option>
+                  <option value="mall_wired">Нужен проводной интернет от ТЦ</option>
+                  <option value="none">Не требуется</option>
+                </select>
+              </div>
+              <div class="arenda-field">
+                <span class="arenda-field__caption" id="req-security-caption">Охрана и видеонаблюдение</span>
+                <div class="arenda-check-list" role="group" aria-labelledby="req-security-caption">
+                  <label><input type="checkbox" id="req_cctv" name="req_cctv" value="1" disabled /> Видеонаблюдение места установки</label>
+                  <label><input type="checkbox" id="req_alarm" name="req_alarm" value="1" disabled /> Охранно-тревожная сигнализация</label>
+                  <label><input type="checkbox" id="req_guard" name="req_guard" value="1" disabled /> Охрана объекта</label>
+                </div>
+              </div>
+              <div class="arenda-field">
+                <label for="req_service_time">Доступ для обслуживания и инкассации: удобное время</label>
+                <input type="text" id="req_service_time" name="req_service_time" placeholder="Например: с 8:00 до 10:00" disabled />
+              </div>
+              <div class="arenda-field">
+                <label for="req_access_247">Нужен ли круглосуточный доступ</label>
+                <select id="req_access_247" name="req_access_247" disabled>
+                  <option value="">Не указано</option>
+                  <option value="yes">Да</option>
+                  <option value="no">Нет</option>
+                </select>
+              </div>
+              <div class="arenda-field arenda-field--full">
+                <span class="arenda-field__caption" id="req-dims-caption">Габариты аппарата</span>
+                <div class="arenda-dims" role="group" aria-labelledby="req-dims-caption">
+                  <div class="arenda-field">
+                    <label for="req_width">ширина, см</label>
+                    <input type="number" id="req_width" name="req_width" min="0" step="1" disabled />
+                  </div>
+                  <div class="arenda-field">
+                    <label for="req_depth">глубина, см</label>
+                    <input type="number" id="req_depth" name="req_depth" min="0" step="1" disabled />
+                  </div>
+                  <div class="arenda-field">
+                    <label for="req_height">высота, см</label>
+                    <input type="number" id="req_height" name="req_height" min="0" step="1" disabled />
+                  </div>
+                  <div class="arenda-field">
+                    <label for="req_weight">вес, кг</label>
+                    <input type="number" id="req_weight" name="req_weight" min="0" step="1" disabled />
+                  </div>
+                </div>
+              </div>
+              <div class="arenda-field">
+                <span class="arenda-field__caption" id="req-mount-caption">Крепление</span>
+                <div class="arenda-check-list" role="group" aria-labelledby="req-mount-caption">
+                  <label><input type="checkbox" id="req_anchor" name="req_anchor" value="1" disabled /> Крепление к полу анкерами</label>
+                </div>
+              </div>
+              <div class="arenda-field">
+                <label for="req_temperature">Температура и вентиляция в месте установки</label>
+                <input type="text" id="req_temperature" name="req_temperature" placeholder="Например: отапливаемое помещение, без прямого солнца" disabled />
+              </div>
+              <div class="arenda-field">
+                <label for="req_water">Водоснабжение</label>
+                <select id="req_water" name="req_water" disabled>
+                  <option value="">Не указано</option>
+                  <option value="no">Не нужно</option>
+                  <option value="tank">Свой бак или бутыль</option>
+                  <option value="plumbing">Нужно подключение к водопроводу</option>
+                </select>
+              </div>
+              <div class="arenda-field">
+                <label for="req_drain">Слив</label>
+                <select id="req_drain" name="req_drain" disabled>
+                  <option value="">Не указано</option>
+                  <option value="no">Не нужен</option>
+                  <option value="yes">Нужен слив</option>
+                </select>
+              </div>
+              <div class="arenda-field">
+                <label for="req_place">Желаемое место размещения</label>
+                <input type="text" id="req_place" name="req_place" placeholder="Например: у входа, в проходной зоне" disabled />
+              </div>
+              <div class="arenda-field">
+                <label for="req_branding">Брендирование / вывеска</label>
+                <input type="text" id="req_branding" name="req_branding" disabled />
+              </div>
+              <div class="arenda-field arenda-field--full">
+                <label for="req_other">Что ещё вам нужно и как вы видите размещение</label>
+                <textarea id="req_other" name="req_other" rows="4" disabled></textarea>
               </div>
             </div>
           </section>
@@ -287,6 +399,7 @@
               </div>
               <div class="arenda-field arenda-field--full">
                 <label for="photo_places">Фото действующих торговых мест</label>
+                <p class="arenda-field__hint" id="photo-vending-hint" hidden>Чтобы мы видели, как выглядит аппарат.</p>
                 <div class="arenda-file-row">
                   <input
                     type="file"

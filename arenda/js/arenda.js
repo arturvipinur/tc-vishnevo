@@ -150,6 +150,52 @@
     }
   }
 
+  function applyVendingFields(form, tip) {
+    var isVending = tip === "vending";
+
+    var storesLabel = qs('label[for="stores_count"]', form);
+    if (storesLabel) {
+      storesLabel.textContent = isVending
+        ? "Количество установленных банкоматов / вендинговых аппаратов"
+        : "Количество открытых магазинов";
+    }
+
+    var rangeBlock = qs("#area-range-block", form);
+    var neededBlock = qs("#area-needed-block", form);
+    if (rangeBlock) rangeBlock.hidden = isVending;
+    if (neededBlock) neededBlock.hidden = !isVending;
+    ["#area_from", "#area_to"].forEach(function (sel) {
+      var el = qs(sel, form);
+      if (!el) return;
+      el.disabled = isVending;
+      el.required = !isVending;
+    });
+    var areaOpt = qs("#area_optimal", form);
+    if (areaOpt) areaOpt.disabled = isVending;
+    var areaNeeded = qs("#area_needed", form);
+    if (areaNeeded) {
+      areaNeeded.disabled = !isVending;
+      areaNeeded.required = isVending;
+    }
+
+    var photoLabel = qs('label[for="photo_places"]', form);
+    if (photoLabel) {
+      photoLabel.textContent = isVending
+        ? "Фото вендингового аппарата / банкомата"
+        : "Фото действующих торговых мест";
+    }
+    var photoHint = qs("#photo-vending-hint", form);
+    if (photoHint) photoHint.hidden = !isVending;
+
+    var reqSection = qs("#vending-requirements", form);
+    if (reqSection) {
+      reqSection.hidden = !isVending;
+      qsa("input, select, textarea", reqSection).forEach(function (el) {
+        el.disabled = !isVending;
+      });
+    }
+  }
+
   function initRentForm() {
     var form = qs("#arenda-rent-form");
     if (!form) return;
@@ -161,10 +207,12 @@
       tipSelect.value = tip;
     }
     setTipSubtitle(tipSelect ? tipSelect.value : tip);
+    applyVendingFields(form, tipSelect ? tipSelect.value : tip);
 
     if (tipSelect) {
       tipSelect.addEventListener("change", function () {
         setTipSubtitle(tipSelect.value);
+        applyVendingFields(form, tipSelect.value);
       });
     }
 
@@ -214,7 +262,8 @@
         return;
       }
 
-      var areaFrom = parseFloat(qs("#area_from", form).value, 10);
+      var isVendingNow = tipSelect && tipSelect.value === "vending";
+      var areaFrom = isVendingNow ? NaN : parseFloat(qs("#area_from", form).value, 10);
       var areaTo = parseFloat(qs("#area_to", form).value, 10);
       if (!isNaN(areaFrom) && !isNaN(areaTo) && areaFrom > areaTo) {
         showFieldError(qs("#area_to", form).closest(".arenda-field"), "Значение «от» не может быть больше значения «до».");
