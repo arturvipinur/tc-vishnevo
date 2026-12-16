@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Карта ТЦ «Вишневый»</title>
+  <link rel="stylesheet" href="karta.css">
+</head>
+<body>
+<div id="karta-app" class="kt-app">
+  <header class="kt-top">
+    <a href="../" class="kt-logo" aria-label="На главную сайта ТЦ"><img src="img/logo-tekushchiy.png" alt="ТЦ Вишневый" width="120" height="27"></a>
+    <span class="kt-addr">г. Зеленоградск, ул. Волонтёров, 2а</span>
+  </header>
+
+  <nav class="kt-toolbar" aria-label="Карта">
+    <button type="button" class="kt-tool" data-open="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Поиск</span></button>
+    <button type="button" class="kt-tool" data-open="shops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span>Магазины</span></button>
+    <button type="button" class="kt-tool" data-open="categories"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></svg><span>Категории</span></button>
+  </nav>
+
+  <div class="kt-floors" role="tablist" aria-label="Этаж">
+    <button type="button" role="tab" class="kt-floor" data-floor="1" aria-selected="true">1 этаж</button>
+    <button type="button" role="tab" class="kt-floor" data-floor="p" aria-selected="false">Павильоны</button>
+  </div>
+
+  <div id="kt-viewport" class="kt-viewport" tabindex="0" aria-label="Схема: перетаскивайте, приближайте колёсиком или двумя пальцами, поворачивайте">
+    <div id="kt-stage" class="kt-stage"></div>
+  </div>
+
+  <div class="kt-legend" aria-label="Легенда">
+    <span><i class="sw sw-free"></i>Свободно</span>
+    <span><i class="sw sw-occupied"></i>Занято</span>
+    <span><i class="sw sw-unknown"></i>Уточняется</span>
+  </div>
+
+  <div class="kt-controls">
+    <button type="button" id="kt-zoom-in" aria-label="Приблизить">+</button>
+    <button type="button" id="kt-zoom-out" aria-label="Отдалить">−</button>
+    <button type="button" id="kt-rotate" aria-label="Повернуть на 90°" title="Повернуть на 90°">↻</button>
+    <button type="button" id="kt-north" aria-label="Север: вернуть поворот и масштаб" title="Север / сброс"><span id="kt-north-arrow" class="kt-north-arrow">▲</span><small>С</small></button>
+  </div>
+
+  <aside id="kt-panel" class="kt-panel" role="dialog" aria-labelledby="kt-p-title" hidden>
+    <div class="kt-panel__grip" aria-hidden="true"></div>
+    <button type="button" id="kt-panel-close" class="kt-panel__close" aria-label="Закрыть">×</button>
+    <p id="kt-p-kind" class="kt-panel__kind"></p>
+    <h2 id="kt-p-title" class="kt-panel__title"></h2>
+    <p id="kt-p-tenant" class="kt-panel__tenant" hidden></p>
+    <dl class="kt-panel__facts">
+      <div><dt>Этаж</dt><dd id="kt-p-floor"></dd></div>
+      <div><dt>Площадь</dt><dd id="kt-p-area"></dd></div>
+      <div><dt>Статус</dt><dd><span id="kt-p-status" class="kt-status"></span></dd></div>
+    </dl>
+    <a id="kt-p-rent" class="kt-btn" href="../arenda/zayavka/?tip=pomeshcheniya" hidden>Арендовать</a>
+    <p id="kt-p-note" class="kt-panel__note" hidden></p>
+  </aside>
+
+  <div id="kt-overlay" class="kt-overlay" hidden>
+    <div class="kt-overlay__bg" data-close></div>
+    <section class="kt-overlay__box" role="dialog" aria-labelledby="kt-o-title">
+      <header><h2 id="kt-o-title"></h2><button type="button" class="kt-overlay__x" data-close aria-label="Закрыть">×</button></header>
+      <input id="kt-o-q" type="search" placeholder="Номер помещения, например 152" autocomplete="off">
+      <div id="kt-o-chips" class="kt-chips"></div>
+      <ul id="kt-o-list" class="kt-list"></ul>
+      <p id="kt-o-empty" class="kt-empty" hidden>Ничего не найдено</p>
+    </section>
+  </div>
+  <div id="kt-live" class="vh" aria-live="polite"></div>
+</div>
+<script src="karta.js"></script>
+</body>
+</html>

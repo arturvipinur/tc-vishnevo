@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Вакансии в ТЦ «Вишневый», Зеленоградск — работа в ТЦ и у арендаторов</title>
+    <meta
+      name="description"
+      content="Вакансии управляющей компании ТЦ «Вишневый» и магазинов на территории в Зеленоградске. Фильтры, отклик на сайте. Арендаторам — как разместить объявление."
+    />
+    <link rel="canonical" href="./" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Вакансии в ТЦ «Вишневый», Зеленоградск — работа в ТЦ и у арендаторов"
+    />
+    <meta
+      property="og:description"
+      content="Вакансии управляющей компании ТЦ «Вишневый» и магазинов на территории в Зеленоградске. Фильтры, отклик на сайте."
+    />
+    <meta property="og:locale" content="ru_RU" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">К содержимому</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__logo" href="#" title="Главная [ссылка будет]">
+          <img src="assets/logo-tekushchiy.png" width="180" height="36" alt="ТЦ Вишневый, Зеленоградск" />
+        </a>
+        <nav class="site-nav" aria-label="Основное меню">
+          <a href="#" title="[ссылка будет]">Главная</a>
+          <a href="#" title="[ссылка будет]">Аренда</a>
+          <a href="#" title="[ссылка будет]">Карта ТЦ</a>
+          <a href="index.html" aria-current="page">Вакансии</a>
+          <a href="#" title="[ссылка будет]">Контакты</a>
+        </nav>
+      </div>
+    </header>
+
+    <p class="draft-banner" role="status">Черновик: данные и отправка отклика — демонстрация</p>
+
+    <main id="main" class="page-main">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="#">Главная</a>
+        <span aria-hidden="true"> / </span>
+        <span aria-current="page">Вакансии</span>
+      </nav>
+
+      <section class="page-hero" aria-labelledby="page-title">
+        <!-- Фото: materialy/foto-2026-12-15/foto-2.jpg -->
+        <img
+          class="page-hero__img"
+          src="img/hero-fasad.jpg"
+          width="1600"
+          height="1200"
+          alt="Фасад торгового центра «Вишневый» в Зеленоградске, общий вид с парковкой"
+          fetchpriority="high"
+        />
+        <div class="page-hero__overlay" aria-hidden="true"></div>
+        <div class="page-hero__content">
+          <h1 class="page-title" id="page-title">Вакансии в ТЦ «Вишневый»</h1>
+        </div>
+      </section>
+
+      <div class="lead">
+        <p>
+          На этой странице — вакансии ТЦ «Вишневый» и магазинов на его территории в Зеленоградске. Торговый
+          центр работает; адрес: г. Зеленоградск, ул. Волонтёров, 2а (источник: сайт vishnevoe39.ru,
+          15.12.2026). Телефон ТЦ: 8 (4012) 00-00-00 <span class="stub-note">[заглушка, нужно уточнить]</span> (решение владельца, 15.12.2026).
+        </p>
+        <p>
+          Выберите вакансию в списке, откройте карточку и заполните отклик. Сейчас отправка формы — демонстрация:
+          данные никуда не уходят, пока сайт не подключат к почте или CRM.
+        </p>
+        <p>
+          Вы арендатор и хотите опубликовать вакансию? Прокрутите к разделу
+          <a href="#dlya-arendatorov">«Как разместить вакансию»</a>.
+        </p>
+      </div>
+
+      <section aria-labelledby="filters-heading">
+        <div class="filters-panel" id="filters-panel" data-mobile-collapsible>
+          <button
+            type="button"
+            class="filters-panel__toggle"
+            id="filters-toggle"
+            aria-expanded="false"
+            aria-controls="filters-body"
+          >
+            Фильтры
+            <svg class="filters-panel__toggle-icon" viewBox="0 0 20 20" aria-hidden="true">
+              <path fill="currentColor" d="M5 8l5 5 5-5H5z" />
+            </svg>
+          </button>
+          <div class="filters-panel__body" id="filters-body">
+            <div class="field">
+              <label for="filter-employer">Работодатель</label>
+              <select id="filter-employer" name="employer">
+                <option value="">Любой</option>
+                <option value="__tc__">ТЦ «Вишневый»</option>
+                <option value="__tenant_all__">Все арендаторы</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-employment">Тип занятости</label>
+              <select id="filter-employment" name="employmentType">
+                <option value="">Любой</option>
+                <option value="full">Полная занятость</option>
+                <option value="part">Частичная занятость</option>
+                <option value="shift">Сменная работа</option>
+                <option value="temporary">Временная / сезонная</option>
+                <option value="intern">Стажировка</option>
+                <option value="gph">Гражданско-правовой договор (подряд)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-schedule">График работы</label>
+              <select id="filter-schedule" name="schedule">
+                <option value="">Любой</option>
+                <option value="5_2">Пятидневка (5/2)</option>
+                <option value="2_2">2/2</option>
+                <option value="flex">Гибкий график</option>
+                <option value="evening">Вечерние смены</option>
+                <option value="weekends">По выходным</option>
+                <option value="on_site">По графику точки на территории ТЦ</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-search">Поиск по названию или словам в описании</label>
+              <input
+                type="search"
+                id="filter-search"
+                name="q"
+                placeholder="Например: продавец, кассир, администратор"
+                autocomplete="off"
+              />
+            </div>
+            <div class="filters-panel__actions">
+              <button type="button" class="btn btn--secondary" id="filters-reset" hidden>Сбросить фильтры</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="list-toolbar">
+        <p class="list-toolbar__count" id="list-count" aria-live="polite">Показано: — из —</p>
+        <div class="list-toolbar__sort">
+          <label for="sort-select">Сортировка</label>
+          <select id="sort-select" name="sort" disabled aria-describedby="sort-hint">
+            <option value="newest">Сначала новые</option>
+          </select>
+          <span id="sort-hint" class="visually-hidden">Другие варианты — на следующем этапе</span>
+        </div>
+      </div>
+
+      <div class="vacancies-layout">
+        <div>
+          <ul class="vacancy-list" id="vacancy-list" aria-label="Список вакансий"></ul>
+          <div class="empty-state" id="empty-state" hidden>
+            <p>
+              По вашему запросу вакансий не найдено. Сбросьте фильтры или посмотрите все вакансии.
+            </p>
+            <button type="button" class="btn btn--primary" id="empty-reset">Показать все</button>
+          </div>
+        </div>
+
+        <aside class="detail-panel detail-panel--desktop" aria-label="Детали вакансии">
+          <div class="detail-panel__placeholder" id="detail-placeholder">
+            Выберите вакансию из списка слева
+          </div>
+          <div class="detail-panel__content" id="detail-desktop" hidden></div>
+        </aside>
+      </div>
+
+      <section class="section-tenants" id="dlya-arendatorov">
+        <div class="section-tenants__bg" aria-hidden="true">
+          <!-- Фото: materialy/foto-2026-12-15/foto-9.jpg -->
+          <img
+            src="img/section-arendatory.jpg"
+            width="1400"
+            height="1050"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="section-tenants__overlay"></div>
+        </div>
+        <div class="section-tenants__inner">
+        <h2>Для арендаторов: как разместить вакансию</h2>
+        <p>
+          Вакансии вашего магазина на сайте ТЦ «Вишневый» помогают найти сотрудников среди жителей района и
+          гостей курорта. Размещение — по согласованию с управлением ТЦ. [нужно уточнить: платно или бесплатно,
+          срок модерации — у владельца]
+        </p>
+        <ol>
+          <li>
+            Подготовьте текст: должность, обязанности, требования без дискриминации по полу, возрасту и другим
+            признакам, условия, график, зарплата (если готовы указать), контактное лицо в магазине.
+          </li>
+          <li>
+            Отправьте материалы в управление ТЦ: на почту
+            <a href="mailto:mail@xn--80a1acny.xn--p1ai">mail@почта.рф</a>
+            <span class="stub-note">[заглушка, нужно уточнить]</span> или позвоните
+            <a href="tel:+74012000000">8 (4012) 00-00-00</a>
+            <span class="stub-note">[заглушка, нужно уточнить]</span>. Настоящий адрес почты укажет владелец (решение
+            15.12.2026).
+          </li>
+          <li>
+            Дождитесь проверки текста и публикации на этой странице. [нужно уточнить: кто согласует и за сколько
+            дней, у владельца]
+          </li>
+          <li>
+            После публикации откройте карточку с телефона. Если что-то не так — напишите или позвоните по тем же
+            контактам.
+          </li>
+          <li>Когда вакансию закрыли — сообщите в ТЦ, чтобы убрать объявление с сайта.</li>
+        </ol>
+        <table class="contacts-table">
+          <caption class="visually-hidden">Контакты для размещения вакансий</caption>
+          <tbody>
+            <tr>
+              <th scope="row">Адрес</th>
+              <td>г. Зеленоградск, ул. Волонтёров, 2а</td>
+            </tr>
+            <tr>
+              <th scope="row">Телефон</th>
+              <td>
+                <a href="tel:+74012000000">8 (4012) 00-00-00</a>
+                <span class="stub-note">[заглушка, нужно уточнить]</span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Почта</th>
+              <td>
+                <a href="mailto:mail@xn--80a1acny.xn--p1ai">mail@почта.рф</a>
+                <span class="stub-note">[заглушка, нужно уточнить]</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <a
+          class="btn btn--primary"
+          href="mailto:mail@xn--80a1acny.xn--p1ai?subject=%D0%92%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D1%8F%20%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0%D1%82%D0%BE%D1%80%D0%B0%20%E2%80%94%20%D0%A2%D0%A6%20%D0%92%D0%B8%D1%88%D0%BD%D0%B5%D0%B2%D1%8B%D0%B9"
+          >Написать о вакансии</a
+        >
+        </div>
+      </section>
+
+      <nav class="cross-links" aria-label="Смежные разделы">
+        <strong>Ещё на сайте</strong>
+        <ul>
+          <li>
+            <a href="#">Аренда торговых площадей</a>
+            <span class="stub-note">[ссылка будет]</span>
+          </li>
+          <li>
+            <a href="#">Карта ТЦ</a>
+            <span class="stub-note">[ссылка будет]</span>
+          </li>
+          <li>
+            <a href="#">Контакты ТЦ</a>
+            <span class="stub-note">[ссылка будет]</span>
+          </li>
+        </ul>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p>ТЦ «Вишневый», г. Зеленоградск, ул. Волонтёров, 2а</p>
+        <p>
+          Телефон:
+          <a href="tel:+74012000000">8 (4012) 00-00-00</a>
+          <span class="stub-note">[заглушка, нужно уточнить]</span> ·
+          <a href="mailto:mail@xn--80a1acny.xn--p1ai">mail@почта.рф</a>
+          <span class="stub-note">[заглушка, нужно уточнить]</span>
+        </p>
+        <p>
+          <a href="#">Политика обработки персональных данных</a>
+          <span class="stub-note">[ссылка будет]</span>
+        </p>
+        <p>© Черновик сайта, 2026. Не для публикации без согласования владельца.</p>
+      </div>
+    </footer>
+
+    <div
+      class="detail-drawer"
+      id="detail-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+      hidden
+    >
+      <button type="button" class="detail-drawer__backdrop" id="drawer-backdrop" aria-label="Закрыть карточку"></button>
+      <div class="detail-drawer__sheet">
+        <div class="detail-drawer__handle" aria-hidden="true"></div>
+        <button type="button" class="detail-drawer__close" id="drawer-close" aria-label="Назад к списку">×</button>
+        <div class="detail-drawer__scroll" id="detail-mobile"></div>
+      </div>
+    </div>
+
+    <template id="detail-template">
+      <article class="vacancy-detail">
+        <h2 id="drawer-title"></h2>
+        <div class="vacancy-card__row detail-badges"></div>
+        <p class="detail-description"></p>
+        <dl class="detail-meta"></dl>
+        <div class="detail-section detail-duties">
+          <h3>Обязанности</h3>
+          <ul></ul>
+        </div>
+        <div class="detail-section detail-requirements">
+          <h3>Требования</h3>
+          <ul></ul>
+        </div>
+        <div class="detail-section detail-conditions" hidden>
+          <h3>Условия</h3>
+          <ul></ul>
+        </div>
+        <form class="apply-form" novalidate>
+          <h3>Отклик на вакансию</h3>
+          <p class="apply-form__subtitle"></p>
+          <div class="field field-name">
+            <label for="apply-name">Имя</label>
+            <input type="text" id="apply-name" name="name" autocomplete="name" placeholder="Как к вам обращаться" required />
+            <p class="field__error" id="err-name" role="alert"></p>
+          </div>
+          <div class="field field-phone">
+            <label for="apply-phone">Телефон</label>
+            <input
+              type="tel"
+              id="apply-phone"
+              name="phone"
+              autocomplete="tel"
+              placeholder="+7 (___) ___-__-__"
+              required
+            />
+            <p class="field__error" id="err-phone" role="alert"></p>
+          </div>
+          <div class="field field-message">
+            <label for="apply-message">Сообщение</label>
+            <textarea
+              id="apply-message"
+              name="message"
+              placeholder="Кратко расскажите об опыте и когда можете выйти на работу"
+              required
+              maxlength="2000"
+            ></textarea>
+            <p class="field__error" id="err-message" role="alert"></p>
+          </div>
+          <div class="field field-resume">
+            <label for="apply-resume">Прикрепить резюме (необязательно)</label>
+            <input type="file" id="apply-resume" name="resume" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+            <p class="file-hint">
+              Резюме — по желанию. Формат: PDF или DOC/DOCX, до 5 МБ.<br />
+              <strong>Не прикладывайте лишнего:</strong> достаточно опыта, образования и контактов для этой
+              вакансии. Не включайте в файл сведения о здоровье, составе семьи, религии и другие данные, которые
+              работодателю не нужны для отбора (если работодатель не запросил их законным образом).<br />
+              Прикрепляя файл, вы подтверждаете, что в нём нет персональных данных третьих лиц без их согласия.
+            </p>
+            <p class="field__error" id="err-resume" role="alert"></p>
+          </div>
+          <div class="field field-consent">
+            <label class="consent-label">
+              <input type="checkbox" id="apply-consent" name="consent_pdn" value="1" required />
+              <span>
+                Я даю согласие [нужно уточнить: полное наименование оператора] (ИНН [нужно уточнить]) на обработку
+                моих персональных данных, указанных в форме и в прикреплённом резюме (при наличии), в целях
+                рассмотрения отклика на вакансию и связи со мной по вопросам трудоустройства. Ознакомлен(а) с
+                <a href="#" target="_blank" rel="noopener">Политикой обработки персональных данных</a>.
+                <span class="consent-note">[нужно уточнить: URL политики]. Текст согласования уточняется.</span>
+              </span>
+            </label>
+            <p class="field__error" id="err-consent" role="alert"></p>
+          </div>
+          <div class="pdn-memo">
+            <p><strong>Как мы используем ваши данные</strong></p>
+            <p>
+              Мы обрабатываем имя, телефон, текст сообщения и файл резюме (если вы его прикрепили), чтобы
+              рассмотреть ваш отклик на вакансию и связаться с вами.
+            </p>
+            <p>
+              <strong>Срок хранения:</strong> [нужно уточнить: например, до закрытия вакансии + N месяцев / до
+              отзыва согласия — решение оператора и кадровой политики].
+            </p>
+            <p>
+              <strong>Ваши права:</strong> запросить сведения об обработке, уточнить или удалить данные, отозвать
+              согласие. Отзыв согласия не отменяет законность обработки до момента отзыва.
+            </p>
+            <p><strong>Куда писать:</strong> [нужно уточнить: e-mail или адрес для обращений по ПДн оператора].</p>
+            <p>
+              Подробности — в
+              <a href="#" target="_blank" rel="noopener">политике обработки персональных данных</a>.
+            </p>
+          </div>
+          <button type="submit" class="btn btn--primary" id="apply-submit" disabled>Отправить отклик</button>
+        </form>
+        <div class="apply-success" hidden>
+          <h4>Спасибо!</h4>
+          <p>
+            Это демонстрация: отклик пока никуда не отправляется. Когда сайт заработает, отклик получит
+            работодатель по выбранной вакансии.
+          </p>
+          <button type="button" class="btn btn--secondary apply-back">Вернуться к списку вакансий</button>
+        </div>
+      </article>
+    </template>
+
+    <style>
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
