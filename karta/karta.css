@@ -193,3 +193,8 @@ a{color:inherit}
   .kt-dir__list{grid-template-columns:repeat(2,1fr);gap:14px 16px}
   .kt-dir__title{font-size:21px}
 }
+
+/* кнопка «По центру» */
+.kt-controls .kt-center-btn{background:#1F2A3A;color:#FFD54F}
+.kt-controls .kt-center-btn:hover{background:#2C3A4E}
+.kt-controls .kt-center-btn svg{display:block}

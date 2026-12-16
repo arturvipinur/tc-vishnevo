@@ -541,6 +541,14 @@ export function initKarta3D(opts) {
     });
   }
 
+  function centerAll() {
+    if (!active || transitioning) return;
+    const dir = camera.position.clone().sub(controls.target);
+    if (dir.lengthSq() < 1) dir.set(0, 1, 1);
+    dir.normalize().multiplyScalar(fitDist());
+    tweenCam(dir, new THREE.Vector3(0, 0, 0));
+  }
+
   function focusShop(id) {
     const mesh = shopMeshes.get(id);
     if (!mesh || !active || transitioning) return;
@@ -633,6 +641,7 @@ export function initKarta3D(opts) {
     setSelectedVisual,
     applyHighlightState,
     focusShop,
+    centerAll,
     isActive: () => active,
     getView: () => ({ transitioning, heightAnim,  az: controls.getAzimuthalAngle(), polar: controls.getPolarAngle(), dist: camera.position.distanceTo(controls.target) })
   };

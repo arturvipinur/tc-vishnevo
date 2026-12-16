@@ -166,6 +166,20 @@
   function rotate90() { var c = vpCenter(), atFit = v.s <= fitS * 1.05; animate(function () { rotateAt(90, c[0], c[1]); if (atFit) fit(true); }); }
   $('kt-rotate').onclick = rotate90;
   $('kt-north').onclick = function () { stage.classList.remove('is-anim'); var c = vpCenter(); var n = ((v.r % 360) + 360) % 360; if (n > 180) n -= 360; rotateAt(n - v.r, c[0], c[1]); apply(); void stage.offsetWidth; animate(function () { fit(false, 0); }); };
+  /* кнопка «По центру»: весь план; если открыта карточка — сначала выбранное помещение, повторно — весь план */
+  var centerRoomNext = true;
+  function centerPressed() {
+    var toRoom = !!selected && centerRoomNext && !!$('shop-' + selected);
+    centerRoomNext = !toRoom;
+    if (window.KartaAPI.is3d() && window.Karta3D) {
+      if (toRoom) window.Karta3D.focusShop(selected); else window.Karta3D.centerAll();
+      return;
+    }
+    if (!svgEl) return;
+    if (toRoom) { zoomTo(selected, true); return; }
+    animate(function () { fit(true); });
+  }
+  if ($('kt-center')) $('kt-center').onclick = centerPressed;
   window.addEventListener('resize', function () { if (!svgEl) return; if (selected) zoomTo(selected, false); else { fit(true); apply(); } });
 
   /* подсказка при наведении */
@@ -248,6 +262,7 @@
   function select(id, opt) {
     opt = opt || {};
     var r = byId[id]; if (!r) return Promise.resolve();
+    centerRoomNext = true;
     var go = r.floor !== floor ? loadFloor(r.floor) : Promise.resolve();
     return go.then(function () {
       if (window.KartaAPI.is3d() && window.Karta3D) {
@@ -292,7 +307,7 @@
     cardWrap.hidden = true;
     if (window.KartaAPI.is3d() && window.Karta3D) window.Karta3D.setSelectedVisual(null, false);
     else if (svgEl) svgEl.querySelectorAll('.shop.is-selected').forEach(function (n) { n.classList.remove('is-selected'); });
-    selected = null;
+    selected = null; centerRoomNext = true;
     if (opt.zoomOut && !window.KartaAPI.is3d()) animate(function () { fit(true); });
     if (opt.url) setUrl(null, true);
     renderList(); renderDir();
