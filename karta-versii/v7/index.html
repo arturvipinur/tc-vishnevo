@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Карта ТЦ «Вишневый»</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=PT+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="karta.css">
+  <link rel="stylesheet" href="../../magaziny/harakter.css">
+</head>
+<body>
+<div id="karta-app" class="kt-app">
+
+  <header class="kt-head">
+    <a href="../../" class="kt-logo" aria-label="На главную сайта ТЦ"><img src="img/logo-tekushchiy.png" alt="ТЦ Вишневый" width="120" height="27"></a>
+    <h1 class="kt-head__title">Схема ТЦ</h1>
+    <span class="kt-head__addr">г. Зеленоградск, ул. Волонтёров, 2а</span>
+    <nav class="kt-head__nav" aria-label="Разделы сайта">
+      <a href="../../magaziny/">Магазины</a>
+      <a href="../../arenda/">Арендаторам</a>
+      <a href="../../vakansii/">Вакансии</a>
+    </nav>
+  </header>
+
+  <section class="kt-map" aria-label="Схема торгового центра">
+
+    <!-- боковая панель: поиск, фильтр, список (на телефоне — над схемой) -->
+    <aside id="kt-side" class="kt-side" aria-label="Поиск и список помещений">
+      <div class="kt-side__head">
+        <label class="kt-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+          <input id="kt-q" type="search" placeholder="Найти помещение" autocomplete="off" aria-label="Найти помещение">
+          <button type="button" id="kt-q-clear" class="kt-search__clear" aria-label="Очистить поиск" hidden>×</button>
+        </label>
+        <button type="button" id="kt-filter-btn" class="kt-filter-btn" aria-expanded="false" aria-controls="kt-filter" aria-label="Фильтр по статусу" title="Фильтр">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+        </button>
+      </div>
+      <div id="kt-filter" class="kt-filter" hidden>
+        <p class="kt-filter__title">Статус помещения</p>
+        <div id="kt-filter-list" class="kt-filter__list"></div>
+        <p class="kt-filter__note">Категории магазинов появятся, когда будет готов список арендаторов.</p>
+      </div>
+      <div id="kt-tags" class="kt-tags" hidden></div>
+      <ul id="kt-list" class="kt-list" aria-label="Помещения"></ul>
+      <p id="kt-list-empty" class="kt-empty" hidden>Ничего не найдено</p>
+    </aside>
+    <button type="button" id="kt-side-toggle" class="kt-side-toggle" aria-label="Скрыть или показать список" aria-expanded="true">‹</button>
+
+    <!-- этажи -->
+    <div class="kt-floors" role="tablist" aria-label="Этаж и вид">
+      <button type="button" role="tab" class="kt-floor" data-floor="1" aria-selected="true" title="1 этаж">1<span class="vh"> этаж</span></button>
+      <button type="button" role="tab" class="kt-floor" data-floor="p" aria-selected="false" title="Павильоны">П<span class="vh">авильоны</span></button>
+      <span class="kt-floors__sep" aria-hidden="true"></span>
+      <button type="button" id="kt-view-2d" class="kt-view-mode is-on" aria-pressed="true" title="Схема 2D">2D</button>
+      <button type="button" id="kt-view-3d" class="kt-view-mode" aria-pressed="false" title="Схема 3D" hidden>3D</button>
+      <button type="button" id="kt-view-reset" class="kt-view-reset" hidden title="Сбросить вид 3D">Сбросить вид</button>
+    </div>
+
+    <div id="kt-viewport" class="kt-viewport" tabindex="0" aria-label="Схема: перетаскивайте, приближайте колёсиком или двумя пальцами, поворачивайте">
+      <div id="kt-stage" class="kt-stage"></div>
+    </div>
+    <div id="kt-tip" class="kt-tip" hidden></div>
+
+    <div class="kt-legend" aria-label="Легенда">
+      <span><i class="sw sw-free"></i>Свободно</span>
+      <span><i class="sw sw-occupied"></i>Занято</span>
+      <span><i class="sw sw-unknown"></i>Уточняется</span>
+    </div>
+
+    <div class="kt-controls">
+      <button type="button" id="kt-zoom-in" aria-label="Приблизить">+</button>
+      <button type="button" id="kt-zoom-out" aria-label="Отдалить">−</button>
+      <button type="button" id="kt-center" class="kt-center-btn" aria-label="По центру" title="По центру"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button type="button" id="kt-rotate" aria-label="Повернуть на 90°" title="Повернуть на 90°">↻</button>
+      <button type="button" id="kt-north" aria-label="Север: вернуть поворот и масштаб" title="Север / сброс"><span id="kt-north-arrow" class="kt-north-arrow">▲</span><small>С</small></button>
+    </div>
+  </section>
+
+  <!-- карточка выбранного помещения (как в образце: под схемой) -->
+  <section id="kt-card-wrap" class="kt-card-wrap" aria-live="polite" hidden>
+    <article id="kt-card" class="kt-card" aria-labelledby="kt-c-title">
+      <button type="button" id="kt-card-close" class="kt-card__close" aria-label="Закрыть карточку">×</button>
+      <div class="kt-card__logo" aria-hidden="true">
+        <span id="kt-c-logo-num" class="kt-card__logo-num"></span>
+        <small>логотип</small>
+      </div>
+      <div class="kt-card__body">
+        <div class="kt-card__head">
+          <h2 id="kt-c-title" class="kt-card__title"></h2>
+          <span id="kt-c-floor" class="kt-badge kt-badge--floor"></span>
+          <span id="kt-c-num" class="kt-badge"></span>
+        </div>
+        <p id="kt-c-info" class="kt-card__info"></p>
+        <dl class="kt-card__facts">
+          <div><dt>Площадь</dt><dd id="kt-c-area"></dd></div>
+          <div><dt>Статус</dt><dd><span id="kt-c-status" class="kt-status"></span></dd></div>
+          <div><dt>Часы работы</dt><dd id="kt-c-hours">уточняются</dd></div>
+          <div><dt>Телефон</dt><dd><a href="tel:+74012000000">8 (4012) 00-00-00</a></dd></div>
+          <div><dt>Почта</dt><dd><a href="mailto:mail@почта.рф">mail@почта.рф</a></dd></div>
+        </dl>
+        <div class="kt-card__actions">
+          <a id="kt-c-rent" class="kt-btn" href="../../arenda/zayavka/?tip=pomeshcheniya">Арендовать</a>
+          <button type="button" id="kt-c-link" class="kt-btn kt-btn--ghost">Ссылка на это помещение</button>
+          <span id="kt-c-copied" class="kt-copied" hidden>Ссылка скопирована</span>
+        </div>
+        <div id="kt-hk" class="hk hk--compact"></div>
+      </div>
+      <a id="kt-c-go" class="kt-card__go" href="../../magazin/" aria-label="Страница помещения" title="Страница помещения">›</a>
+    </article>
+  </section>
+
+  <!-- список помещений этажа под схемой -->
+  <section class="kt-dir" aria-labelledby="kt-dir-title">
+    <div class="kt-dir__in">
+      <h2 id="kt-dir-title" class="kt-dir__title"></h2>
+      <ul id="kt-dir-list" class="kt-dir__list"></ul>
+    </div>
+  </section>
+
+  <footer class="kt-foot">
+    <div class="kt-foot__in">
+      <span>ТЦ «Вишневый», г. Зеленоградск, ул. Волонтёров, 2а</span>
+      <span>Телефон: 8 (4012) 00-00-00 · Почта: mail@почта.рф</span>
+      <a href="../../politika-pdn/">Политика обработки персональных данных</a>
+    </div>
+  </footer>
+
+  <div id="kt-live" class="vh" aria-live="polite"></div>
+</div>
+<script src="../../magaziny/harakter.js"></script>
+<script src="karta.js"></script>
+<script type="module" src="karta3d.js"></script>
+</body>
+</html>

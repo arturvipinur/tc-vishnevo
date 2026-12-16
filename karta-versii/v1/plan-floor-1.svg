@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2002 962" width="2002" height="962" id="plan-floor-1" role="img" aria-label="1 этаж: схема помещений">
+<g id="decor" pointer-events="none">
+<polygon class="bld" points="35.1,29.9 1963.5,29.9 1963.5,927.6 183.2,927.6"/>
+<g class="lbl lbl-hall" data-x="560" data-y="575" data-base="0"><text class="hall" x="560" y="575">140 · атриум</text></g>
+</g>
+<g id="shops">
+<polygon id="shop-f1-100" data-shop="f1-100" class="shop is-free" points="35.1,29.9 189.9,29.9 189.9,146.2 54.3,146.2"/>
+<polygon id="shop-f1-102" data-shop="f1-102" class="shop is-occupied" points="54.3,146.2 189.9,146.2 189.9,260.3 73.1,260.3"/>
+<polygon id="shop-f1-104" data-shop="f1-104" class="shop is-occupied" points="73.1,260.3 189.9,260.3 189.9,389.8 94.5,389.8"/>
+<polygon id="shop-f1-106" data-shop="f1-106" class="shop is-free" points="94.5,389.8 189.9,389.8 189.9,484.5 110.1,484.5"/>
+<polygon id="shop-f1-145" data-shop="f1-145" class="shop is-free" points="189.9,29.9 359.1,29.9 359.1,260.3 189.9,260.3"/>
+<polygon id="shop-f1-143" data-shop="f1-143" class="shop is-free" points="189.9,260.3 359.1,260.3 359.1,376.0 189.9,376.0"/>
+<polygon id="shop-f1-141" data-shop="f1-141" class="shop is-free" points="189.9,376.0 359.1,376.0 359.1,484.5 189.9,484.5"/>
+<polygon id="shop-f1-146" data-shop="f1-146" class="shop is-free" points="359.1,29.9 487.3,29.9 487.3,162.8 359.1,162.8"/>
+<polygon id="shop-f1-147" data-shop="f1-147" class="shop is-free" points="487.3,29.9 644.3,29.9 644.3,162.8 487.3,162.8"/>
+<polygon id="shop-f1-148" data-shop="f1-148" class="shop is-free" points="644.3,29.9 726.7,29.9 726.7,162.8 644.3,162.8"/>
+<polygon id="shop-f1-149" data-shop="f1-149" class="shop is-free" points="726.7,29.9 965.6,29.9 965.6,258.6 790.9,258.6 790.9,162.8 726.7,162.8"/>
+<polygon id="shop-f1-144" data-shop="f1-144" class="shop is-free" points="447.5,252.5 574.7,252.5 574.7,368.3 447.5,368.3"/>
+<polygon id="shop-f1-150" data-shop="f1-150" class="shop is-free" points="574.7,252.5 700.2,252.5 700.2,368.3 574.7,368.3"/>
+<polygon id="shop-f1-142" data-shop="f1-142" class="shop is-free" points="447.5,368.3 574.7,368.3 574.7,484.0 447.5,484.0"/>
+<polygon id="shop-f1-152" data-shop="f1-152" class="shop is-occupied" points="574.7,368.3 700.2,368.3 700.2,484.0 574.7,484.0"/>
+<polygon id="shop-f1-151" data-shop="f1-151" class="shop is-free" points="790.9,258.6 965.6,258.6 965.6,405.4 790.9,405.4"/>
+<polygon id="shop-f1-153" data-shop="f1-153" class="shop is-free" points="790.9,405.4 965.6,405.4 965.6,567.1 790.9,567.1"/>
+<polygon id="shop-f1-168" data-shop="f1-168" class="shop is-free" points="994.9,60.9 1114.3,60.9 1114.3,153.9 994.9,153.9"/>
+<polygon id="shop-f1-169" data-shop="f1-169" class="shop is-free" points="1114.3,60.9 1180.6,60.9 1180.6,153.9 1114.3,153.9"/>
+<polygon id="shop-f1-170" data-shop="f1-170" class="shop is-free" points="1180.6,60.9 1313.3,60.9 1313.3,153.9 1180.6,153.9"/>
+<polygon id="shop-f1-167" data-shop="f1-167" class="shop is-free" points="994.9,153.9 1061.2,153.9 1061.2,286.3 994.9,286.3"/>
+<polygon id="shop-f1-166" data-shop="f1-166" class="shop is-free" points="994.9,286.3 1061.2,286.3 1061.2,419.2 994.9,419.2"/>
+<polygon id="shop-f1-165" data-shop="f1-165" class="shop is-free" points="994.9,419.2 1061.2,419.2 1061.2,485.7 994.9,485.7"/>
+<polygon id="shop-f1-164" data-shop="f1-164" class="shop is-occupied" points="965.6,485.7 1061.2,485.7 1061.2,566.5 965.6,566.5"/>
+<polygon id="shop-f1-163" data-shop="f1-163" class="shop is-free" points="1061.2,153.9 1291.8,153.9 1291.8,566.5 1061.2,566.5"/>
+<polygon id="shop-f1-171" data-shop="f1-171" class="shop is-free" points="1291.8,153.9 1422.3,153.9 1422.3,260.3 1291.8,260.3"/>
+<polygon id="shop-f1-172" data-shop="f1-172" class="shop is-free" points="1291.8,260.3 1422.3,260.3 1422.3,368.3 1291.8,368.3"/>
+<polygon id="shop-f1-173" data-shop="f1-173" class="shop is-free" points="1291.8,368.3 1422.3,368.3 1422.3,481.8 1291.8,481.8"/>
+<polygon id="shop-f1-162" data-shop="f1-162" class="shop is-occupied" points="1291.8,481.8 1451.0,481.8 1451.0,566.5 1291.8,566.5"/>
+<polygon id="shop-f1-189" data-shop="f1-189" class="shop is-occupied" points="1451.0,481.8 1511.8,481.8 1511.8,566.5 1451.0,566.5"/>
+<polygon id="shop-f1-174" data-shop="f1-174" class="shop is-free" points="1313.3,123.5 1451.0,123.5 1451.0,153.9 1313.3,153.9"/>
+<polygon id="shop-f1-176" data-shop="f1-176" class="shop is-occupied" points="1344.3,29.9 1456.0,29.9 1456.0,123.5 1344.3,123.5"/>
+<polygon id="shop-f1-177" data-shop="f1-177" class="shop is-occupied" points="1456.0,29.9 1512.4,29.9 1512.4,123.5 1456.0,123.5"/>
+<polygon id="shop-f1-175" data-shop="f1-175" class="shop is-occupied" points="1451.0,123.5 1511.8,123.5 1511.8,153.4 1451.0,153.4"/>
+<polygon id="shop-f1-185" data-shop="f1-185" class="shop is-occupied" points="1451.0,153.4 1511.8,153.4 1511.8,220.4 1451.0,220.4"/>
+<polygon id="shop-f1-186" data-shop="f1-186" class="shop is-occupied" points="1451.0,220.4 1511.8,220.4 1511.8,330.6 1451.0,330.6"/>
+<polygon id="shop-f1-187" data-shop="f1-187" class="shop is-occupied" points="1451.0,330.6 1491.4,330.6 1491.4,371.6 1451.0,371.6"/>
+<polygon id="shop-f1-188" data-shop="f1-188" class="shop is-occupied" points="1451.0,371.6 1511.8,371.6 1511.8,481.8 1451.0,481.8"/>
+<polygon id="shop-f1-178" data-shop="f1-178" class="shop is-unknown" points="1512.4,29.9 1557.7,29.9 1557.7,57.6 1512.4,57.6"/>
+<polygon id="shop-f1-179" data-shop="f1-179" class="shop is-occupied" points="1557.7,29.9 1592.0,29.9 1592.0,86.4 1557.7,86.4"/>
+<polygon id="shop-f1-180" data-shop="f1-180" class="shop is-occupied" points="1592.0,29.9 1624.1,29.9 1624.1,86.4 1592.0,86.4"/>
+<polygon id="shop-f1-184" data-shop="f1-184" class="shop is-occupied" points="1557.7,86.4 1624.1,86.4 1624.1,29.9 1841.9,29.9 1841.9,72.8 1929.8,72.8 1929.8,151.2 1799.9,151.2 1799.9,194.9 1557.7,194.9"/>
+<polygon id="shop-f1-182" data-shop="f1-182" class="shop is-occupied" points="1841.9,29.9 1897.2,29.9 1897.2,72.8 1841.9,72.8"/>
+<polygon id="shop-f1-183" data-shop="f1-183" class="shop is-occupied" points="1897.2,29.9 1963.5,29.9 1963.5,72.8 1897.2,72.8"/>
+<polygon id="shop-f1-181" data-shop="f1-181" class="shop is-occupied" points="1929.8,72.8 1963.5,72.8 1963.5,151.2 1929.8,151.2"/>
+<polygon id="shop-f1-181g" data-shop="f1-181g" class="shop is-occupied" points="1799.9,151.2 1841.9,151.2 1841.9,194.9 1799.9,194.9"/>
+<polygon id="shop-f1-181a" data-shop="f1-181a" class="shop is-occupied" points="1898.3,151.2 1963.5,151.2 1963.5,194.9 1898.3,194.9"/>
+<polygon id="shop-f1-190" data-shop="f1-190" class="shop is-occupied" points="1557.2,194.9 1963.5,194.9 1963.5,815.7 1571.0,815.7 1571.0,657.3 1557.2,657.3"/>
+<polygon id="shop-f1-107" data-shop="f1-107" class="shop is-occupied" points="138.6,657.3 287.7,657.3 287.7,815.7 164.8,815.7"/>
+<polygon id="shop-f1-154" data-shop="f1-154" class="shop is-free" points="287.7,657.3 451.9,657.3 451.9,815.7 287.7,815.7"/>
+<polygon id="shop-f1-155" data-shop="f1-155" class="shop is-free" points="451.9,657.3 615.6,657.3 615.6,815.7 451.9,815.7"/>
+<polygon id="shop-f1-156" data-shop="f1-156" class="shop is-occupied" points="615.6,657.3 779.3,657.3 779.3,815.7 615.6,815.7"/>
+<polygon id="shop-f1-157" data-shop="f1-157" class="shop is-free" points="779.3,657.3 947.3,657.3 947.3,815.7 779.3,815.7"/>
+<polygon id="shop-f1-158" data-shop="f1-158" class="shop is-free" points="947.3,657.3 1117.1,657.3 1117.1,815.7 947.3,815.7"/>
+<polygon id="shop-f1-159" data-shop="f1-159" class="shop is-occupied" points="1117.1,657.3 1300.1,657.3 1300.1,815.7 1117.1,815.7"/>
+<polygon id="shop-f1-160" data-shop="f1-160" class="shop is-occupied" points="1300.1,657.3 1432.8,657.3 1432.8,815.7 1300.1,815.7"/>
+<polygon id="shop-f1-161" data-shop="f1-161" class="shop is-free" points="1432.8,657.3 1571.0,657.3 1571.0,815.7 1432.8,815.7"/>
+<polygon id="shop-f1-108" data-shop="f1-108" class="shop is-free" points="164.8,815.7 300.4,815.7 300.4,927.6 183.2,927.6"/>
+<polygon id="shop-f1-110" data-shop="f1-110" class="shop is-free" points="300.4,815.7 411.0,815.7 411.0,927.6 300.4,927.6"/>
+<polygon id="shop-f1-112" data-shop="f1-112" class="shop is-occupied" points="411.0,815.7 521.1,815.7 521.1,927.6 411.0,927.6"/>
+<polygon id="shop-f1-114" data-shop="f1-114" class="shop is-free" points="521.1,815.7 631.6,815.7 631.6,927.6 521.1,927.6"/>
+<polygon id="shop-f1-116" data-shop="f1-116" class="shop is-free" points="631.6,815.7 747.2,815.7 747.2,927.6 631.6,927.6"/>
+<polygon id="shop-f1-118" data-shop="f1-118" class="shop is-occupied" points="747.2,815.7 852.2,815.7 852.2,927.6 747.2,927.6"/>
+<polygon id="shop-f1-120" data-shop="f1-120" class="shop is-free" points="852.2,815.7 962.8,815.7 962.8,927.6 852.2,927.6"/>
+<polygon id="shop-f1-122" data-shop="f1-122" class="shop is-free" points="962.8,815.7 1072.8,815.7 1072.8,927.6 962.8,927.6"/>
+<polygon id="shop-f1-124" data-shop="f1-124" class="shop is-free" points="1072.8,815.7 1184.0,815.7 1184.0,927.6 1072.8,927.6"/>
+<polygon id="shop-f1-126" data-shop="f1-126" class="shop is-free" points="1184.0,815.7 1294.0,815.7 1294.0,927.6 1184.0,927.6"/>
+<polygon id="shop-f1-128" data-shop="f1-128" class="shop is-free" points="1294.0,815.7 1405.1,815.7 1405.1,927.6 1294.0,927.6"/>
+<polygon id="shop-f1-130" data-shop="f1-130" class="shop is-occupied" points="1405.1,815.7 1515.1,815.7 1515.1,927.6 1405.1,927.6"/>
+<polygon id="shop-f1-132" data-shop="f1-132" class="shop is-free" points="1515.1,815.7 1625.7,815.7 1625.7,927.6 1515.1,927.6"/>
+<polygon id="shop-f1-134" data-shop="f1-134" class="shop is-occupied" points="1625.7,815.7 1735.8,815.7 1735.8,927.6 1625.7,927.6"/>
+<polygon id="shop-f1-136" data-shop="f1-136" class="shop is-occupied" points="1735.8,815.7 1847.4,815.7 1847.4,927.6 1735.8,927.6"/>
+<polygon id="shop-f1-138" data-shop="f1-138" class="shop is-free" points="1847.4,815.7 1963.5,815.7 1963.5,927.6 1847.4,927.6"/>
+<polygon id="shop-f1-181v" data-shop="f1-181v" class="shop is-occupied" points="1841.9,151.2 1870.7,151.2 1870.7,194.9 1841.9,194.9"/>
+<polygon id="shop-f1-181b" data-shop="f1-181b" class="shop is-occupied" points="1870.7,151.2 1898.3,151.2 1898.3,194.9 1870.7,194.9"/>
+<polygon id="shop-f1-109" data-shop="f1-109" class="shop is-free" points="268.9,815.7 299.9,815.7 299.9,839.5 268.9,839.5"/>
+<polygon id="shop-f1-111" data-shop="f1-111" class="shop is-free" points="299.9,815.7 333.6,815.7 333.6,839.5 299.9,839.5"/>
+<polygon id="shop-f1-113" data-shop="f1-113" class="shop is-occupied" points="411.0,815.7 444.8,815.7 444.8,839.5 411.0,839.5"/>
+<polygon id="shop-f1-115" data-shop="f1-115" class="shop is-free" points="521.1,815.7 554.8,815.7 554.8,839.5 521.1,839.5"/>
+<polygon id="shop-f1-117" data-shop="f1-117" class="shop is-free" points="709.6,815.7 741.7,815.7 741.7,839.5 709.6,839.5"/>
+<polygon id="shop-f1-119" data-shop="f1-119" class="shop is-occupied" points="741.7,815.7 774.3,815.7 774.3,839.5 741.7,839.5"/>
+<polygon id="shop-f1-121" data-shop="f1-121" class="shop is-free" points="929.6,815.7 962.8,815.7 962.8,839.5 929.6,839.5"/>
+<polygon id="shop-f1-123" data-shop="f1-123" class="shop is-free" points="962.8,815.7 996.0,815.7 996.0,839.5 962.8,839.5"/>
+<polygon id="shop-f1-125" data-shop="f1-125" class="shop is-free" points="1150.2,815.7 1183.4,815.7 1183.4,839.5 1150.2,839.5"/>
+<polygon id="shop-f1-127" data-shop="f1-127" class="shop is-free" points="1183.4,815.7 1217.1,815.7 1217.1,839.5 1183.4,839.5"/>
+<polygon id="shop-f1-129" data-shop="f1-129" class="shop is-free" points="1371.4,815.7 1404.6,815.7 1404.6,839.5 1371.4,839.5"/>
+<polygon id="shop-f1-131" data-shop="f1-131" class="shop is-occupied" points="1404.6,815.7 1437.7,815.7 1437.7,839.5 1404.6,839.5"/>
+<polygon id="shop-f1-133" data-shop="f1-133" class="shop is-free" points="1592.6,815.7 1625.2,815.7 1625.2,839.5 1592.6,839.5"/>
+<polygon id="shop-f1-135" data-shop="f1-135" class="shop is-occupied" points="1625.2,815.7 1658.9,815.7 1658.9,839.5 1625.2,839.5"/>
+<polygon id="shop-f1-137" data-shop="f1-137" class="shop is-occupied" points="1814.3,815.7 1847.4,815.7 1847.4,839.5 1814.3,839.5"/>
+<polygon id="shop-f1-139" data-shop="f1-139" class="shop is-free" points="1847.4,815.7 1878.9,815.7 1878.9,839.5 1847.4,839.5"/>
+<polygon id="shop-f1-101" data-shop="f1-101" class="shop is-free" points="167.8,113.0 189.9,113.0 189.9,146.2 167.8,146.2"/>
+<polygon id="shop-f1-103" data-shop="f1-103" class="shop is-occupied" points="167.8,146.2 189.9,146.2 189.9,177.2 167.8,177.2"/>
+<polygon id="shop-f1-105" data-shop="f1-105" class="shop is-occupied" points="165.5,355.5 189.9,355.5 189.9,389.8 165.5,389.8"/>
+</g>
+<g id="labels" pointer-events="none">
+<g class="lbl" data-x="112.5" data-y="88.0" data-base="0" transform="rotate(0 112.5 88.0)"><text class="rn" x="112.5" y="81.3" style="font-size:15px">100</text><text class="rs rs-free" x="112.5" y="99.3" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="122.1" data-y="203.2" data-base="0" transform="rotate(0 122.1 203.2)"><text class="rn" x="122.1" y="196.5" style="font-size:15px">102</text><text class="rs rs-occupied" x="122.1" y="214.5" style="font-size:10px">Занято</text></g>
+<g class="lbl" data-x="131.5" data-y="325.1" data-base="0" transform="rotate(0 131.5 325.1)"><text class="rn" x="131.5" y="318.3" style="font-size:15px">104</text><text class="rs rs-occupied" x="131.5" y="336.3" style="font-size:10px">Занято</text></g>
+<g class="lbl" data-x="150.2" data-y="437.1" data-base="0" transform="rotate(0 150.2 437.1)"><text class="rn" x="150.2" y="430.4" style="font-size:15px">106</text><text class="rs rs-free" x="150.2" y="448.4" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="274.5" data-y="145.1" data-base="0" transform="rotate(0 274.5 145.1)"><text class="rn" x="274.5" y="138.3" style="font-size:15px">145</text><text class="rs rs-free" x="274.5" y="156.3" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="274.5" data-y="318.1" data-base="0" transform="rotate(0 274.5 318.1)"><text class="rn" x="274.5" y="311.4" style="font-size:15px">143</text><text class="rs rs-free" x="274.5" y="329.4" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="274.5" data-y="430.2" data-base="0" transform="rotate(0 274.5 430.2)"><text class="rn" x="274.5" y="423.5" style="font-size:15px">141</text><text class="rs rs-free" x="274.5" y="441.5" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="423.2" data-y="96.4" data-base="0" transform="rotate(0 423.2 96.4)"><text class="rn" x="423.2" y="89.6" style="font-size:15px">146</text><text class="rs rs-free" x="423.2" y="107.6" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="565.8" data-y="96.4" data-base="0" transform="rotate(0 565.8 96.4)"><text class="rn" x="565.8" y="89.6" style="font-size:15px">147</text><text class="rs rs-free" x="565.8" y="107.6" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="685.5" data-y="96.4" data-base="0" transform="rotate(0 685.5 96.4)"><text class="rn" x="685.5" y="90.5" style="font-size:13px">148</text><text class="rs rs-free" x="685.5" y="106.1" style="font-size:9px">Свободно</text></g>
+<g class="lbl" data-x="846.2" data-y="144.3" data-base="0" transform="rotate(0 846.2 144.3)"><text class="rn" x="846.2" y="137.6" style="font-size:15px">149</text><text class="rs rs-free" x="846.2" y="155.6" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="511.1" data-y="310.4" data-base="0" transform="rotate(0 511.1 310.4)"><text class="rn" x="511.1" y="303.6" style="font-size:15px">144</text><text class="rs rs-free" x="511.1" y="321.6" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="637.5" data-y="310.4" data-base="0" transform="rotate(0 637.5 310.4)"><text class="rn" x="637.5" y="303.6" style="font-size:15px">150</text><text class="rs rs-free" x="637.5" y="321.6" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="511.1" data-y="426.1" data-base="0" transform="rotate(0 511.1 426.1)"><text class="rn" x="511.1" y="419.4" style="font-size:15px">142</text><text class="rs rs-free" x="511.1" y="437.4" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="637.5" data-y="426.1" data-base="0" transform="rotate(0 637.5 426.1)"><text class="rn" x="637.5" y="419.4" style="font-size:15px">152</text><text class="rs rs-occupied" x="637.5" y="437.4" style="font-size:10px">Занято</text></g>
+<g class="lbl" data-x="878.2" data-y="332.0" data-base="0" transform="rotate(0 878.2 332.0)"><text class="rn" x="878.2" y="325.2" style="font-size:15px">151</text><text class="rs rs-free" x="878.2" y="343.2" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="878.2" data-y="486.2" data-base="0" transform="rotate(0 878.2 486.2)"><text class="rn" x="878.2" y="479.5" style="font-size:15px">153</text><text class="rs rs-free" x="878.2" y="497.5" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="1054.6" data-y="107.4" data-base="0" transform="rotate(0 1054.6 107.4)"><text class="rn" x="1054.6" y="100.7" style="font-size:15px">168</text><text class="rs rs-free" x="1054.6" y="118.7" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="1147.4" data-y="107.4" data-base="0" transform="rotate(0 1147.4 107.4)"><text class="rn" x="1147.4" y="101.6" style="font-size:13px">169</text><text class="rs rs-free" x="1147.4" y="117.2" style="font-size:9px">Свободно</text></g>
+<g class="lbl" data-x="1246.9" data-y="107.4" data-base="0" transform="rotate(0 1246.9 107.4)"><text class="rn" x="1246.9" y="100.7" style="font-size:15px">170</text><text class="rs rs-free" x="1246.9" y="118.7" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="1028.0" data-y="220.1" data-base="0" transform="rotate(0 1028.0 220.1)"><text class="rn" x="1028.0" y="214.3" style="font-size:13px">167</text><text class="rs rs-free" x="1028.0" y="229.9" style="font-size:9px">Свободно</text></g>
+<g class="lbl" data-x="1028.0" data-y="352.8" data-base="0" transform="rotate(0 1028.0 352.8)"><text class="rn" x="1028.0" y="346.9" style="font-size:13px">166</text><text class="rs rs-free" x="1028.0" y="362.5" style="font-size:9px">Свободно</text></g>
+<g class="lbl" data-x="1028.0" data-y="452.4" data-base="0" transform="rotate(0 1028.0 452.4)"><text class="rn" x="1028.0" y="446.6" style="font-size:13px">165</text><text class="rs rs-free" x="1028.0" y="462.2" style="font-size:9px">Свободно</text></g>
+<g class="lbl" data-x="1013.4" data-y="526.1" data-base="0" transform="rotate(0 1013.4 526.1)"><text class="rn" x="1013.4" y="520.2" style="font-size:13px">164</text><text class="rs rs-occupied" x="1013.4" y="535.9" style="font-size:9px">Занято</text></g>
+<g class="lbl" data-x="1176.5" data-y="360.2" data-base="0" transform="rotate(0 1176.5 360.2)"><text class="rn" x="1176.5" y="353.4" style="font-size:15px">163</text><text class="rs rs-free" x="1176.5" y="371.4" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="1357.0" data-y="207.1" data-base="0" transform="rotate(0 1357.0 207.1)"><text class="rn" x="1357.0" y="200.4" style="font-size:15px">171</text><text class="rs rs-free" x="1357.0" y="218.4" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="1357.0" data-y="314.3" data-base="0" transform="rotate(0 1357.0 314.3)"><text class="rn" x="1357.0" y="307.6" style="font-size:15px">172</text><text class="rs rs-free" x="1357.0" y="325.6" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="1357.0" data-y="425.1" data-base="0" transform="rotate(0 1357.0 425.1)"><text class="rn" x="1357.0" y="418.3" style="font-size:15px">173</text><text class="rs rs-free" x="1357.0" y="436.3" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="1371.4" data-y="524.1" data-base="0" transform="rotate(0 1371.4 524.1)"><text class="rn" x="1371.4" y="518.3" style="font-size:13px">162</text><text class="rs rs-occupied" x="1371.4" y="533.9" style="font-size:9px">Занято</text></g>
+<g class="lbl" data-x="1481.4" data-y="524.1" data-base="0" transform="rotate(0 1481.4 524.1)"><text class="rn" x="1481.4" y="518.3" style="font-size:13px">189</text><text class="rs rs-occupied" x="1481.4" y="533.9" style="font-size:9px">Занято</text></g>
+<g class="lbl" data-x="1382.2" data-y="138.7" data-base="0" transform="rotate(0 1382.2 138.7)"><text class="rn" x="1382.2" y="138.7" style="font-size:9px">174</text></g>
+<g class="lbl" data-x="1400.2" data-y="76.7" data-base="0" transform="rotate(0 1400.2 76.7)"><text class="rn" x="1400.2" y="70.0" style="font-size:15px">176</text><text class="rs rs-occupied" x="1400.2" y="88.0" style="font-size:10px">Занято</text></g>
+<g class="lbl" data-x="1484.2" data-y="76.7" data-base="0" transform="rotate(0 1484.2 76.7)"><text class="rn" x="1484.2" y="70.9" style="font-size:13px">177</text><text class="rs rs-occupied" x="1484.2" y="86.5" style="font-size:9px">Занято</text></g>
+<g class="lbl" data-x="1481.4" data-y="138.4" data-base="0" transform="rotate(0 1481.4 138.4)"><text class="rn" x="1481.4" y="138.4" style="font-size:9px">175</text></g>
+<g class="lbl" data-x="1481.4" data-y="186.9" data-base="0" transform="rotate(0 1481.4 186.9)"><text class="rn" x="1481.4" y="181.1" style="font-size:13px">185</text><text class="rs rs-occupied" x="1481.4" y="196.7" style="font-size:9px">Занято</text></g>
+<g class="lbl" data-x="1481.4" data-y="275.5" data-base="0" transform="rotate(0 1481.4 275.5)"><text class="rn" x="1481.4" y="269.6" style="font-size:13px">186</text><text class="rs rs-occupied" x="1481.4" y="285.2" style="font-size:9px">Занято</text></g>
+<g class="lbl" data-x="1471.2" data-y="351.1" data-base="0" transform="rotate(0 1471.2 351.1)"><text class="rn" x="1471.2" y="351.1" style="font-size:9px">187</text></g>
+<g class="lbl" data-x="1481.4" data-y="426.7" data-base="0" transform="rotate(0 1481.4 426.7)"><text class="rn" x="1481.4" y="420.9" style="font-size:13px">188</text><text class="rs rs-occupied" x="1481.4" y="436.5" style="font-size:9px">Занято</text></g>
+<g class="lbl" data-x="1535.1" data-y="43.8" data-base="0" transform="rotate(0 1535.1 43.8)"><text class="rn" x="1535.1" y="43.8" style="font-size:9px">178</text></g>
+<g class="lbl" data-x="1574.8" data-y="58.2" data-base="0" transform="rotate(0 1574.8 58.2)"><text class="rn" x="1574.8" y="58.2" style="font-size:9px">179</text></g>
+<g class="lbl" data-x="1608.0" data-y="58.2" data-base="0" transform="rotate(0 1608.0 58.2)"><text class="rn" x="1608.0" y="58.2" style="font-size:9px">180</text></g>
+<g class="lbl" data-x="1743.8" data-y="112.4" data-base="0" transform="rotate(0 1743.8 112.4)"><text class="rn" x="1743.8" y="105.7" style="font-size:15px">184</text><text class="rs rs-occupied" x="1743.8" y="123.7" style="font-size:10px">Занято</text></g>
+<g class="lbl" data-x="1869.6" data-y="51.3" data-base="0" transform="rotate(0 1869.6 51.3)"><text class="rn" x="1869.6" y="51.3" style="font-size:9px">182</text></g>
+<g class="lbl" data-x="1930.3" data-y="51.3" data-base="0" transform="rotate(0 1930.3 51.3)"><text class="rn" x="1930.3" y="51.3" style="font-size:9px">183</text></g>
+<g class="lbl" data-x="1946.7" data-y="112.0" data-base="0" transform="rotate(0 1946.7 112.0)"><text class="rn" x="1946.7" y="112.0" style="font-size:9px">181</text></g>
+<g class="lbl" data-x="1820.9" data-y="173.1" data-base="0" transform="rotate(0 1820.9 173.1)"><text class="rn" x="1820.9" y="173.1" style="font-size:9px">181г</text></g>
+<g class="lbl" data-x="1930.9" data-y="173.1" data-base="0" transform="rotate(0 1930.9 173.1)"><text class="rn" x="1930.9" y="173.1" style="font-size:9px">181а</text></g>
+<g class="lbl" data-x="1760.4" data-y="505.3" data-base="0" transform="rotate(0 1760.4 505.3)"><text class="rn" x="1760.4" y="495.4" style="font-size:22px">190</text><text class="rs rs-occupied" x="1760.4" y="521.8" style="font-size:15px">Занято</text></g>
+<g class="lbl" data-x="213.1" data-y="736.5" data-base="0" transform="rotate(0 213.1 736.5)"><text class="rn" x="213.1" y="729.8" style="font-size:15px">107</text><text class="rs rs-occupied" x="213.1" y="747.8" style="font-size:10px">Занято</text></g>
+<g class="lbl" data-x="369.8" data-y="736.5" data-base="0" transform="rotate(0 369.8 736.5)"><text class="rn" x="369.8" y="729.8" style="font-size:15px">154</text><text class="rs rs-free" x="369.8" y="747.8" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="533.8" data-y="736.5" data-base="0" transform="rotate(0 533.8 736.5)"><text class="rn" x="533.8" y="729.8" style="font-size:15px">155</text><text class="rs rs-free" x="533.8" y="747.8" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="697.5" data-y="736.5" data-base="0" transform="rotate(0 697.5 736.5)"><text class="rn" x="697.5" y="729.8" style="font-size:15px">156</text><text class="rs rs-occupied" x="697.5" y="747.8" style="font-size:10px">Занято</text></g>
+<g class="lbl" data-x="863.3" data-y="736.5" data-base="0" transform="rotate(0 863.3 736.5)"><text class="rn" x="863.3" y="729.8" style="font-size:15px">157</text><text class="rs rs-free" x="863.3" y="747.8" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="1032.2" data-y="736.5" data-base="0" transform="rotate(0 1032.2 736.5)"><text class="rn" x="1032.2" y="729.8" style="font-size:15px">158</text><text class="rs rs-free" x="1032.2" y="747.8" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="1208.6" data-y="736.5" data-base="0" transform="rotate(0 1208.6 736.5)"><text class="rn" x="1208.6" y="729.8" style="font-size:15px">159</text><text class="rs rs-occupied" x="1208.6" y="747.8" style="font-size:10px">Занято</text></g>
+<g class="lbl" data-x="1366.4" data-y="736.5" data-base="0" transform="rotate(0 1366.4 736.5)"><text class="rn" x="1366.4" y="729.8" style="font-size:15px">160</text><text class="rs rs-occupied" x="1366.4" y="747.8" style="font-size:10px">Занято</text></g>
+<g class="lbl" data-x="1501.9" data-y="736.5" data-base="0" transform="rotate(0 1501.9 736.5)"><text class="rn" x="1501.9" y="729.8" style="font-size:15px">161</text><text class="rs rs-free" x="1501.9" y="747.8" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="232.6" data-y="871.7" data-base="0" transform="rotate(0 232.6 871.7)"><text class="rn" x="232.6" y="864.9" style="font-size:15px">108</text><text class="rs rs-free" x="232.6" y="882.9" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="355.7" data-y="871.7" data-base="0" transform="rotate(0 355.7 871.7)"><text class="rn" x="355.7" y="864.9" style="font-size:15px">110</text><text class="rs rs-free" x="355.7" y="882.9" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="466.1" data-y="871.7" data-base="0" transform="rotate(0 466.1 871.7)"><text class="rn" x="466.1" y="864.9" style="font-size:15px">112</text><text class="rs rs-occupied" x="466.1" y="882.9" style="font-size:10px">Занято</text></g>
+<g class="lbl" data-x="576.4" data-y="871.7" data-base="0" transform="rotate(0 576.4 871.7)"><text class="rn" x="576.4" y="864.9" style="font-size:15px">114</text><text class="rs rs-free" x="576.4" y="882.9" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="689.4" data-y="871.7" data-base="0" transform="rotate(0 689.4 871.7)"><text class="rn" x="689.4" y="864.9" style="font-size:15px">116</text><text class="rs rs-free" x="689.4" y="882.9" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="799.7" data-y="871.7" data-base="0" transform="rotate(0 799.7 871.7)"><text class="rn" x="799.7" y="864.9" style="font-size:15px">118</text><text class="rs rs-occupied" x="799.7" y="882.9" style="font-size:10px">Занято</text></g>
+<g class="lbl" data-x="907.5" data-y="871.7" data-base="0" transform="rotate(0 907.5 871.7)"><text class="rn" x="907.5" y="864.9" style="font-size:15px">120</text><text class="rs rs-free" x="907.5" y="882.9" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="1017.8" data-y="871.7" data-base="0" transform="rotate(0 1017.8 871.7)"><text class="rn" x="1017.8" y="864.9" style="font-size:15px">122</text><text class="rs rs-free" x="1017.8" y="882.9" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="1128.4" data-y="871.7" data-base="0" transform="rotate(0 1128.4 871.7)"><text class="rn" x="1128.4" y="864.9" style="font-size:15px">124</text><text class="rs rs-free" x="1128.4" y="882.9" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="1239.0" data-y="871.7" data-base="0" transform="rotate(0 1239.0 871.7)"><text class="rn" x="1239.0" y="864.9" style="font-size:15px">126</text><text class="rs rs-free" x="1239.0" y="882.9" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="1349.5" data-y="871.7" data-base="0" transform="rotate(0 1349.5 871.7)"><text class="rn" x="1349.5" y="864.9" style="font-size:15px">128</text><text class="rs rs-free" x="1349.5" y="882.9" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="1460.1" data-y="871.7" data-base="0" transform="rotate(0 1460.1 871.7)"><text class="rn" x="1460.1" y="864.9" style="font-size:15px">130</text><text class="rs rs-occupied" x="1460.1" y="882.9" style="font-size:10px">Занято</text></g>
+<g class="lbl" data-x="1570.4" data-y="871.7" data-base="0" transform="rotate(0 1570.4 871.7)"><text class="rn" x="1570.4" y="864.9" style="font-size:15px">132</text><text class="rs rs-free" x="1570.4" y="882.9" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="1680.8" data-y="871.7" data-base="0" transform="rotate(0 1680.8 871.7)"><text class="rn" x="1680.8" y="864.9" style="font-size:15px">134</text><text class="rs rs-occupied" x="1680.8" y="882.9" style="font-size:10px">Занято</text></g>
+<g class="lbl" data-x="1791.6" data-y="871.7" data-base="0" transform="rotate(0 1791.6 871.7)"><text class="rn" x="1791.6" y="864.9" style="font-size:15px">136</text><text class="rs rs-occupied" x="1791.6" y="882.9" style="font-size:10px">Занято</text></g>
+<g class="lbl" data-x="1905.5" data-y="871.7" data-base="0" transform="rotate(0 1905.5 871.7)"><text class="rn" x="1905.5" y="864.9" style="font-size:15px">138</text><text class="rs rs-free" x="1905.5" y="882.9" style="font-size:10px">Свободно</text></g>
+<g class="lbl" data-x="1856.3" data-y="173.1" data-base="0" transform="rotate(0 1856.3 173.1)"><text class="rn" x="1856.3" y="173.1" style="font-size:9px">181в</text></g>
+<g class="lbl" data-x="1884.5" data-y="173.1" data-base="0" transform="rotate(0 1884.5 173.1)"><text class="rn" x="1884.5" y="173.1" style="font-size:9px">181б</text></g>
+<g class="lbl" data-x="284.4" data-y="827.6" data-base="0" transform="rotate(0 284.4 827.6)"><text class="rn" x="284.4" y="827.6" style="font-size:8px">109</text></g>
+<g class="lbl" data-x="316.8" data-y="827.6" data-base="0" transform="rotate(0 316.8 827.6)"><text class="rn" x="316.8" y="827.6" style="font-size:8px">111</text></g>
+<g class="lbl" data-x="427.9" data-y="827.6" data-base="0" transform="rotate(0 427.9 827.6)"><text class="rn" x="427.9" y="827.6" style="font-size:8px">113</text></g>
+<g class="lbl" data-x="538.0" data-y="827.6" data-base="0" transform="rotate(0 538.0 827.6)"><text class="rn" x="538.0" y="827.6" style="font-size:8px">115</text></g>
+<g class="lbl" data-x="725.7" data-y="827.6" data-base="0" transform="rotate(0 725.7 827.6)"><text class="rn" x="725.7" y="827.6" style="font-size:8px">117</text></g>
+<g class="lbl" data-x="758.0" data-y="827.6" data-base="0" transform="rotate(0 758.0 827.6)"><text class="rn" x="758.0" y="827.6" style="font-size:8px">119</text></g>
+<g class="lbl" data-x="946.2" data-y="827.6" data-base="0" transform="rotate(0 946.2 827.6)"><text class="rn" x="946.2" y="827.6" style="font-size:8px">121</text></g>
+<g class="lbl" data-x="979.4" data-y="827.6" data-base="0" transform="rotate(0 979.4 827.6)"><text class="rn" x="979.4" y="827.6" style="font-size:8px">123</text></g>
+<g class="lbl" data-x="1166.8" data-y="827.6" data-base="0" transform="rotate(0 1166.8 827.6)"><text class="rn" x="1166.8" y="827.6" style="font-size:8px">125</text></g>
+<g class="lbl" data-x="1200.2" data-y="827.6" data-base="0" transform="rotate(0 1200.2 827.6)"><text class="rn" x="1200.2" y="827.6" style="font-size:8px">127</text></g>
+<g class="lbl" data-x="1388.0" data-y="827.6" data-base="0" transform="rotate(0 1388.0 827.6)"><text class="rn" x="1388.0" y="827.6" style="font-size:8px">129</text></g>
+<g class="lbl" data-x="1421.2" data-y="827.6" data-base="0" transform="rotate(0 1421.2 827.6)"><text class="rn" x="1421.2" y="827.6" style="font-size:8px">131</text></g>
+<g class="lbl" data-x="1608.9" data-y="827.6" data-base="0" transform="rotate(0 1608.9 827.6)"><text class="rn" x="1608.9" y="827.6" style="font-size:8px">133</text></g>
+<g class="lbl" data-x="1642.1" data-y="827.6" data-base="0" transform="rotate(0 1642.1 827.6)"><text class="rn" x="1642.1" y="827.6" style="font-size:8px">135</text></g>
+<g class="lbl" data-x="1830.8" data-y="827.6" data-base="0" transform="rotate(0 1830.8 827.6)"><text class="rn" x="1830.8" y="827.6" style="font-size:8px">137</text></g>
+<g class="lbl" data-x="1863.2" data-y="827.6" data-base="0" transform="rotate(0 1863.2 827.6)"><text class="rn" x="1863.2" y="827.6" style="font-size:8px">139</text></g>
+<g class="lbl" data-x="178.9" data-y="129.6" data-base="0" transform="rotate(0 178.9 129.6)"><text class="rn" x="178.9" y="129.6" style="font-size:8px">101</text></g>
+<g class="lbl" data-x="178.9" data-y="161.7" data-base="0" transform="rotate(0 178.9 161.7)"><text class="rn" x="178.9" y="161.7" style="font-size:8px">103</text></g>
+<g class="lbl" data-x="177.7" data-y="372.6" data-base="0" transform="rotate(0 177.7 372.6)"><text class="rn" x="177.7" y="372.6" style="font-size:9px">105</text></g>
+</g>
+<polygon class="bld-outline" pointer-events="none" points="35.1,29.9 1963.5,29.9 1963.5,927.6 183.2,927.6"/>
+</svg>
