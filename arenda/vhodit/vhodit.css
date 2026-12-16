@@ -1,0 +1,242 @@
+/* Страница «Что входит в аренду» — дополнения к arenda.css */
+
+.vhodit-page {
+  padding: 24px 0 64px;
+}
+
+.vhodit-draft {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border: 2px dashed #e8a317;
+  background: #fff8e6;
+  color: #5c4a1f;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.vhodit-page h1 {
+  font-family: var(--arenda-font-display);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  margin: 0 0 12px;
+  line-height: 1.15;
+}
+
+.vhodit-lead {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--arenda-text-muted);
+  max-width: 52rem;
+  margin: 0 0 40px;
+}
+
+.vhodit-section {
+  margin-bottom: 48px;
+}
+
+.vhodit-section__title {
+  font-family: var(--arenda-font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.vhodit-section__note {
+  margin: 0 0 20px;
+  font-size: 0.95rem;
+  color: var(--arenda-text-muted);
+  font-style: italic;
+}
+
+.vhodit-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.vhodit-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 16px 16px;
+  border: 1px solid var(--arenda-card-border);
+  border-radius: 10px;
+  background: var(--arenda-bg);
+  min-width: 0;
+}
+
+.vhodit-tile--muted {
+  background: var(--arenda-card-muted);
+}
+
+.vhodit-tile__badge {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  line-height: 1.25;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #e8eef5;
+  color: #3d4f66;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.vhodit-tile__icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  color: var(--arenda-footer-top);
+}
+
+.vhodit-tile__icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vhodit-tile__title {
+  font-family: var(--arenda-font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.vhodit-tile__text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--arenda-text-muted);
+}
+
+.vhodit-prose {
+  max-width: 52rem;
+}
+
+.vhodit-prose h3 {
+  font-family: var(--arenda-font-display);
+  font-size: 1.15rem;
+  margin: 24px 0 8px;
+}
+
+.vhodit-prose h3:first-child {
+  margin-top: 0;
+}
+
+.vhodit-prose p {
+  margin: 0 0 12px;
+  line-height: 1.55;
+}
+
+.vhodit-prose .vhodit-prose__status {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: var(--arenda-text-muted);
+}
+
+.vhodit-table-wrap {
+  overflow-x: auto;
+  margin-top: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.vhodit-table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.vhodit-table th,
+.vhodit-table td {
+  border: 1px solid var(--arenda-card-border);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.vhodit-table th {
+  background: var(--arenda-card-muted);
+  font-family: var(--arenda-font-display);
+  font-weight: 600;
+}
+
+.vhodit-table .vhodit-table__badge {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #e8eef5;
+  color: #3d4f66;
+}
+
+.vhodit-footnote {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: var(--arenda-text-muted);
+  font-style: italic;
+  max-width: 52rem;
+}
+
+.vhodit-cta {
+  margin-top: 48px;
+  padding: 28px 24px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2f88cf 0%, #243044 100%);
+  color: var(--arenda-text-on-dark);
+  text-align: center;
+}
+
+.vhodit-cta p {
+  margin: 0 0 20px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.vhodit-cta__contacts {
+  margin-top: 16px;
+  font-size: 0.95rem;
+  opacity: 0.95;
+}
+
+.vhodit-cta__contacts a {
+  color: inherit;
+}
+
+.vhodit-cta .arenda-btn-primary {
+  background: #fff;
+  color: #243044;
+}
+
+.vhodit-cta .arenda-btn-primary:hover {
+  filter: brightness(0.95);
+}
+
+@media (max-width: 390px) {
+  .vhodit-page {
+    padding-top: 16px;
+  }
+
+  .vhodit-tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .vhodit-table {
+    font-size: 0.85rem;
+  }
+
+  .vhodit-table th,
+  .vhodit-table td {
+    padding: 8px;
+  }
+}
