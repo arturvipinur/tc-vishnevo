@@ -265,10 +265,10 @@
 
       if (status) {
         status.hidden = false;
-        status.textContent = "Черновик: отправка ещё не подключена";
+        status.textContent = "Спасибо! Это демо-версия: заявка никуда не отправлена.";
         status.focus();
       } else {
-        window.alert("Черновик: отправка ещё не подключена");
+        window.alert("Спасибо! Это демо-версия: заявка никуда не отправлена.");
       }
     });
   }
@@ -338,7 +338,7 @@
         form.reportValidity();
         return;
       }
-      window.alert("Черновик: отправка ещё не подключена");
+      window.alert("Спасибо! Это демо-версия: заявка никуда не отправлена.");
       closeAllModals();
     });
   }
