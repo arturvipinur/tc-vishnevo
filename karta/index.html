@@ -95,7 +95,11 @@
         <button type="button" id="kt-center" class="kt-center-btn" aria-label="По центру" title="По центру"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         <button type="button" id="kt-rotate" aria-label="Повернуть на 90°" title="Повернуть на 90°">↻</button>
         <button type="button" id="kt-north" aria-label="Север: вернуть поворот и масштаб" title="Север / сброс"><span id="kt-north-arrow" class="kt-north-arrow">▲</span><small>С</small></button>
-    
+        <button type="button" id="kt-help" class="kt-help-btn" title="Как пользоваться" aria-label="Как пользоваться картой">?</button>
+      </div>
+      <div id="kt-route-bar" class="kt-route-bar" hidden>
+        <span>Маршрут на схеме</span>
+        <button type="button" id="kt-route-clear" class="kt-btn kt-btn--ghost">Убрать маршрут</button>
       </div>
     </div>
 
@@ -146,6 +150,8 @@
               <div><dt>Почта</dt><dd><a href="mailto:mail@почта.рф">mail@почта.рф</a></dd></div>
             </dl>
             <div class="kt-card__actions">
+              <button type="button" id="kt-c-route-vhod" class="kt-btn kt-btn--ghost">Маршрут от входа</button>
+              <button type="button" id="kt-c-route-wc" class="kt-btn kt-btn--ghost">До туалетов</button>
               <a id="kt-c-rent" class="kt-btn" href="../arenda/zayavka/?tip=pomeshcheniya">Арендовать</a>
               <button type="button" id="kt-c-link" class="kt-btn kt-btn--ghost">Ссылка на это помещение</button>
               <span id="kt-c-copied" class="kt-copied" hidden>Ссылка скопирована</span>
@@ -182,6 +188,7 @@
       <p id="kt-saved-empty" class="kt-saved-empty" hidden>Нет сохранённых помещений. Нажмите ☆ в карточке или в списке слева.</p>
       <div class="kt-saved-actions kt-saved-no-print">
         <button type="button" id="kt-saved-print" class="kt-btn">Печать</button>
+        <button type="button" id="kt-saved-pdf" class="kt-btn">Скачать PDF</button>
         <button type="button" id="kt-saved-clear" class="kt-btn kt-btn--ghost">Очистить всё</button>
       </div>
     </div>
@@ -215,8 +222,11 @@
   <div id="kt-live" class="vh" aria-live="polite"></div>
 </div>
 <script src="../magaziny/harakter.js"></script>
+<script src="karta-pdf.js"></script>
+<script src="karta-tour.js"></script>
 <script src="karta.js"></script>
 <script type="module" src="karta3d.js"></script>
+<script type="module" src="karta-boot.mjs"></script>
 <script src="../common/nav.js"></script>
 <script src="karta-nav.js"></script>
 </body>

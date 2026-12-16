@@ -1,0 +1,10 @@
+Библиотеки карты (задача 78, 16.12.2026). Источник файлов: work/vendor-77/staging/karta-vendor/
+
+camera-controls 3.1.2 — MIT — https://github.com/yomotsu/camera-controls
+troika-three-text 0.54.0 (+ troika-three-utils, troika-worker-utils, webgl-sdf-generator, bidi-js) — MIT — https://github.com/protectwise/troika
+three-pathfinding 1.3.0 — MIT — https://github.com/donmccurdy/three-pathfinding
+Fuse.js 7.5.0 (fuse.basic) — Apache-2.0 — https://github.com/krisk/Fuse
+jsPDF 4.2.1 — MIT — https://github.com/parallax/jsPDF
+driver.js 1.14.0 — MIT — https://github.com/kamranahmedse/driver.js
+Three.js r160 (three.module.min.js, уже на карте) — MIT — https://github.com/mrdoob/three.js
+PT Sans Regular/Bold — SIL Open Font License 1.1 — https://github.com/google/fonts/tree/main/ofl/ptsans (текст: vendor/PTSans-OFL.txt)

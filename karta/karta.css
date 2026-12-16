@@ -21,7 +21,7 @@ a{color:inherit}
 .kt-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}
 .kt-viewport.is-drag{cursor:grabbing}
 .kt-stage{position:absolute;left:0;top:0;transform-origin:0 0}
-.kt-stage.is-anim{transition:transform .35s ease}
+.kt-stage.is-anim{transition:transform .5s ease}
 .kt-stage svg{display:block;overflow:visible}
 
 /* стиль схемы (как был) */
@@ -54,14 +54,17 @@ a{color:inherit}
   display:flex;align-items:center;justify-content:center;
   padding:3px 7px;border-radius:999px;
   background:#FFD54F;color:#1F2430;text-decoration:none;
-  font-weight:700;font-size:9.5px;line-height:1.12;
+  font-weight:700;font-size:13px;line-height:1.15;
   text-align:center;letter-spacing:.02em;
+  white-space:nowrap;
   border:1.5px solid #D9A900;box-shadow:0 1px 5px rgba(20,30,50,.2);
   touch-action:none;-webkit-tap-highlight-color:transparent;
 }
 .kt-map-room-btn:hover{background:#F2C722}
+.kt-map-room-btn.kt-map-room-btn--wrap{white-space:normal;line-height:1.12}
+.kt-map-room-ui--inside .kt-map-room-btn{max-width:100%}
 @media (max-width:760px){
-  .kt-map-room-btn{font-size:10.5px;padding:6px 8px;min-height:40px}
+  .kt-map-room-btn{font-size:12px;padding:6px 8px;min-height:36px}
 }
 .kt-map-room-lead{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
 .kt-map-room-lead polyline{fill:none;stroke:#C99200;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -390,6 +393,11 @@ a{color:inherit}
 .kt-saved-rm{border:0;background:none;color:#C62828;font-size:18px;line-height:1;padding:4px 8px}
 .kt-saved-empty{margin:0;color:#6B7280;font-size:14px}
 .kt-saved-actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+
+.kt-help-btn{min-width:34px;height:34px;border-radius:8px;border:1px solid rgba(31,42,58,.12);background:#fff;font-weight:700;font-size:16px;line-height:1}
+.kt-help-btn:hover{background:#F5F7FA}
+.kt-route-bar{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.96);box-shadow:0 2px 12px rgba(20,30,50,.15);font-size:13px;font-weight:600}
+.kt-route-toast{position:absolute;left:50%;bottom:108px;transform:translateX(-50%);z-index:9;max-width:min(92vw,420px);padding:10px 14px;border-radius:10px;background:#1F2A3A;color:#fff;font-size:13px;font-weight:600;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.2)}
 
 @media print{
   body{background:#fff}

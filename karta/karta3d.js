@@ -3,6 +3,11 @@
  */
 import * as THREE from './vendor/three.module.min.js';
 import { MapControls } from './vendor/MapControls.js';
+import { Text, configureTextBuilder } from './vendor/troika-three-text.esm.min.js';
+
+const TROIKA_VENDOR = new URL('./vendor/', import.meta.url).href;
+configureTextBuilder({ unicodeFontsURL: TROIKA_VENDOR });
+const LABEL_FONT = TROIKA_VENDOR + 'PTSans-Regular.ttf';
 
 const COLORS = {
   free: 0xffffff,
@@ -151,6 +156,7 @@ export function initKarta3D(opts) {
   let building = null;
   let shopMeshes = new Map();
   let labelSprites = new Map();
+  let routeLine = null;
   let bounds = { minX: 0, minY: 0, maxX: 1, maxY: 1, cx: 0, cy: 0, w: 1, h: 1 };
   let floorKey = '1';
   let heightAnim = 1;
@@ -223,50 +229,37 @@ export function initKarta3D(opts) {
       });
     }
     shopMeshes.clear();
+    labelSprites.forEach((rec) => {
+      if (rec.mesh) {
+        root.remove(rec.mesh);
+        rec.mesh.dispose();
+      }
+    });
     labelSprites.clear();
+  if (routeLine) {
+      root.remove(routeLine);
+      routeLine.geometry.dispose();
+      routeLine.material.dispose();
+      routeLine = null;
+    }
     building = null;
   }
 
-  function makeLabelSprite(text, compact) {
-    const fs = compact ? 26 : 30;
-    const pad = 8;
-    const cv = document.createElement('canvas');
-    const ctx = cv.getContext('2d');
-    ctx.font = '700 ' + fs + 'px "PT Sans", Arial, sans-serif';
-    const tw = ctx.measureText(text).width;
-    cv.width = Math.ceil(tw + pad * 2);
-    cv.height = fs + pad * 2;
-    ctx.font = '700 ' + fs + 'px "PT Sans", Arial, sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.92)';
-    ctx.strokeStyle = 'rgba(58,64,75,0.35)';
-    ctx.lineWidth = 3;
-    const r = 6;
-    const w = cv.width;
-    const h = cv.height;
-    ctx.beginPath();
-    ctx.moveTo(r, 0);
-    ctx.lineTo(w - r, 0);
-    ctx.quadraticCurveTo(w, 0, w, r);
-    ctx.lineTo(w, h - r);
-    ctx.quadraticCurveTo(w, h, w - r, h);
-    ctx.lineTo(r, h);
-    ctx.quadraticCurveTo(0, h, 0, h - r);
-    ctx.lineTo(0, r);
-    ctx.quadraticCurveTo(0, 0, r, 0);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#3a404b';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(text, w / 2, h / 2);
-    const tex = new THREE.CanvasTexture(cv);
-    tex.needsUpdate = true;
-    const mat = new THREE.SpriteMaterial({ map: tex, depthTest: true, transparent: true });
-    const sp = new THREE.Sprite(mat);
-    const sc = compact ? LABEL_SCALE_MIN : 0.78;
-    sp.scale.set(cv.width * sc, cv.height * sc, 1);
-    return sp;
+  function makeLabelText(text, compact) {
+    const t = new Text();
+    t.text = text;
+    t.font = LABEL_FONT;
+    t.fontSize = compact ? 11 : 13;
+    t.fontWeight = 700;
+    t.color = 0x3a404b;
+    t.anchorX = 'center';
+    t.anchorY = 'middle';
+    t.outlineWidth = '8%';
+    t.outlineColor = 0xffffff;
+    t.outlineOpacity = 0.85;
+    t.maxWidth = compact ? 48 : 72;
+    t.sync();
+    return t;
   }
 
   /** Микро-помещения: площадь полигона < MICRO_POLY_AREA — подпись только при наведении */
@@ -394,15 +387,16 @@ export function initKarta3D(opts) {
 
       const c = centroid2d(pts);
       const lbl = labelText(room) || id.split('-').pop();
-      const sp = makeLabelSprite(lbl, area < 8000);
+      const compact = area < 8000;
+      const txt = makeLabelText(lbl, compact);
       const isMicro = isMicroShopArea(area);
       if (isMicro) {
-        sp.visible = false;
+        txt.visible = false;
         mesh.userData.microLabel = lbl;
       }
-      sp.position.set(c.x, fullH * heightAnim + 22, c.y);
-      root.add(sp);
-      labelSprites.set(id, { sprite: sp, fullH, micro: isMicro, label: lbl });
+      txt.position.set(c.x, fullH * heightAnim + 22, c.y);
+      root.add(txt);
+      labelSprites.set(id, { mesh: txt, fullH, micro: isMicro, label: lbl });
     });
 
     updateExtrudeHeights();
@@ -425,8 +419,8 @@ export function initKarta3D(opts) {
       const lift = mesh.userData.selected ? liftAnim * 14 : 0;
       mesh.position.y = 0.2 + lift;
       const lbl = labelSprites.get(id);
-      if (lbl) {
-        lbl.sprite.position.y = h0 + 18 + lift;
+      if (lbl && lbl.mesh) {
+        lbl.mesh.position.y = h0 + 18 + lift;
       }
     });
     needsRender = true;
@@ -731,7 +725,7 @@ export function initKarta3D(opts) {
     const dir = camera.position.clone().sub(controls.target);
     if (dir.lengthSq() < 1) dir.set(0, 1, 1);
     dir.normalize().multiplyScalar(dist);
-    tweenCam(target.clone().add(dir), target, 420, () => {
+    tweenCam(target.clone().add(dir), target, 500, () => {
       if (myGen !== focusGen) return;
       applyViewInsets();
       requestAnimationFrame(() => {
@@ -913,6 +907,29 @@ export function initKarta3D(opts) {
     }
   }
 
+  function setRoutePath(points) {
+    if (routeLine) {
+      root.remove(routeLine);
+      routeLine.geometry.dispose();
+      routeLine.material.dispose();
+      routeLine = null;
+    }
+    if (!points || points.length < 2 || !active) return;
+    const verts = [];
+    points.forEach((p) => {
+      verts.push(p.x - bounds.cx, 8 + heightAnim * 12, p.y - bounds.cy);
+    });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+    routeLine = new THREE.Line(
+      geo,
+      new THREE.LineBasicMaterial({ color: 0xe53935, linewidth: 3, depthTest: false })
+    );
+    routeLine.renderOrder = 999;
+    root.add(routeLine);
+    needsRender = true;
+  }
+
   window.Karta3D = {
     setActive,
     rebuildFromSvg,
@@ -923,6 +940,7 @@ export function initKarta3D(opts) {
     syncViewportInsets: applyViewInsets,
     measureRoomCenter: measureRoomCenter3d,
     measureRoomScreenBox: measureRoomScreenBox3d,
+    setRoutePath,
     isActive: () => active,
     getView: () => ({
       transitioning,

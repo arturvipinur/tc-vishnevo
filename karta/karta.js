@@ -14,6 +14,7 @@
   var v = { s: 1, r: 0, tx: 0, ty: 0 };
   var minS = 0.1, maxS = 8, fitS = 1;
   var query = '', fStatus = '';
+  var fuseIndex = null;
   var SAVED_KEY = 'vishnevo-karta-saved-v1';
   var savedIds = [];
 
@@ -197,7 +198,7 @@
   }
   function animate(fn) {
     stage.classList.add('is-anim'); fn(); apply();
-    clearTimeout(animate.t); animate.t = setTimeout(function () { stage.classList.remove('is-anim'); }, 380);
+    clearTimeout(animate.t); animate.t = setTimeout(function () { stage.classList.remove('is-anim'); }, 520);
   }
   /* подписи всегда читаемы */
   function uprightLabels() {
@@ -341,6 +342,14 @@
   var mapRoomBtn = $('kt-map-room-btn');
   var mapRoomLead = mapRoomUi ? mapRoomUi.querySelector('.kt-map-room-lead') : null;
   var mapRoomLeadLine = mapRoomLead ? mapRoomLead.querySelector('polyline') : null;
+  function leadIsHidden() {
+    return !mapRoomLead || mapRoomLead.hasAttribute('hidden');
+  }
+  function setLeadHidden(hide) {
+    if (!mapRoomLead) return;
+    if (hide) mapRoomLead.setAttribute('hidden', '');
+    else mapRoomLead.removeAttribute('hidden');
+  }
   var mapBtnDrag = null;
   var mapBtnSuppressClick = false;
   function pomHref(r) {
@@ -396,33 +405,23 @@
       rect.x + rect.w <= box.maxX - pad && rect.y + rect.h <= box.maxY - pad;
   }
   function placeCalloutNear(rcx, rcy, rhw, rhh, btnW, btnH) {
-    var fa = freeArea();
-    var gap = 6;
-    var prefDx = fa.x + fa.w / 2 - rcx, prefDy = fa.y + fa.h / 2 - rcy;
-    var pl = Math.hypot(prefDx, prefDy) || 1;
-    prefDx /= pl; prefDy /= pl;
-    var dirs = [
-      [prefDx, prefDy],
-      [-prefDy, prefDx],
-      [prefDy, -prefDx],
-      [-prefDx, -prefDy],
-      [1, 0], [-1, 0], [0, 1], [0, -1]
-    ];
+    var gap = mob() ? 7 : 9;
+    var cardDirs = [[0, -1], [0, 1], [1, 0], [-1, 0], [0.75, -0.75], [-0.75, -0.75], [0.75, 0.75], [-0.75, 0.75]];
     var best = null, bestScore = Infinity, bestMeta = null;
-    for (var i = 0; i < dirs.length; i++) {
-      var dx = dirs[i][0], dy = dirs[i][1];
+    for (var i = 0; i < cardDirs.length; i++) {
+      var dx = cardDirs[i][0], dy = cardDirs[i][1];
       var dl = Math.hypot(dx, dy) || 1;
       dx /= dl; dy /= dl;
       var edgeDist = aabbRayExtent(rhw, rhh, dx, dy);
-      var dist = edgeDist + gap + btnH / 2;
-      var idealCx = rcx + dx * dist, idealCy = rcy + dy * dist;
+      var idealNear = edgeDist + gap + btnH / 2;
+      var idealCx = rcx + dx * idealNear, idealCy = rcy + dy * idealNear;
       var rect = clampBtnRect(idealCx, idealCy, btnW, btnH);
       var drift = Math.hypot(rect.cx - idealCx, rect.cy - idealCy);
-      var nearRoom = Math.hypot(rect.cx - rcx, rect.cy - rcy) - edgeDist;
+      var nearRoom = Math.hypot(rect.cx - rcx, rect.cy - rcy);
       var overlapRoom = !(rect.x + rect.w < rcx - rhw || rect.x > rcx + rhw ||
         rect.y + rect.h < rcy - rhh || rect.y > rcy + rhh);
-      var score = drift + (i === 0 ? 0 : 4) + (overlapRoom ? 18 : 0) +
-        Math.max(0, nearRoom - (btnH + gap * 2)) * 0.35;
+      var gapSlack = Math.max(0, nearRoom - idealNear - 6);
+      var score = drift + i * 0.5 + (overlapRoom ? 24 : 0) + gapSlack * 4;
       if (score < bestScore) {
         bestScore = score;
         best = rect;
@@ -431,10 +430,52 @@
     }
     return { rect: best || clampBtnRect(rcx, rcy + rhh + gap + btnH / 2, btnW, btnH), meta: bestMeta };
   }
+  var _insideBtnMeasureCtx;
+  function insideBtnHorizPad() {
+    if (!mapRoomBtn) return mob() ? 19 : 17;
+    var cs = getComputedStyle(mapRoomBtn);
+    return parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) +
+      parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+  }
+  function measureInsideBtnTextPx(fs) {
+    if (!_insideBtnMeasureCtx) {
+      var c = document.createElement('canvas');
+      _insideBtnMeasureCtx = c.getContext('2d');
+    }
+    var fam = mapRoomBtn ? getComputedStyle(mapRoomBtn).fontFamily : 'system-ui,sans-serif';
+    _insideBtnMeasureCtx.font = '700 ' + fs + 'px ' + fam;
+    return _insideBtnMeasureCtx.measureText('Информация по помещению').width;
+  }
+  function insideBtnMetrics(roomBox) {
+    var roomW = Math.max(0, roomBox.w);
+    var fsMin = 12, fsMax = mob() ? 14 : 16;
+    var hPad = insideBtnHorizPad();
+    var fs = fsMin, wrap = false, btnW = roomW;
+    for (var tryFs = fsMax; tryFs >= fsMin; tryFs--) {
+      var tw = measureInsideBtnTextPx(tryFs);
+      if (tw + hPad <= roomW + 0.5) {
+        fs = tryFs;
+        wrap = false;
+        btnW = Math.min(roomW, Math.ceil(tw) + hPad);
+        break;
+      }
+    }
+    if (measureInsideBtnTextPx(fsMin) + hPad > roomW + 0.5) {
+      wrap = true;
+      fs = fsMin;
+      btnW = roomW;
+    }
+    var btnH = wrap ? Math.max(mob() ? 38 : 34, fs * 2 + 8) : Math.max(mob() ? 36 : 26, fs + 10);
+    return { fs: fs, wrap: wrap, btnH: btnH, btnW: btnW };
+  }
   function hideMapRoomBtn() {
     if (mapRoomUi) mapRoomUi.hidden = true;
     if (mapRoomBtn) mapRoomBtn.hidden = true;
-    if (mapRoomLead) mapRoomLead.hidden = true;
+    setLeadHidden(true);
+    if (mapRoomBtn) {
+      mapRoomBtn.style.fontSize = '';
+      mapRoomBtn.classList.remove('kt-map-room-btn--wrap');
+    }
     window.KartaAPI._mapRoomState = { visible: false };
   }
   function applyMapRoomBtnLayout(rect, mode, leadX, leadY, r, leadHalfW, leadHalfH) {
@@ -446,6 +487,7 @@
     mapRoomBtn.style.width = rect.w + 'px';
     mapRoomBtn.style.height = rect.h + 'px';
     mapRoomUi.classList.toggle('kt-map-room-ui--callout', mode === 'callout');
+    mapRoomUi.classList.toggle('kt-map-room-ui--inside', mode === 'inside');
     if (mode === 'callout' && mapRoomLeadLine && mapRoomLead) {
       var vb = vpRect();
       var vw = Math.max(1, Math.round(vb.width)), vh = Math.max(1, Math.round(vb.height));
@@ -459,16 +501,18 @@
       var edgeDist = aabbRayExtent(rhw, rhh, tdx, tdy);
       var sx = leadX + tdx * edgeDist;
       var sy = leadY + tdy * edgeDist;
-      var btnR = Math.max(rect.w, rect.h) / 2 + 2;
-      var ex = bx - tdx * btnR;
-      var ey = by - tdy * btnR;
+      var bhw = rect.w / 2, bhh = rect.h / 2;
+      var btnEdge = aabbRayExtent(bhw, bhh, tdx, tdy);
+      var leadPad = 1.5;
+      var ex = bx + tdx * (btnEdge + leadPad);
+      var ey = by + tdy * (btnEdge + leadPad);
       mapRoomLeadLine.setAttribute('points', sx + ',' + sy + ' ' + ex + ',' + ey);
-      mapRoomLead.hidden = false;
-    } else if (mapRoomLead) mapRoomLead.hidden = true;
+      setLeadHidden(false);
+    } else setLeadHidden(true);
     mapRoomUi.hidden = false;
     mapRoomBtn.hidden = false;
     var leadInfo = { leadVisible: false, leadLen: 0, calloutGap: 0 };
-    if (mode === 'callout' && mapRoomLead && !mapRoomLead.hidden && mapRoomLeadLine) {
+    if (mode === 'callout' && mapRoomLead && !leadIsHidden() && mapRoomLeadLine) {
       leadInfo.leadVisible = true;
       var pts = mapRoomLeadLine.getAttribute('points') || '';
       var nums = pts.trim().split(/[\s,]+/).map(Number).filter(function (n) { return !isNaN(n); });
@@ -477,9 +521,23 @@
       var tln = Math.hypot(toRoomX, toRoomY) || 1;
       var rhwL = leadHalfW > 0 ? leadHalfW : 10;
       var edgeD = aabbRayExtent(rhwL, leadHalfH > 0 ? leadHalfH : 8, toRoomX / tln, toRoomY / tln);
-      leadInfo.calloutGap = Math.round(Math.max(0, tln - edgeD - Math.max(rect.w, rect.h) / 2));
+      var btnHalf = aabbRayExtent(rect.w / 2, rect.h / 2, toRoomX / tln, toRoomY / tln);
+      leadInfo.calloutGap = Math.round(Math.max(0, tln - edgeD - btnHalf - 1.5));
     }
-    window.KartaAPI._mapRoomState = Object.assign({ visible: true, href: mapRoomBtn.href, mode: mode }, leadInfo);
+    var btnTypo = { fontSizePx: 0, textLines: 1 };
+    if (mode === 'inside') {
+      var cm = insideBtnMetrics({ w: rect.w, h: rect.h });
+      mapRoomBtn.style.fontSize = cm.fs + 'px';
+      mapRoomBtn.classList.toggle('kt-map-room-btn--wrap', cm.wrap);
+      btnTypo.fontSizePx = cm.fs;
+      btnTypo.textLines = cm.wrap ? 2 : 1;
+    } else {
+      mapRoomBtn.style.fontSize = mob() ? '12px' : '13px';
+      mapRoomBtn.classList.remove('kt-map-room-btn--wrap');
+      btnTypo.fontSizePx = mob() ? 12 : 13;
+      btnTypo.textLines = 1;
+    }
+    window.KartaAPI._mapRoomState = Object.assign({ visible: true, href: mapRoomBtn.href, mode: mode }, leadInfo, btnTypo);
   }
   function clampBtnInsideBox(cx, cy, bw, bh, box) {
     var x = cx - bw / 2, y = cy - bh / 2;
@@ -490,7 +548,6 @@
   function layoutMapRoomBtn2d(r) {
     var box = shopScreenBox(selected);
     if (!box) { hideMapRoomBtn(); return; }
-    var btnH = mob() ? 40 : 26;
     var lbl = findLabelGroup(r);
     var anchorSx = box.cx, anchorSy = box.cy;
     if (lbl) {
@@ -502,18 +559,24 @@
     }
     var wm = shopWorldMetrics($('shop-' + selected));
     var rhw = Math.max(4, box.w / 2), rhh = Math.max(4, box.h / 2);
-    var insideW = Math.min(mob() ? 168 : 142, Math.max(0, box.w - 4));
+    var roomBtnW = Math.max(0, box.w - 4);
+    var insideProbe = insideBtnMetrics({ w: roomBtnW, h: box.h });
+    var btnH = insideProbe.btnH;
+    var btnW = insideProbe.btnW;
     var inside = wm.w >= 62 && wm.h >= 36;
-    if (inside && (insideW < 58 || box.h < btnH + 4)) inside = false;
+    if (inside && (btnW < 56 || box.h < btnH + 4)) inside = false;
     var mode = inside ? 'inside' : 'callout';
     var rect;
     if (mode === 'inside') {
+      btnH = insideProbe.btnH;
+      btnW = insideProbe.btnW;
       var cy = Math.min(anchorSy + btnH / 2 + 3, box.maxY - btnH / 2 - 2);
-      rect = clampBtnInsideBox(anchorSx, cy, insideW, btnH, box);
+      rect = clampBtnInsideBox(anchorSx, cy, btnW, btnH, box);
       if (!rectInsideScreenBox(rect, box, 2)) mode = 'callout';
     }
     if (mode === 'callout') {
       var btnW = mob() ? 168 : 142;
+      btnH = mob() ? 40 : 26;
       rect = placeCalloutNear(box.cx, box.cy, rhw, rhh, btnW, btnH).rect;
     }
     applyMapRoomBtnLayout(rect, mode, box.cx, box.cy, r, rhw, rhh);
@@ -719,6 +782,7 @@
         if (window.KartaAPI.is3d() && window.Karta3D) window.Karta3D.setSelectedVisual(selected, false);
       }
       if (window.KartaAPI.is3d() && window.Karta3D) window.Karta3D.rebuildFromSvg(t, f);
+      if (window.KartaRoute && window.KartaRoute.clearRoute) window.KartaRoute.clearRoute();
       fit(false); apply();
       renderList(); renderDir(); applyHighlight();
     });
@@ -1053,6 +1117,7 @@
     requestAnimationFrame(function () {
       setTimeout(function () { refocusRoomForCard(!!opt.anim); }, 48);
     });
+    if (window.KartaRoute && window.KartaRoute.tryPendingRoute) window.KartaRoute.tryPendingRoute();
   }
   function closeCard(opt) {
     opt = opt || {};
@@ -1066,8 +1131,20 @@
     if (opt.url) setUrl(null, true);
     renderList(); renderDir();
     updateMapRoomBtn();
+    if (window.KartaRoute && window.KartaRoute.clearRoute) window.KartaRoute.clearRoute();
   }
   $('kt-card-close').onclick = function () { closeCard({ url: true, zoomOut: true }); };
+  var routeVhod = $('kt-c-route-vhod');
+  var routeWc = $('kt-c-route-wc');
+  if (routeVhod) routeVhod.onclick = function () {
+    if (selected && window.KartaRoute) window.KartaRoute.showRoute(selected, 'vhod');
+  };
+  if (routeWc) routeWc.onclick = function () {
+    if (selected && window.KartaRoute) window.KartaRoute.showRoute(selected, 'wc');
+  };
+  if ($('kt-route-clear')) $('kt-route-clear').onclick = function () {
+    if (window.KartaRoute) window.KartaRoute.clearRoute();
+  };
   var moreToggle = $('kt-c-more');
   if (moreToggle && cardEl) {
     moreToggle.onclick = function () {
@@ -1090,6 +1167,23 @@
     };
   }
   if ($('kt-saved-print')) $('kt-saved-print').onclick = function () { window.print(); };
+  if ($('kt-saved-pdf')) $('kt-saved-pdf').onclick = function () {
+    var rows = [];
+    savedIds.forEach(function (id) {
+      var r = byId[id]; if (!r) return;
+      rows.push([
+        roomNumLabel(r),
+        r.area_m2 != null ? fmt(r.area_m2) + ' м²' : '—',
+        ST[r.status],
+        '[уточняется]',
+        '[уточняется]'
+      ]);
+    });
+    if (!rows.length) return;
+    if (window.kartaDownloadSavedPdf) {
+      window.kartaDownloadSavedPdf(rows).catch(function (e) { console.error('PDF', e); });
+    }
+  };
   if ($('kt-saved-clear')) $('kt-saved-clear').onclick = function () {
     if (!savedIds.length) return;
     if (!window.confirm('Удалить все сохранённые помещения?')) return;
@@ -1109,13 +1203,35 @@
 
   /* ---------- боковая панель: поиск, фильтр, список ---------- */
   var q = $('kt-q'), list = $('kt-list'), filterBox = $('kt-filter'), filterList = $('kt-filter-list'), tags = $('kt-tags');
+  function normSearch(s) {
+    return String(s).toLowerCase().replace(/\s+/g, '').replace(/^(пом(ещение)?\.?|№)/, '');
+  }
   function matches(r) {
     if (fStatus && r.status !== fStatus) return false;
     if (!query) return true;
     var s = query.toLowerCase().replace(/^(пом(ещение)?\.?|№)\s*/, '');
     if (!s) return true;
-    var hay = (r.number + ' ' + roomTitle(r) + ' ' + (r.tenant || '') + ' ' + stub(r) + ' ' + fmt(r.area_m2)).toLowerCase();
-    return hay.indexOf(s) >= 0;
+    if (fuseIndex) {
+      var hits = fuseIndex.search(query);
+      for (var hi = 0; hi < hits.length; hi++) if (hits[hi].item.id === r.id) return true;
+    }
+    var hay = normSearch(r.number + ' ' + roomTitle(r) + ' ' + (r.tenant || '') + ' ' + stub(r) + ' ' + fmt(r.area_m2));
+    return hay.indexOf(normSearch(s)) >= 0 || hay.indexOf(s.replace(/\s+/g, '')) >= 0;
+  }
+  function initFuseSearch() {
+    import('./vendor/fuse.basic.min.mjs').then(function (mod) {
+      var Fuse = mod.default;
+      fuseIndex = new Fuse(rooms, {
+        threshold: 0.38,
+        ignoreLocation: true,
+        keys: [
+          { name: 'number', getFn: function (r) { return normSearch(r.number); } },
+          'tenant',
+          'label',
+          { name: 'status', getFn: function (r) { return ST[r.status]; } }
+        ]
+      });
+    }).catch(function (e) { console.warn('Fuse.js не загрузился', e); });
   }
   function sortRooms(a, b) {
     return a.floor === b.floor ? String(a.number).localeCompare(String(b.number), 'ru', { numeric: true }) : (a.floor === '1' ? -1 : 1);
@@ -1296,6 +1412,7 @@
       f = qs.get('view') === '3d' ? 'all' : byId[id].floor;
     }
     loadSavedFromStorage();
+    initFuseSearch();
     window.KartaAPI.selectShop = function (rid, o) { return select(rid, o); };
     return loadFloor(f).then(function () {
       var rr = parseFloat(qs.get('rotate') || '0');
