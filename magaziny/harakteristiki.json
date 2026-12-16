@@ -1,0 +1,1333 @@
+{
+ "meta": {
+  "updated": "2026-12-16",
+  "note": "Характеристики помещений для карточки на карте (karta/?popup=ID) и страницы помещения (magazin/?id=ID). Ключ — id помещения из karta/rooms.json (f1-133, f1-181a, p-05, p-01a). Пустое поле (null) показывается на сайте как «уточняется».",
+  "fields": {
+   "width_m": "ширина, м — число (6.1) или список из двух чисел [8.88, 9.25], если помещение сужается (показывается диапазоном)",
+   "length_m": "длина, м — число или список из двух чисел",
+   "size_source": "откуда размеры: «plan» — оценка по плану, на сайте подпись «≈ по плану»; «chertezh» — размеры с техплана; «owner» — данные владельца, без подписи",
+   "size_note": "необязательная пометка к размерам",
+   "height_m": "высота потолка, м",
+   "power_kw": "выделенная мощность, кВт",
+   "sockets": "количество розеток, шт.",
+   "wet_zone": "мокрая зона: true — «есть», false — «нет», null — «уточняется»",
+   "walls": "материал стен, текст",
+   "holidays_months": "арендные каникулы при заезде, месяцев (0 — без каникул). Калькулятор учитывает их в сумме за первый год и за срок аренды"
+  },
+  "area": "площадь берётся из karta/rooms.json (area_m2), здесь её не дублируем"
+ },
+ "rooms": {
+  "f1-100": {
+   "width_m": 7.6,
+   "length_m": 6.1,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-102": {
+   "width_m": 6.6,
+   "length_m": 6.0,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-104": {
+   "width_m": 5.5,
+   "length_m": 6.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-106": {
+   "width_m": 4.6,
+   "length_m": 5.0,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-145": {
+   "width_m": 9.1,
+   "length_m": 12.3,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-143": {
+   "width_m": 9.1,
+   "length_m": 6.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-141": {
+   "width_m": 9.0,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-146": {
+   "width_m": 6.9,
+   "length_m": 7.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-147": {
+   "width_m": 8.4,
+   "length_m": 7.1,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-148": {
+   "width_m": 4.4,
+   "length_m": 7.0,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-149": {
+   "width_m": 12.4,
+   "length_m": 11.9,
+   "size_source": "plan",
+   "size_note": "габарит, помещение сложной формы",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-144": {
+   "width_m": 6.8,
+   "length_m": 6.1,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-150": {
+   "width_m": 6.7,
+   "length_m": 6.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-142": {
+   "width_m": 6.7,
+   "length_m": 6.1,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-152": {
+   "width_m": 6.7,
+   "length_m": 6.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-151": {
+   "width_m": 9.4,
+   "length_m": 7.9,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-153": {
+   "width_m": 9.3,
+   "length_m": 8.6,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-168": {
+   "width_m": 6.4,
+   "length_m": 5.0,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-169": {
+   "width_m": 3.6,
+   "length_m": 5.0,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-170": {
+   "width_m": 7.1,
+   "length_m": 5.0,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-167": {
+   "width_m": 3.6,
+   "length_m": 7.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-166": {
+   "width_m": 3.6,
+   "length_m": 7.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-165": {
+   "width_m": 3.6,
+   "length_m": 3.6,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-164": {
+   "width_m": 5.1,
+   "length_m": 4.3,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-163": {
+   "width_m": 12.4,
+   "length_m": 22.3,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-171": {
+   "width_m": 7.1,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-172": {
+   "width_m": 7.1,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-173": {
+   "width_m": 7.0,
+   "length_m": 6.1,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-162": {
+   "width_m": 8.5,
+   "length_m": 4.5,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-189": {
+   "width_m": 3.2,
+   "length_m": 4.5,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-174": {
+   "width_m": 6.8,
+   "length_m": 1.5,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-176": {
+   "width_m": 6.0,
+   "length_m": 5.0,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-177": {
+   "width_m": 3.0,
+   "length_m": 5.0,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-175": {
+   "width_m": 3.1,
+   "length_m": 1.5,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-185": {
+   "width_m": 3.2,
+   "length_m": 3.5,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-186": {
+   "width_m": 3.2,
+   "length_m": 5.7,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-187": {
+   "width_m": 2.2,
+   "length_m": 2.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-188": {
+   "width_m": 3.2,
+   "length_m": 5.7,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-178": {
+   "width_m": 2.4,
+   "length_m": 1.4,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-179": {
+   "width_m": 1.8,
+   "length_m": 2.9,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-180": {
+   "width_m": 1.7,
+   "length_m": 2.9,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-184": {
+   "width_m": 19.4,
+   "length_m": 8.6,
+   "size_source": "plan",
+   "size_note": "габарит, помещение сложной формы",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-182": {
+   "width_m": 2.7,
+   "length_m": 2.1,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-183": {
+   "width_m": 3.3,
+   "length_m": 2.1,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-181": {
+   "width_m": 1.8,
+   "length_m": 4.1,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-181g": {
+   "width_m": 2.1,
+   "length_m": 2.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-181a": {
+   "width_m": 3.5,
+   "length_m": 2.3,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-190": {
+   "width_m": 21.1,
+   "length_m": 32.3,
+   "size_source": "plan",
+   "size_note": "габарит, помещение сложной формы",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-107": {
+   "width_m": 7.2,
+   "length_m": 8.5,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-154": {
+   "width_m": 8.8,
+   "length_m": 8.5,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-155": {
+   "width_m": 8.8,
+   "length_m": 8.5,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-156": {
+   "width_m": 8.8,
+   "length_m": 8.5,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-157": {
+   "width_m": 9.0,
+   "length_m": 8.5,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-158": {
+   "width_m": 9.1,
+   "length_m": 8.5,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-159": {
+   "width_m": 9.8,
+   "length_m": 8.5,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-160": {
+   "width_m": 7.1,
+   "length_m": 8.5,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-161": {
+   "width_m": 7.4,
+   "length_m": 8.5,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-108": {
+   "width_m": 6.6,
+   "length_m": 5.9,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-110": {
+   "width_m": 5.7,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-112": {
+   "width_m": 5.7,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-114": {
+   "width_m": 5.7,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-116": {
+   "width_m": 6.0,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-118": {
+   "width_m": 5.5,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-120": {
+   "width_m": 5.7,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-122": {
+   "width_m": 5.7,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-124": {
+   "width_m": 5.7,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-126": {
+   "width_m": 5.7,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-128": {
+   "width_m": 5.7,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-130": {
+   "width_m": 5.7,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-132": {
+   "width_m": 5.7,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-134": {
+   "width_m": 5.7,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-136": {
+   "width_m": 5.8,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-138": {
+   "width_m": 6.0,
+   "length_m": 5.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-181v": {
+   "width_m": 1.5,
+   "length_m": 2.3,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-181b": {
+   "width_m": 1.4,
+   "length_m": 2.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-109": {
+   "width_m": 1.6,
+   "length_m": 1.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-111": {
+   "width_m": 1.7,
+   "length_m": 1.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-113": {
+   "width_m": 1.7,
+   "length_m": 1.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-115": {
+   "width_m": 1.7,
+   "length_m": 1.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-117": {
+   "width_m": 1.6,
+   "length_m": 1.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-119": {
+   "width_m": 1.7,
+   "length_m": 1.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-121": {
+   "width_m": 1.7,
+   "length_m": 1.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-123": {
+   "width_m": 1.7,
+   "length_m": 1.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-125": {
+   "width_m": 1.7,
+   "length_m": 1.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-127": {
+   "width_m": 1.7,
+   "length_m": 1.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-129": {
+   "width_m": 1.7,
+   "length_m": 1.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-131": {
+   "width_m": 1.7,
+   "length_m": 1.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-133": {
+   "width_m": 1.7,
+   "length_m": 1.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-135": {
+   "width_m": 1.7,
+   "length_m": 1.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-137": {
+   "width_m": 1.7,
+   "length_m": 1.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-139": {
+   "width_m": 1.6,
+   "length_m": 1.2,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-101": {
+   "width_m": 1.2,
+   "length_m": 1.8,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-103": {
+   "width_m": 1.2,
+   "length_m": 1.7,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "f1-105": {
+   "width_m": 1.2,
+   "length_m": 1.7,
+   "size_source": "plan",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-01": {
+   "width_m": 12.13,
+   "length_m": 14.28,
+   "size_source": "chertezh",
+   "height_m": 4.45,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-01a": {
+   "width_m": 12.13,
+   "length_m": 8.29,
+   "size_source": "chertezh",
+   "height_m": 7,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-01b": {
+   "width_m": 1.5,
+   "length_m": 2,
+   "size_source": "chertezh",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-02": {
+   "width_m": [
+    9.31,
+    9.39
+   ],
+   "length_m": [
+    1.88,
+    2.05
+   ],
+   "size_source": "chertezh",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-05": {
+   "width_m": [
+    8.88,
+    9.25
+   ],
+   "length_m": [
+    10.49,
+    10.53
+   ],
+   "size_source": "chertezh",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-06": {
+   "width_m": [
+    8.46,
+    8.88
+   ],
+   "length_m": [
+    11.92,
+    11.93
+   ],
+   "size_source": "chertezh",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-07": {
+   "width_m": [
+    8.18,
+    8.46
+   ],
+   "length_m": 7.92,
+   "size_source": "chertezh",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-08": {
+   "width_m": [
+    8.13,
+    8.18
+   ],
+   "length_m": 2.03,
+   "size_source": "chertezh",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-09": {
+   "width_m": [
+    7.91,
+    8.13
+   ],
+   "length_m": 6.72,
+   "size_source": "chertezh",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-10": {
+   "width_m": [
+    7.69,
+    7.91
+   ],
+   "length_m": 7.04,
+   "size_source": "chertezh",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-11": {
+   "width_m": [
+    7.48,
+    7.68
+   ],
+   "length_m": 6.54,
+   "size_source": "chertezh",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-12": {
+   "width_m": [
+    7.11,
+    7.47
+   ],
+   "length_m": [
+    11.5,
+    11.57
+   ],
+   "size_source": "chertezh",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-13": {
+   "width_m": [
+    6.81,
+    7.1
+   ],
+   "length_m": [
+    9.02,
+    9.05
+   ],
+   "size_source": "chertezh",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-14": {
+   "width_m": [
+    6.75,
+    6.81
+   ],
+   "length_m": [
+    1.92,
+    1.97
+   ],
+   "size_source": "chertezh",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-15": {
+   "width_m": [
+    6.62,
+    6.75
+   ],
+   "length_m": 6.58,
+   "size_source": "chertezh",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-16": {
+   "width_m": [
+    6.32,
+    6.62
+   ],
+   "length_m": 15.5,
+   "size_source": "chertezh",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-17": {
+   "width_m": [
+    6.12,
+    6.32
+   ],
+   "length_m": 9.87,
+   "size_source": "chertezh",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-18": {
+   "width_m": [
+    5.96,
+    6.12
+   ],
+   "length_m": 8.21,
+   "size_source": "chertezh",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  },
+  "p-19": {
+   "width_m": [
+    5.96,
+    6.01
+   ],
+   "length_m": 4.01,
+   "size_source": "chertezh",
+   "height_m": null,
+   "power_kw": null,
+   "sockets": null,
+   "wet_zone": null,
+   "walls": null,
+   "holidays_months": null
+  }
+ }
+}

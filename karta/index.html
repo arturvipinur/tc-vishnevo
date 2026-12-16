@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=PT+Sans:wght@400;700&display=swap">
   <link rel="stylesheet" href="karta.css">
+  <link rel="stylesheet" href="../magaziny/harakter.css">
 </head>
 <body>
 <div id="karta-app" class="kt-app">
@@ -101,6 +102,7 @@
           <button type="button" id="kt-c-link" class="kt-btn kt-btn--ghost">Ссылка на это помещение</button>
           <span id="kt-c-copied" class="kt-copied" hidden>Ссылка скопирована</span>
         </div>
+        <div id="kt-hk" class="hk hk--compact"></div>
       </div>
       <a id="kt-c-go" class="kt-card__go" href="../magazin/" aria-label="Страница помещения" title="Страница помещения">›</a>
     </article>
@@ -124,6 +126,7 @@
 
   <div id="kt-live" class="vh" aria-live="polite"></div>
 </div>
+<script src="../magaziny/harakter.js"></script>
 <script src="karta.js"></script>
 </body>
 </html>

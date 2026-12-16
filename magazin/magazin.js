@@ -48,6 +48,11 @@
     }
     $('mg-rent').hidden = r.status !== 'free';
     similar(r);
+    var hk = $('mg-hk');
+    if (hk && window.HK) {
+      window.HK.render(hk, r, { base: BASE, roomLabel: M.roomTitle(r) + (r.floor === 'p' ? ' (павильоны)' : ', 1 этаж'), rulesHref: BASE + 'pravila/' })
+        .then(function () { hk.hidden = false; });
+    }
     $('mg-shop').hidden = false;
   }
 

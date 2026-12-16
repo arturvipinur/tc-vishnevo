@@ -254,6 +254,10 @@
     $('kt-c-go').href = '../magazin/?id=' + encodeURIComponent(r.floor === '1' ? r.number : r.id);
     $('kt-c-go').setAttribute('aria-label', 'Страница: ' + listName(r));
     $('kt-c-copied').hidden = true;
+    var hk = $('kt-hk');
+    if (hk && window.HK) {
+      window.HK.render(hk, r, { base: '../', compact: true, roomLabel: roomTitle(r) + (r.floor === 'p' ? ' (павильоны)' : ', 1 этаж'), rulesHref: '../pravila/' });
+    }
     cardWrap.hidden = false;
   }
   function closeCard(opt) {

@@ -1,0 +1,52 @@
+/* Характеристики помещения, калькулятор аренды и форма «Задать вопрос по помещению» */
+.hk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px;max-width:1100px}
+.hk__specs,.hk-calc{border:2px solid #1F2430;background:#fff;padding:22px 24px}
+.hk__title,.hk-calc__title{margin:0 0 14px;font-family:"Oswald",system-ui,sans-serif;font-weight:500;font-size:22px;text-transform:uppercase;letter-spacing:.02em;color:#1F2A3A}
+.hk-specs{margin:0;display:flex;flex-direction:column}
+.hk-specs__row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #EEF0F3;font-size:15px}
+.hk-specs__row dt{color:#454C59}
+.hk-specs__row dd{margin:0;font-weight:700;text-align:right;color:#1F2A3A}
+.hk-specs__row dd.is-unknown{font-weight:400;color:#8A919C;font-style:italic}
+.hk-specs__note{display:block;font-weight:400;font-size:12px;color:#6B7280}
+.hk__rules{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.hk__rules a{color:#1F2A3A;font-weight:700}
+.hk-ask{display:inline-block;border:2px solid #1F2A3A;background:#FFD54F;color:#1F2430;font:inherit;font-weight:700;padding:9px 16px;border-radius:3px;cursor:pointer}
+.hk-ask:hover{background:#F2C722}
+.hk-calc__form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hk-field{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.hk-field__label{color:#454C59}
+.hk-field input,.hk-field select,.hk-field textarea{font:inherit;font-size:16px;padding:9px 10px;border:1px solid #B9BFC9;border-radius:3px;background:#fff;color:#1F2A3A;width:100%;box-sizing:border-box}
+.hk-field input:focus,.hk-field select:focus,.hk-field textarea:focus{outline:2px solid #FFD54F;border-color:#1F2A3A}
+.hk-calc__area{margin:12px 0 8px;font-size:14px;color:#454C59}
+.hk-calc__res{margin:0;display:flex;flex-direction:column}
+.hk-calc__row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #EEF0F3;font-size:15px}
+.hk-calc__row dt{color:#454C59}
+.hk-calc__row dd{margin:0;font-weight:700;white-space:nowrap;color:#1F2A3A}
+.hk-calc__row--month dd{font-size:20px}
+.hk-calc__note{margin:10px 0 0;font-size:13px;color:#6B7280;line-height:1.4}
+
+/* краткий вид в карточке на карте */
+.hk--compact{max-width:none;margin-top:20px;padding-top:18px;border-top:1px solid #EEF0F3;gap:20px}
+.hk--compact .hk__specs,.hk--compact .hk-calc{border:1px solid #D5D9E0;padding:16px 18px}
+.hk--compact .hk__title,.hk--compact .hk-calc__title{font-size:18px}
+.hk--compact .hk-specs__row,.hk--compact .hk-calc__row{font-size:14px;padding:6px 0}
+
+/* форма вопроса */
+.hk-modal{position:fixed;inset:0;z-index:1000;background:rgba(15,22,33,.6);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
+.hk-modal[hidden]{display:none}
+.hk-modal__box{position:relative;background:#fff;width:100%;max-width:640px;padding:26px 28px 24px;border-top:6px solid #FFD54F;box-shadow:0 10px 40px rgba(0,0,0,.35);margin:auto 0}
+.hk-modal__close{position:absolute;top:8px;right:10px;width:32px;height:32px;border:0;background:none;font-size:26px;line-height:1;color:#6B7280;cursor:pointer}
+.hk-modal__title{margin:0 28px 6px 0;font-family:"Oswald",system-ui,sans-serif;font-weight:500;font-size:24px;text-transform:uppercase;color:#1F2A3A}
+.hk-modal__demo{margin:0 0 16px;font-size:13px;color:#6B7280}
+.hk-form{display:flex;flex-direction:column;gap:14px}
+.hk-form__grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hk-hint{margin:0;padding:10px 12px;background:#FFF8E1;border-left:4px solid #FFD54F;font-size:14px;color:#3A4150;line-height:1.4}
+.hk-form__actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hk-submit{border:2px solid #1F2A3A;background:#1F2A3A;color:#fff;font:inherit;font-weight:700;padding:10px 20px;border-radius:3px;cursor:pointer}
+.hk-cancel{border:2px solid #B9BFC9;background:#fff;color:#1F2A3A;font:inherit;padding:9px 16px;border-radius:3px;cursor:pointer}
+.hk-req{color:#B3261E}
+.hk-status{margin:0;padding:12px 14px;background:#E8F5E9;border-left:4px solid #43A047;font-size:15px;color:#1F2A3A}
+.hk-status.is-error{background:#FDECEA;border-left-color:#B3261E}
+.hk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:860px){.hk{grid-template-columns:1fr}.hk-calc__form,.hk-form__grid{grid-template-columns:1fr}}
+@media (max-width:480px){.hk__specs,.hk-calc{padding:16px}.hk-modal__box{padding:22px 16px 18px}.hk-specs__row,.hk-calc__row{flex-wrap:wrap}}
