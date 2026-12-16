@@ -50,19 +50,27 @@
     </aside>
     <button type="button" id="kt-side-toggle" class="kt-side-toggle" aria-label="Скрыть или показать список" aria-expanded="true">‹</button>
 
-    <!-- этажи -->
-    <div class="kt-floors" role="tablist" aria-label="Этаж и вид">
-      <button type="button" role="tab" class="kt-floor" data-floor="1" aria-selected="true" title="1 этаж">1<span class="vh"> этаж</span></button>
-      <button type="button" role="tab" class="kt-floor" data-floor="p" aria-selected="false" title="Павильоны">П<span class="vh">авильоны</span></button>
-      <span class="kt-floors__sep" aria-hidden="true"></span>
-      <button type="button" id="kt-view-2d" class="kt-view-mode is-on" aria-pressed="true" title="Схема 2D">2D</button>
-      <button type="button" id="kt-view-3d" class="kt-view-mode" aria-pressed="false" title="Схема 3D" hidden>3D</button>
-      <button type="button" id="kt-view-reset" class="kt-view-reset" hidden title="Сбросить вид 3D">Сбросить вид</button>
-    </div>
-
     <div id="kt-viewport" class="kt-viewport" tabindex="0" aria-label="Схема: перетаскивайте, приближайте колёсиком или двумя пальцами, поворачивайте">
       <div id="kt-stage" class="kt-stage"></div>
+
+    <!-- панель управления картой: сверху по центру -->
+      <div class="kt-floors kt-toolbar" role="tablist" aria-label="Этаж и вид">
+        <button type="button" role="tab" class="kt-floor" data-floor="1" aria-selected="true" title="1 этаж">1<span class="vh"> этаж</span></button>
+        <button type="button" role="tab" class="kt-floor" data-floor="p" aria-selected="false" title="Павильоны">П<span class="vh">авильоны</span></button>
+        <span class="kt-floors__sep" aria-hidden="true"></span>
+        <button type="button" id="kt-view-2d" class="kt-view-mode is-on" aria-pressed="true" title="Схема 2D">2D</button>
+        <button type="button" id="kt-view-3d" class="kt-view-mode" aria-pressed="false" title="Схема 3D" hidden>3D</button>
+        <button type="button" id="kt-view-reset" class="kt-view-reset" hidden title="Сбросить вид 3D">Сбросить вид</button>
+            <span class="kt-floors__sep" aria-hidden="true"></span>
+        <button type="button" id="kt-zoom-in" aria-label="Приблизить">+</button>
+        <button type="button" id="kt-zoom-out" aria-label="Отдалить">−</button>
+        <button type="button" id="kt-center" class="kt-center-btn" aria-label="По центру" title="По центру"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button type="button" id="kt-rotate" aria-label="Повернуть на 90°" title="Повернуть на 90°">↻</button>
+        <button type="button" id="kt-north" aria-label="Север: вернуть поворот и масштаб" title="Север / сброс"><span id="kt-north-arrow" class="kt-north-arrow">▲</span><small>С</small></button>
+    
+      </div>
     </div>
+
     <div id="kt-tip" class="kt-tip" hidden></div>
 
     <div class="kt-legend" aria-label="Легенда">
@@ -71,13 +79,6 @@
       <span><i class="sw sw-unknown"></i>Уточняется</span>
     </div>
 
-    <div class="kt-controls">
-      <button type="button" id="kt-zoom-in" aria-label="Приблизить">+</button>
-      <button type="button" id="kt-zoom-out" aria-label="Отдалить">−</button>
-      <button type="button" id="kt-center" class="kt-center-btn" aria-label="По центру" title="По центру"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <button type="button" id="kt-rotate" aria-label="Повернуть на 90°" title="Повернуть на 90°">↻</button>
-      <button type="button" id="kt-north" aria-label="Север: вернуть поворот и масштаб" title="Север / сброс"><span id="kt-north-arrow" class="kt-north-arrow">▲</span><small>С</small></button>
-    </div>
   </section>
 
   <!-- карточка выбранного помещения (как в образце: под схемой) -->

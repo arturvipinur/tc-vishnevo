@@ -103,6 +103,7 @@
     return { cx: (a[0][0] + a[1][0]) / 2, cy: (a[0][1] + a[1][1]) / 2, d: Math.hypot(dx, dy), ang: Math.atan2(dy, dx) * 180 / Math.PI };
   }
   vp.addEventListener('pointerdown', function (e) {
+    if (e.target && e.target.closest && e.target.closest('.kt-toolbar')) return;
     if (window.KartaAPI.is3d()) return;
     if (e.button !== undefined && e.button > 0) return;
     vp.setPointerCapture(e.pointerId);
@@ -367,7 +368,7 @@
       b.type = 'button'; b.innerHTML = '<span></span><small></small>';
       b.firstChild.textContent = listName(r);
       b.lastChild.textContent = fmt(r.area_m2) + ' м²';
-      if (r.id === selected) b.className = 'is-active';
+      b.className = 'lst-' + r.status + (r.id === selected ? ' is-active' : '');
       b.onclick = function () { select(r.id, { zoom: true, url: true }); };
       li.appendChild(b); list.appendChild(li);
     });

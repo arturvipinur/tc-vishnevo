@@ -198,3 +198,64 @@ a{color:inherit}
 .kt-controls .kt-center-btn{background:#1F2A3A;color:#FFD54F}
 .kt-controls .kt-center-btn:hover{background:#2C3A4E}
 .kt-controls .kt-center-btn svg{display:block}
+
+/* статусы в левом списке: полоска и мягкий фон (план не меняется) */
+.kt-list li button{border-left:5px solid transparent}
+.kt-list li button.lst-free{border-left-color:#3B82C4;background:#EAF3FB}
+.kt-list li button.lst-unknown{border-left-color:#E0B423;background:#FFF7DC}
+.kt-list li button.lst-occupied{border-left-color:#D9534F;background:#FBEAEA}
+.kt-list li button.lst-free:hover{background:#DCEBF8}
+.kt-list li button.lst-unknown:hover{background:#FBF0C4}
+.kt-list li button.lst-occupied:hover{background:#F7DCDC}
+.kt-list li button.is-active,.kt-list li button.is-active:hover{background:#2F6FA8}
+
+/* панель управления сверху по центру области карты (с учётом левой панели) */
+.kt-toolbar{top:16px;left:calc(50% + 169px);right:auto;transform:translateX(-50%);align-items:center;max-width:calc(100% - 362px);transition:left .25s}
+.kt-map.side-hidden .kt-toolbar{left:50%;max-width:calc(100% - 48px)}
+.kt-toolbar .kt-floor{flex:none}
+.kt-toolbar .kt-controls{display:contents}
+.kt-toolbar>button:not(.kt-floor):not(.kt-view-mode):not(.kt-view-reset){flex:none;width:36px;height:36px;border:0;border-radius:50%;background:#EEF1F5;color:#1F2A3A;font-size:20px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
+.kt-toolbar>button:not(.kt-floor):not(.kt-view-mode):not(.kt-view-reset):hover{background:#DDE2E9}
+.kt-toolbar>#kt-center{background:#1F2A3A;color:#FFD54F}
+.kt-toolbar>#kt-center:hover{background:#2C3A4E}
+.kt-toolbar #kt-center svg{width:20px;height:20px}
+.kt-toolbar #kt-north{font-size:14px}
+.kt-toolbar #kt-north small{font-size:9px;line-height:1}
+@media (max-width:760px){
+  .kt-toolbar{position:absolute;top:8px;left:50%;right:auto;transform:translateX(-50%);order:0;align-self:auto;margin-top:0;border-radius:999px;padding:4px;gap:3px;max-width:calc(100% - 16px);flex-wrap:wrap;row-gap:4px}
+  .kt-toolbar .kt-floor,.kt-toolbar .kt-view-mode{min-width:32px;height:32px;padding:0 8px}
+  .kt-toolbar>button:not(.kt-floor):not(.kt-view-mode):not(.kt-view-reset){width:32px;height:32px;font-size:18px}
+  .kt-toolbar .kt-view-reset{height:32px}
+}
+@media (max-width:380px){
+  .kt-toolbar .kt-floor,.kt-toolbar .kt-view-mode{min-width:28px;height:28px;padding:0 6px;font-size:13px}
+  .kt-toolbar>button:not(.kt-floor):not(.kt-view-mode):not(.kt-view-reset){width:28px;height:28px;font-size:16px}
+  .kt-toolbar .kt-view-reset{height:28px;font-size:10px;padding:0 6px}
+}
+@media (max-width:760px){
+  .kt-toolbar{flex-wrap:nowrap;border-radius:999px;padding:3px;gap:3px}
+  .kt-toolbar .kt-floor,.kt-toolbar .kt-view-mode{min-width:30px;height:30px;padding:0 6px;font-size:13px}
+  .kt-toolbar>button:not(.kt-floor):not(.kt-view-mode):not(.kt-view-reset){width:30px;height:30px;font-size:17px}
+  .kt-toolbar .kt-view-reset{height:30px;font-size:10px;padding:0 7px}
+  .kt-toolbar #kt-center svg{width:17px;height:17px}
+  .kt-toolbar .kt-floors__sep{height:18px;margin:0 1px}
+}
+@media (max-width:380px){
+  .kt-toolbar{gap:2px}
+  .kt-toolbar .kt-floor,.kt-toolbar .kt-view-mode{min-width:27px;height:27px;padding:0 5px;font-size:12px}
+  .kt-toolbar>button:not(.kt-floor):not(.kt-view-mode):not(.kt-view-reset){width:27px;height:27px;font-size:15px}
+  .kt-toolbar .kt-view-reset{height:27px;font-size:9px;padding:0 5px}
+}
+@media (max-width:760px){
+  .kt-toolbar{gap:2px;padding:3px 4px}
+  .kt-toolbar .kt-floors__sep{display:none}
+  .kt-toolbar .kt-floor,.kt-toolbar .kt-view-mode{min-width:28px;height:28px;padding:0 5px;font-size:12px}
+  .kt-toolbar>button:not(.kt-floor):not(.kt-view-mode):not(.kt-view-reset){width:28px;height:28px;font-size:16px}
+  .kt-toolbar .kt-view-reset{height:28px;font-size:10px;padding:0 6px}
+}
+@media (max-width:380px){
+  .kt-toolbar{gap:1px;padding:3px}
+  .kt-toolbar .kt-floor,.kt-toolbar .kt-view-mode{min-width:26px;height:26px;padding:0 4px;font-size:12px}
+  .kt-toolbar>button:not(.kt-floor):not(.kt-view-mode):not(.kt-view-reset){width:26px;height:26px;font-size:15px}
+  .kt-toolbar .kt-view-reset{height:26px;font-size:9px;padding:0 4px}
+}
