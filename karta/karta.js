@@ -217,7 +217,7 @@
   var BC = [(35.1 + 1963.5) / 2, (29.9 + 927.6) / 2];
   var PC = [(30.0 + 1469.2) / 2, (30.0 + 151.3) / 2];
   var PAV_ALONG = -32, PAV_OFF = 61;
-  var ALL_VB = [-2560, -2400, 5120, 5580];
+  var ALL_VB = [-3850, -2300, 6200, 7000];
   function mtx(th, k, c, d) {
     var t = th * Math.PI / 180, a = Math.cos(t) * k, b = Math.sin(t) * k;
     var e = d[0] - (a * c[0] - b * c[1]), f = d[1] - (b * c[0] + a * c[1]);

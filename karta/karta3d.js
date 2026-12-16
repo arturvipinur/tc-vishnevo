@@ -272,7 +272,7 @@ export function initKarta3D(opts) {
   }
 
   function addGenplanGround(gp) {
-    const vb = [-2560, -2400, 5120, 5580];
+    const vb = [-3850, -2300, 6200, 7000];
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb.join(' ') + '" width="' + vb[2] + '" height="' + vb[3] + '">' + gp.innerHTML + '</svg>';
     const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
     const img = new Image();
@@ -316,10 +316,10 @@ export function initKarta3D(opts) {
         const pts = parsePoints(el.getAttribute('points'));
         const geo = new THREE.ExtrudeGeometry(makeShapeFromPts(pts), { depth: 42, bevelEnabled: false });
         geo.rotateX(-Math.PI / 2);
-        const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0xB7A08A }));
+        const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0xECE8DC }));
         mesh.position.y = 0.2;
         const edges = new THREE.EdgesGeometry(geo);
-        mesh.add(new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x7D6A58 })));
+        mesh.add(new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0xC9C3B3 })));
         root.add(mesh);
       });
     }
@@ -421,9 +421,13 @@ export function initKarta3D(opts) {
       // длинная сторона полосы (w) идёт по высоте экрана, короткая (h) — по ширине
       return Math.max((bounds.w * 0.62) / t, (bounds.h * 1.6) / (t * a)) * 1.05;
     }
-    return Math.max((bounds.h * 0.75) / t, (bounds.w * 0.56) / (t * a * visW)) * 1.05 * (floorKey === 'all' ? 1.45 : 1);
+    return Math.max((bounds.h * 0.75) / t, (bounds.w * 0.56) / (t * a * visW)) * 1.05 * (floorKey === 'all' ? 1.7 : 1);
   }
 
+  // общий вид «Все»: центр территории генплана относительно центра зданий
+  function homeTgt() {
+    return floorKey === 'all' ? new THREE.Vector3(-175, 0, 920) : new THREE.Vector3(0, 0, 0);
+  }
   function setupCamera() {
     const tilt = (50 * Math.PI) / 180;
     const dist = fitDist();
@@ -431,8 +435,9 @@ export function initKarta3D(opts) {
     const tiltPos = sideView()
       ? new THREE.Vector3(dist * Math.cos(tilt), dist * Math.sin(tilt), 0)
       : new THREE.Vector3(0, dist * Math.sin(tilt), dist * Math.cos(tilt));
-    controls.target.set(0, 0, 0);
-    camEnd = { pos: tiltPos.clone(), top: topPos.clone() };
+    const ht = homeTgt();
+    controls.target.copy(ht);
+    camEnd = { pos: tiltPos.clone().add(ht), top: topPos.clone().add(ht) };
     controls.update();
   }
 
@@ -550,7 +555,7 @@ export function initKarta3D(opts) {
     const tiltPos = sideView()
       ? new THREE.Vector3(dist * Math.cos(tilt), dist * Math.sin(tilt), 0)
       : new THREE.Vector3(0, dist * Math.sin(tilt), dist * Math.cos(tilt));
-    tweenCam(tiltPos, new THREE.Vector3(0, 0, 0));
+    tweenCam(tiltPos.add(homeTgt()), homeTgt());
   }
 
   function setSelectedVisual(id, animateLift) {
@@ -598,7 +603,7 @@ export function initKarta3D(opts) {
     const dir = camera.position.clone().sub(controls.target);
     if (dir.lengthSq() < 1) dir.set(0, 1, 1);
     dir.normalize().multiplyScalar(fitDist());
-    tweenCam(dir, new THREE.Vector3(0, 0, 0));
+    tweenCam(dir, homeTgt());
   }
 
   function focusShop(id) {
