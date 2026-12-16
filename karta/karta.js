@@ -40,6 +40,12 @@
     return roomTitle(r) + (r.status === 'free' ? ', свободно' : ', арендатор уточняется');
   }
   function listName(r) { return r.tenant ? r.tenant : stub(r); }
+  /* подпись в левом списке по статусу, чтобы совпадала с цветом строки */
+  function sideName(r) {
+    if (r.tenant) return r.tenant;
+    var st = r.status === 'free' ? 'свободно' : (r.status === 'occupied' ? 'занято' : 'арендатор уточняется');
+    return roomTitle(r) + ', ' + st;
+  }
 
   /* ---------- преобразование вида: экран = t + R(r)·s·мир ---------- */
   function apply() {
@@ -366,7 +372,7 @@
     items.forEach(function (r) {
       var li = document.createElement('li'), b = document.createElement('button');
       b.type = 'button'; b.innerHTML = '<span></span><small></small>';
-      b.firstChild.textContent = listName(r);
+      b.firstChild.textContent = sideName(r);
       b.lastChild.textContent = fmt(r.area_m2) + ' м²';
       b.className = 'lst-' + r.status + (r.id === selected ? ' is-active' : '');
       b.onclick = function () { select(r.id, { zoom: true, url: true }); };
