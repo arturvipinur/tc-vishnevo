@@ -9,6 +9,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit}
 .mg-wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+body.mg-page--list .mg-wrap{max-width:1800px}
 
 /* шапка */
 .mg-head{display:flex;align-items:center;gap:18px;height:64px;padding:0 24px;background:#1F2A3A;color:#fff}
@@ -16,8 +17,10 @@ a{color:inherit}
 .mg-logo img{height:27px;width:auto;display:block}
 .mg-head__title{margin:0;font-family:"Oswald",system-ui,sans-serif;font-weight:500;font-size:20px;letter-spacing:.08em;text-transform:uppercase}
 .mg-head__addr{font-size:14px;color:#C5CCD6}
-.mg-head__nav{margin-left:auto;display:flex;gap:20px;font-size:15px}
 .mg-head__nav a{color:#fff;text-decoration:none;border-bottom:1px solid transparent}
+@media (min-width:901px){
+  .mg-head__nav{margin-left:auto;display:flex;gap:20px;font-size:15px}
+}
 .mg-head__nav a:hover,.mg-head__nav a[aria-current]{border-bottom-color:#FFD54F}
 
 /* крошки и заголовок */
@@ -53,6 +56,7 @@ a{color:inherit}
 .mg-count{margin:14px 0 0;font-size:14px;color:#5B6372}
 .mg-listsec{padding:30px 0 56px}
 .mg-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #E3E6EB;border-left:1px solid #E3E6EB}
+body.mg-page--list .mg-grid{grid-template-columns:repeat(auto-fill,minmax(248px,1fr))}
 .mg-grid>li{border-right:1px solid #E3E6EB;border-bottom:1px solid #E3E6EB;display:flex;flex-direction:column;background:#fff}
 .mg-card__logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:170px;background:#F7F8FA;text-decoration:none;color:#1F2A3A;border-bottom:1px solid #EEF0F3}
 .mg-card__logo img{max-width:70%;max-height:110px;object-fit:contain}
@@ -104,6 +108,10 @@ a{color:inherit}
 
 @media (max-width:1100px){
   .mg-grid{grid-template-columns:repeat(3,1fr)}
+  body.mg-page--list .mg-grid{grid-template-columns:repeat(auto-fill,minmax(248px,1fr))}
+}
+@media (max-width:899px) and (min-width:761px){
+  body.mg-page--list .mg-grid{grid-template-columns:repeat(auto-fill,minmax(234px,1fr))}
 }
 @media (max-width:760px){
   .mg-head{height:56px;padding:0 14px;gap:12px}
@@ -115,6 +123,7 @@ a{color:inherit}
   .mg-h1{font-size:30px}
   .mg-h2{font-size:26px}
   .mg-grid{grid-template-columns:repeat(2,1fr)}
+  body.mg-page--list .mg-grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
   .mg-card__logo{height:120px}
   .mg-card__logo-num{font-size:34px}
   .mg-card__body{padding:12px 12px 14px}
@@ -129,6 +138,7 @@ a{color:inherit}
 }
 @media (max-width:340px){
   .mg-grid{grid-template-columns:1fr}
+  body.mg-page--list .mg-grid{grid-template-columns:1fr}
 }
 /* длинные подписи павильонов вместо логотипа */
 .mg-card__logo-num.is-long,.mg-contacts__logo-num.is-long{font-size:32px;text-align:center;padding:0 10px}

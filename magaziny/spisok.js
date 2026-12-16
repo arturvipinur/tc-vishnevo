@@ -27,8 +27,8 @@
     body.appendChild(M.el('p', 'mg-card__cat', cn.length ? cn.join(', ') : (M.fmt(r.area_m2) + ' м²')));
     var row = M.el('div', 'mg-card__row');
     var badges = M.el('span');
-    badges.appendChild(M.el('span', 'mg-badge mg-badge--floor', M.FLOORS[r.floor].badge));
-    var st = M.el('span', 'mg-badge mg-status st-' + r.status, M.ST[r.status]); st.style.marginLeft = '6px'; badges.appendChild(st);
+    var st = M.el('span', 'mg-badge mg-status st-' + r.status, M.ST[r.status]);
+    badges.appendChild(st);
     row.appendChild(badges);
     var m = M.el('a', 'mg-onmap', 'Показать на карте'); m.href = M.mapUrl(r, BASE); row.appendChild(m);
     body.appendChild(row);
