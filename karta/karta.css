@@ -1,47 +1,42 @@
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1F2430;background:#E9ECF1;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:"PT Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1F2430;background:#fff;-webkit-tap-highlight-color:transparent}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.kt-app{position:fixed;inset:0;overflow:hidden}
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
 
-/* шапка */
-.kt-top{position:absolute;top:12px;left:16px;z-index:5;display:flex;align-items:center;gap:12px;pointer-events:none}
-.kt-logo{pointer-events:auto;display:inline-flex;background:#1F2A3A;border-radius:8px;padding:5px 9px}
-.kt-logo img{display:block;height:27px;width:auto}
-.kt-addr{font-size:12px;color:#5B6372;letter-spacing:.02em;background:rgba(233,236,241,.85);padding:2px 6px;border-radius:4px}
+/* ---------- шапка ---------- */
+.kt-head{display:flex;align-items:center;gap:18px;height:64px;padding:0 24px;background:#1F2A3A;color:#fff}
+.kt-logo{display:inline-flex;align-items:center}
+.kt-logo img{display:block;height:30px;width:auto}
+.kt-head__title{margin:0;font-family:"Oswald",system-ui,sans-serif;font-weight:500;font-size:20px;letter-spacing:.08em;text-transform:uppercase}
+.kt-head__addr{font-size:13px;color:#C5CCD6}
+.kt-head__nav{margin-left:auto;display:flex;gap:18px;font-size:14px}
+.kt-head__nav a{color:#fff;text-decoration:none;border-bottom:1px solid transparent}
+.kt-head__nav a:hover{border-color:#FFD54F}
 
-/* верхняя панель как у РИО */
-.kt-toolbar{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:4px;background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(20,30,50,.12);padding:6px 10px}
-.kt-tool{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:6px 16px;border-radius:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#2A303B}
-.kt-tool:hover,.kt-tool:focus-visible{background:#F2F4F7;outline:none}
-.kt-tool svg{width:20px;height:20px;fill:none;stroke:#2A303B;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-
-/* этажи */
-.kt-floors{position:absolute;top:84px;left:50%;transform:translateX(-50%);z-index:6;display:flex;background:#fff;border-radius:999px;box-shadow:0 2px 8px rgba(20,30,50,.12);padding:3px}
-.kt-floor{border:0;background:none;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:600;color:#475063}
-.kt-floor[aria-selected="true"]{background:#1F2A3A;color:#fff}
-
-/* поле карты */
+/* ---------- область схемы ---------- */
+.kt-map{position:relative;height:calc(100vh - 64px);min-height:560px;overflow:hidden;background:#E9ECF1}
 .kt-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}
 .kt-viewport.is-drag{cursor:grabbing}
 .kt-stage{position:absolute;left:0;top:0;transform-origin:0 0}
 .kt-stage.is-anim{transition:transform .35s ease}
 .kt-stage svg{display:block;overflow:visible}
 
-/* стиль схемы */
+/* стиль схемы (как был) */
 .bld{fill:#9EA3AB}
 .bld-outline{fill:none;stroke:#7E848E;stroke-width:2.5;stroke-linejoin:round}
 #plan-floor-p .bld{fill:#C9CDD3}
-.shop{fill:#fff;stroke:#B9BEC6;stroke-width:1.4;cursor:pointer;transition:fill .15s}
+.shop{fill:#fff;stroke:#B9BEC6;stroke-width:1.4;cursor:pointer;transition:fill .15s,opacity .2s}
 .shop.is-occupied{fill:#FBEBD8}
 .shop.is-unknown{fill:#EEF0F3}
 .shop:hover{fill:#F1F7FF}
 .shop.is-occupied:hover{fill:#F7DFC2}
 .shop.is-selected,.shop.is-selected:hover{fill:#FFD54F;stroke:#D9A900;stroke-width:2.2}
-.shop.is-dim{opacity:.35}
-.lbl text{text-anchor:middle;dominant-baseline:middle;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;pointer-events:none}
+.shop.is-dim{opacity:.28}
+.shop.is-match{stroke:#2F88CF;stroke-width:2.4}
+.lbl text{text-anchor:middle;dominant-baseline:middle;font-family:"PT Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;pointer-events:none}
 .rn{fill:#3A404B;font-weight:700;letter-spacing:.02em}
 .rs{font-weight:600;letter-spacing:.03em}
 .rs-free{fill:#2E8B57}
@@ -49,65 +44,139 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rs-unknown{fill:#7A8291}
 .hall{fill:#fff;font-size:18px;font-weight:600;letter-spacing:.08em;opacity:.9;text-anchor:middle;dominant-baseline:middle}
 
-/* легенда и кнопки */
-.kt-legend{position:absolute;left:16px;bottom:16px;z-index:5;display:flex;gap:12px;background:#fff;border-radius:8px;box-shadow:0 1px 6px rgba(20,30,50,.12);padding:7px 12px;font-size:12px;color:#454C59}
+/* всплывающая подпись при наведении */
+.kt-tip{position:absolute;z-index:7;pointer-events:none;background:#fff;color:#1F2430;border-radius:8px;box-shadow:0 2px 10px rgba(20,30,50,.2);padding:6px 10px;font-size:13px;font-weight:700;white-space:nowrap;transform:translate(-50%,-100%)}
+
+/* ---------- боковая панель ---------- */
+.kt-side{position:absolute;top:24px;left:24px;z-index:6;width:290px;max-height:calc(100% - 110px);display:flex;flex-direction:column;background:#fff;border-radius:12px;box-shadow:0 4px 18px rgba(20,30,50,.16);overflow:hidden;transition:transform .25s ease,opacity .25s}
+.kt-map.side-hidden .kt-side{transform:translateX(calc(-100% - 30px));opacity:0;pointer-events:none}
+.kt-side__head{display:flex;align-items:center;gap:6px;padding:8px 10px 8px 14px;border-bottom:1px solid #EEF0F3}
+.kt-search{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+.kt-search svg{flex:none;width:18px;height:18px;fill:none;stroke:#6B7280;stroke-width:1.8;stroke-linecap:round}
+#kt-q{flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:15px;padding:8px 0;background:none;color:#1F2430}
+#kt-q::-webkit-search-cancel-button{display:none}
+.kt-search__clear{border:0;background:none;font-size:20px;line-height:1;color:#6B7280;padding:0 4px}
+.kt-filter-btn{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:#1F2A3A;display:flex;align-items:center;justify-content:center}
+.kt-filter-btn svg{width:18px;height:18px;fill:#fff;stroke:#fff;stroke-width:1.6;stroke-linecap:round}
+.kt-filter-btn svg circle{fill:#1F2A3A;stroke:#fff;stroke-width:1.6}
+.kt-filter-btn[aria-expanded="true"]{background:#FFD54F}
+.kt-filter-btn[aria-expanded="true"] svg circle{fill:#FFD54F;stroke:#1F2A3A}
+.kt-filter-btn[aria-expanded="true"] svg{stroke:#1F2A3A}
+.kt-filter{padding:10px 14px;border-bottom:1px solid #EEF0F3;background:#FAFBFC}
+.kt-filter__title{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6B7280}
+.kt-filter__list{display:flex;flex-direction:column}
+.kt-fitem{display:flex;align-items:center;gap:10px;border:0;background:none;padding:7px 4px;text-align:left;font-size:14px;border-radius:6px}
+.kt-fitem:hover{background:#F2F4F7}
+.kt-fitem i{flex:none;width:26px;height:26px;border-radius:50%;background:#2F88CF;color:#fff;font-style:normal;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.kt-fitem small{color:#9AA1AC;margin-left:2px}
+.kt-fitem.is-on{font-weight:700}
+.kt-fitem.is-on i{background:#1F2A3A}
+.kt-filter__note{margin:8px 0 0;font-size:12px;color:#8A919C;line-height:1.35}
+.kt-tags{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 0}
+.kt-tag{border:0;border-radius:999px;background:#2F88CF;color:#fff;font-size:12px;padding:4px 10px}
+.kt-list{list-style:none;margin:0;padding:0;overflow:auto;flex:1;min-height:0}
+.kt-list li button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;border-bottom:1px solid #F1F2F5;background:none;padding:11px 16px;text-align:left;font-size:14px;text-transform:uppercase;letter-spacing:.02em}
+.kt-list li button span{flex:1;min-width:0}
+.kt-list li button small{flex:none}
+.kt-list li button:hover,.kt-list li button:focus-visible{background:#F5F7FA;outline:none}
+.kt-list li button.is-active{background:#2F6FA8;color:#fff}
+.kt-list li button small{font-size:12px;text-transform:none;color:#7A8291;white-space:nowrap}
+.kt-list li button.is-active small{color:#E3ECF5}
+.kt-empty{margin:0;padding:14px 16px;color:#6B7280;font-size:14px}
+.kt-side-toggle{position:absolute;z-index:6;top:50%;left:314px;transform:translateY(-50%);width:26px;height:44px;border:0;border-radius:0 8px 8px 0;background:#fff;box-shadow:2px 1px 6px rgba(20,30,50,.14);font-size:20px;line-height:1;color:#475063;transition:left .25s}
+.kt-map.side-hidden .kt-side-toggle{left:0}
+
+/* ---------- этажи ---------- */
+.kt-floors{position:absolute;top:24px;right:24px;z-index:6;display:flex;gap:4px;background:#fff;border-radius:999px;box-shadow:0 2px 10px rgba(20,30,50,.14);padding:5px}
+.kt-floor{border:0;background:#E4E7EC;width:36px;height:36px;border-radius:50%;font-family:"Oswald",system-ui,sans-serif;font-size:16px;font-weight:500;color:#475063}
+.kt-floor:hover{background:#D5D9E0}
+.kt-floor[aria-selected="true"]{background:#1F2A3A;color:#fff}
+
+/* ---------- легенда и кнопки ---------- */
+.kt-legend{position:absolute;left:24px;bottom:18px;z-index:5;display:flex;gap:12px;background:#fff;border-radius:8px;box-shadow:0 1px 6px rgba(20,30,50,.12);padding:7px 12px;font-size:12px;color:#454C59}
 .kt-legend span{display:flex;align-items:center;gap:6px}
 .sw{display:inline-block;width:14px;height:12px;border:1px solid #B9BEC6;border-radius:2px}
 .sw-free{background:#fff;border-color:#2E8B57}.sw-occupied{background:#FBEBD8}.sw-unknown{background:#EEF0F3}
-.kt-controls{position:absolute;right:16px;bottom:16px;z-index:5;display:flex;flex-direction:column;gap:6px;transition:right .25s}
-.kt-controls button{width:40px;height:40px;border:0;border-radius:8px;background:#fff;box-shadow:0 1px 6px rgba(20,30,50,.15);font-size:20px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.kt-controls{position:absolute;right:24px;bottom:24px;z-index:5;display:flex;flex-direction:column;background:#fff;border-radius:22px;box-shadow:0 2px 10px rgba(20,30,50,.16);overflow:hidden}
+.kt-controls button{width:44px;height:42px;border:0;background:#fff;font-size:20px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.kt-controls button+button{border-top:1px solid #EEF0F3}
 .kt-controls button:hover{background:#F2F4F7}
 #kt-north small{font-size:9px;font-weight:700;color:#C62828;margin-top:1px}
 .kt-north-arrow{display:block;font-size:12px;color:#C62828;transition:transform .2s}
 
-/* правая карточка как у РИО */
-.kt-panel{position:absolute;top:0;right:0;bottom:0;width:340px;z-index:8;background:#fff;box-shadow:-4px 0 18px rgba(20,30,50,.12);padding:28px 24px;overflow:auto}
-.kt-panel[hidden]{display:none}
-.kt-app.has-panel .kt-controls{right:356px}
-.kt-panel__grip{display:none}
-.kt-panel__close{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:#F2F4F7;font-size:22px;line-height:1}
-.kt-panel__kind{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7AB648;font-weight:600}
-.kt-panel__title{margin:0 0 10px;font-size:26px;font-weight:500;font-family:Georgia,"Times New Roman",serif;letter-spacing:.02em;text-transform:uppercase}
-.kt-panel__tenant{margin:0 0 12px;font-size:18px;font-weight:700;text-transform:uppercase}
-.kt-panel__facts{margin:0 0 20px;padding:0}
-.kt-panel__facts div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #EEF0F3;font-size:14px}
-.kt-panel__facts dt{color:#6B7280}.kt-panel__facts dd{margin:0;font-weight:600}
-.kt-status{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px}
+/* ---------- карточка помещения ---------- */
+.kt-card-wrap{background:#1F2A3A;padding:44px 24px}
+.kt-card{position:relative;max-width:1200px;margin:0 auto;display:flex;align-items:stretch;background:#fff;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.25);min-height:200px}
+.kt-card__close{position:absolute;top:8px;right:8px;width:26px;height:26px;border:1px solid #D5D9E0;border-radius:50%;background:#fff;color:#6B7280;font-size:17px;line-height:1;z-index:2}
+.kt-card__close:hover{background:#F2F4F7}
+.kt-card__logo{flex:none;width:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-right:2px solid #1F2430;background:#F7F8FA;color:#1F2A3A}
+.kt-card__logo-num{font-family:"Oswald",system-ui,sans-serif;font-size:54px;font-weight:600;line-height:1}
+.kt-card__logo small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9AA1AC}
+.kt-card__body{flex:1;min-width:0;padding:26px 28px}
+.kt-card__head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-right:24px}
+.kt-card__title{margin:0 12px 0 0;font-family:"Oswald",system-ui,sans-serif;font-weight:500;font-size:28px;letter-spacing:.02em;text-transform:uppercase}
+.kt-badge{display:inline-block;padding:4px 12px;border:1.5px solid #E0B400;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1F2430;white-space:nowrap}
+.kt-badge--floor{background:#FFD54F;border-color:#FFD54F}
+.kt-card__info{margin:12px 0 14px;padding-top:12px;border-top:1px solid #EEF0F3;font-size:15px;color:#454C59}
+.kt-card__facts{margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 24px}
+.kt-card__facts div{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.kt-card__facts dt{color:#6B7280;font-size:12px}
+.kt-card__facts dd{margin:0;font-weight:700}
+.kt-card__facts a{text-decoration:none;border-bottom:1px dashed #9AA1AC}
+.kt-status{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px}
 .kt-status.st-free{background:#E3F4E8;color:#1E7A45}.kt-status.st-occupied{background:#FBEBD8;color:#8A5A2B}.kt-status.st-unknown{background:#EEF0F3;color:#5B6372}
-.kt-btn{display:block;text-align:center;padding:12px 18px;border-radius:999px;border:1.5px solid #1F2430;color:#1F2430;text-decoration:none;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+.kt-card__actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.kt-btn{display:inline-block;text-align:center;padding:10px 20px;border-radius:999px;border:1.5px solid #1F2430;background:#fff;color:#1F2430;text-decoration:none;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
 .kt-btn:hover{background:#FFD54F;border-color:#FFD54F}
-.kt-panel__note{font-size:13px;color:#6B7280;line-height:1.45}
+.kt-btn--ghost{border-color:#C5CCD6;font-weight:400;text-transform:none;letter-spacing:0;font-size:14px}
+.kt-copied{font-size:13px;color:#1E7A45}
+.kt-card__go{flex:none;align-self:center;margin:0 26px 0 6px;width:46px;height:46px;border-radius:50%;background:#FFD54F;color:#1F2430;text-decoration:none;font-size:30px;line-height:42px;text-align:center;font-weight:700}
+.kt-card__go:hover{background:#F2C722}
 
-/* окна поиска/списков */
-.kt-overlay{position:absolute;inset:0;z-index:20}
-.kt-overlay[hidden]{display:none}
-.kt-overlay__bg{position:absolute;inset:0;background:rgba(20,26,36,.35)}
-.kt-overlay__box{position:absolute;top:74px;left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 24px));max-height:calc(100% - 100px);display:flex;flex-direction:column;background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(20,30,50,.25);padding:16px}
-.kt-overlay__box header{display:flex;justify-content:space-between;align-items:center}
-.kt-overlay__box h2{margin:0;font-size:18px}
-.kt-overlay__x{border:0;background:#F2F4F7;width:32px;height:32px;border-radius:50%;font-size:20px}
-#kt-o-q{margin:12px 0 8px;padding:10px 12px;border:1px solid #D5D9E0;border-radius:8px;font-size:15px}
-.kt-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.kt-chip{border:1px solid #D5D9E0;background:#fff;border-radius:999px;padding:5px 12px;font-size:13px}
-.kt-chip.is-on{background:#1F2A3A;color:#fff;border-color:#1F2A3A}
-.kt-list{list-style:none;margin:0;padding:0;overflow:auto}
-.kt-list button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;border-bottom:1px solid #EEF0F3;background:none;padding:10px 4px;text-align:left;font-size:14px}
-.kt-list button:hover{background:#F7F8FA}
-.kt-list small{color:#6B7280}
-.kt-empty{color:#6B7280;font-size:14px}
+/* ---------- список под схемой ---------- */
+.kt-dir{background:#fff;padding:48px 24px 56px}
+.kt-dir__in{max-width:1200px;margin:0 auto}
+.kt-dir__title{margin:0 0 22px;font-family:"Oswald",system-ui,sans-serif;font-weight:500;font-size:26px;letter-spacing:.04em;text-transform:uppercase}
+.kt-dir__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 28px}
+.kt-dir__list button{display:block;width:100%;border:0;background:none;padding:0;text-align:left}
+.kt-dir__list b{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.02em}
+.kt-dir__list button:hover b,.kt-dir__list button.is-active b{color:#2F6FA8}
+.kt-dir__list small{display:block;margin-top:2px;font-size:13px;color:#8A919C}
 
-/* телефон */
+/* ---------- подвал ---------- */
+.kt-foot{background:#1F2A3A;color:#C5CCD6;font-size:13px;padding:22px 24px}
+.kt-foot__in{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 28px}
+.kt-foot a{color:#fff}
+
+/* ---------- планшет ---------- */
+@media (max-width:1100px){
+  .kt-dir__list{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ---------- телефон: панель над схемой ---------- */
 @media (max-width:760px){
-  .kt-top{top:8px;left:10px}.kt-addr{display:none}.kt-logo img{height:22px}
-  .kt-toolbar{top:auto;left:50%;top:52px;padding:4px 6px}
-  .kt-tool{padding:5px 10px;font-size:10px}
-  .kt-floors{top:8px;left:auto;right:10px;transform:none}
-  .kt-floor{padding:6px 11px;font-size:12px}
+  .kt-head{height:56px;padding:0 14px;gap:12px}
+  .kt-logo img{height:24px}
+  .kt-head__title{font-size:16px}
+  .kt-head__addr,.kt-head__nav{display:none}
+  .kt-map{height:auto;min-height:0;display:flex;flex-direction:column;padding:12px 12px 0;overflow:visible}
+  .kt-side{position:relative;top:auto;left:auto;width:auto;max-height:none;order:1}
+  .kt-list{max-height:190px}
+  .kt-side-toggle{display:none}
+  .kt-floors{position:relative;top:auto;right:auto;order:2;align-self:stretch;justify-content:center;margin-top:10px;border-radius:12px}
+  .kt-viewport{position:relative;inset:auto;order:3;height:62vh;min-height:380px;margin:10px -12px 0}
   .kt-legend{left:10px;bottom:10px;gap:8px;font-size:11px;padding:6px 8px}
-  .kt-controls{right:10px;bottom:56px}
-  .kt-app.has-panel .kt-controls{right:10px}
-  .kt-panel{top:auto;left:0;width:auto;max-height:58%;border-radius:16px 16px 0 0;box-shadow:0 -4px 18px rgba(20,30,50,.18);padding:18px 18px 22px}
-  .kt-panel__grip{display:block;width:40px;height:4px;border-radius:2px;background:#D5D9E0;margin:-6px auto 12px}
-  .kt-panel__title{font-size:22px}
-  .kt-overlay__box{top:60px}
+  .kt-controls{right:10px;bottom:10px}
+  .kt-card-wrap{padding:16px 12px}
+  .kt-card{min-height:0}
+  .kt-card__logo{display:none}
+  .kt-card__body{padding:16px 16px 18px}
+  .kt-card__title{font-size:21px;margin-right:4px}
+  .kt-card__head{gap:6px}
+  .kt-badge{font-size:11px;padding:3px 9px}
+  .kt-card__facts{grid-template-columns:repeat(2,1fr)}
+  .kt-card__go{margin:0 12px 0 0;width:40px;height:40px;font-size:26px;line-height:36px}
+  .kt-dir{padding:28px 14px 36px}
+  .kt-dir__list{grid-template-columns:repeat(2,1fr);gap:14px 16px}
+  .kt-dir__title{font-size:21px}
 }
