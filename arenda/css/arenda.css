@@ -1,4 +1,5 @@
 /* ТЦ «Вишневый» — раздел «Аренда» — arenda.css, 15.12.2026 */
+@import url("../../common/pravila-bar.css");
 
 :root {
   --v-color-cherry: #e81e51;

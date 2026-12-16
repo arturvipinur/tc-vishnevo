@@ -17,7 +17,7 @@ a{color:inherit}
 .kt-head__nav a:hover{border-color:#FFD54F}
 
 /* ---------- область схемы ---------- */
-.kt-map{position:relative;height:calc(100vh - 64px);min-height:560px;overflow:hidden;background:#E9ECF1}
+.kt-map{position:relative;height:calc(100vh - 64px - var(--pravila-bar-h,44px));min-height:480px;overflow:hidden;background:#E9ECF1}
 .kt-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}
 .kt-viewport.is-drag{cursor:grabbing}
 .kt-stage{position:absolute;left:0;top:0;transform-origin:0 0}

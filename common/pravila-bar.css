@@ -1,0 +1,57 @@
+/* Полоса «Правила + PDF» под шапкой (задача 75) */
+.pravila-bar{
+  --pravila-bar-h: 44px;
+  flex:none;
+  position:relative;
+  z-index:90;
+  background:linear-gradient(90deg,#E65100 0%,#FF8F00 45%,#FFB300 100%);
+  color:#1F2430;
+  box-shadow:0 2px 0 rgba(31,42,58,.12);
+}
+.pravila-bar__in{
+  max-width:1240px;
+  margin:0 auto;
+  min-height:var(--pravila-bar-h);
+  padding:6px 16px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 10px;
+  align-items:center;
+  justify-content:center;
+}
+@media (min-width:901px){
+  .pravila-bar__in{padding:6px 24px;justify-content:flex-start}
+}
+.pravila-bar__link,
+.pravila-bar__dl{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-family:"Oswald",system-ui,sans-serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  text-decoration:none;
+  padding:7px 14px;
+  border-radius:4px;
+  line-height:1.2;
+  white-space:nowrap;
+}
+.pravila-bar__link{background:#1F2A3A;color:#fff}
+.pravila-bar__link:hover{background:#2a3a50}
+.pravila-bar__dl{background:#fff;color:#1F2A3A;border:2px solid #1F2A3A}
+.pravila-bar__dl:hover{background:#FFF8E1}
+
+/* Карта ТЦ: колонка шапка + полоса + схема */
+#karta-app.kt-app{display:flex;flex-direction:column;height:100vh;min-height:100vh;max-height:100vh}
+#karta-app.kt-app > .kt-map{flex:1 1 auto;height:auto!important;min-height:280px}
+
+/* Аренда: полоса между нав и hero */
+.arenda-header .pravila-bar{width:100%}
+
+@media (max-width:900px){
+  .pravila-bar{--pravila-bar-h: 48px}
+  .pravila-bar__link,
+  .pravila-bar__dl{font-size:11px;padding:6px 10px}
+}
