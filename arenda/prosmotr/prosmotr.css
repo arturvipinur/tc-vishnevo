@@ -1,0 +1,180 @@
+/* Заявка на просмотр — локальные стили, без внешних шрифтов */
+body.ps-app {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #e9ecf1;
+  font-family: "PT Sans", system-ui, sans-serif;
+  color: #1f2430;
+}
+.ps-main {
+  flex: 1;
+  padding: 20px 16px 40px;
+}
+.ps-in {
+  max-width: 640px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 22px 20px 28px;
+  box-shadow: 0 2px 12px rgba(20, 30, 50, 0.08);
+}
+.ps-crumb {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0 0 12px;
+}
+.ps-crumb a {
+  color: #2f6fa8;
+  text-decoration: none;
+}
+.ps-title {
+  margin: 0 0 8px;
+  font-family: Oswald, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ps-lead {
+  margin: 0 0 20px;
+  color: #454c59;
+  font-size: 15px;
+}
+.ps-rooms {
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  background: #f7f8fa;
+  border-radius: 8px;
+  border: 1px solid #e2e6ec;
+}
+.ps-rooms__h {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+}
+.ps-rooms__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ps-rooms__list li {
+  padding: 4px 0;
+  font-size: 15px;
+}
+.ps-rooms__list li em {
+  font-style: normal;
+  color: #6b7280;
+}
+.ps-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px 16px;
+}
+@media (min-width: 560px) {
+  .ps-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ps-field--full {
+    grid-column: 1 / -1;
+  }
+}
+.ps-field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.ps-field input,
+.ps-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #c5ccd6;
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+.ps-field textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+.ps-field input:focus-visible,
+.ps-field textarea:focus-visible {
+  outline: 2px solid #2f6fa8;
+  outline-offset: 1px;
+}
+.ps-field.is-error input,
+.ps-field.is-error textarea {
+  border-color: #c62828;
+}
+.ps-field__err {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #c62828;
+}
+.ps-hp-wrap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.ps-consent label {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.ps-consent a {
+  color: #2f6fa8;
+}
+.ps-consent.is-missing {
+  outline: 2px solid #c62828;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.ps-hint--err {
+  margin: 0;
+  font-size: 13px;
+  color: #c62828;
+}
+.ps-submit {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #e81e51;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ps-submit:hover {
+  background: #c91848;
+}
+.ps-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  font-weight: 700;
+}
+.ps-status[hidden] {
+  display: none !important;
+}
+.ps-contact {
+  margin: 20px 0 0;
+  font-size: 14px;
+  color: #6b7280;
+  text-align: center;
+}
+.ps-contact a {
+  color: #2f6fa8;
+}

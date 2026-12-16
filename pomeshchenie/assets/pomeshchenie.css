@@ -41,4 +41,6 @@ body.pm-app{margin:0;min-height:100vh;display:flex;flex-direction:column;backgro
 .pm-map-actions__btn{display:inline-block;padding:10px 16px;border-radius:6px;background:#2F6FA8;color:#fff;text-decoration:none;font-size:14px;font-weight:700}
 .pm-map-actions__btn:hover{background:#255a87}
 .pm-map-actions__btn:focus-visible{outline:2px solid #1F2430;outline-offset:2px}
+.pm-map-actions__btn--prosmotr{background:#E81E51}
+.pm-map-actions__btn--prosmotr:hover{background:#C91848}
 .pm-hk-wrap{margin-top:8px}

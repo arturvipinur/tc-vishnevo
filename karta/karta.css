@@ -373,6 +373,9 @@ a{color:inherit}
 .kt-star{flex:none;border:0;background:none;padding:0;width:32px;height:32px;font-size:22px;line-height:1;color:#9AA3B2;cursor:pointer}
 .kt-btn--pom{background:#FFD54F;color:#1F2430;font-weight:700;border:0}
 .kt-btn--pom:hover{background:#F2C722}
+.kt-btn--prosmotr{background:#E81E51;color:#fff;font-weight:700;border:0}
+.kt-btn--prosmotr:hover{background:#C91848}
+.kt-card__actions--top .kt-btn--prosmotr{flex:1 1 100%;text-align:center}
 .kt-star:hover,.kt-star:focus-visible{color:#E0B400;outline:none}
 .kt-star.is-on{color:#E0B400}
 .kt-star--btn.is-on{color:#E0B400}

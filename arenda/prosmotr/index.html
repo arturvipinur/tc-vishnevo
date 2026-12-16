@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Заявка на просмотр — ТЦ «Вишневый»</title>
+  <link rel="stylesheet" href="../../common/nav.css">
+  <link rel="stylesheet" href="../../common/pravila-bar.css">
+  <link rel="stylesheet" href="../../karta/karta-nav.css">
+  <link rel="stylesheet" href="prosmotr.css">
+</head>
+<body class="ps-app">
+  <header class="mg-head">
+    <button type="button" class="mg-burger" aria-expanded="false" aria-controls="mg-site-nav" aria-label="Открыть меню">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <a href="../../karta/" class="mg-logo" aria-label="На схему ТЦ"><img src="../../karta/img/logo-tekushchiy.png" alt="ТЦ Вишневый" width="120" height="27"></a>
+    <h1 class="mg-head__title">Аренда</h1>
+    <span class="mg-head__addr">г. Зеленоградск, ул. Волонтёров, 2а</span>
+    <nav class="mg-head__nav" id="mg-site-nav" aria-label="Разделы сайта">
+      <a href="../../karta/">Схема ТЦ</a>
+      <a href="../../magaziny/">Магазины</a>
+      <a href="../../arenda/">Арендаторам</a>
+      <a href="../../vakansii/">Вакансии</a>
+      <a href="../../pravila/">Правила для арендаторов</a>
+    </nav>
+  </header>
+
+  <aside class="pravila-bar" role="region" aria-label="Правила аренды">
+    <div class="pravila-bar__in">
+      <a class="pravila-bar__link" href="../../pravila/">Правила для арендаторов</a>
+      <a class="pravila-bar__dl" href="../../pravila/pravila-arendatorov.pdf" download>Скачать PDF</a>
+    </div>
+  </aside>
+
+  <main class="ps-main" id="main">
+    <div class="ps-in">
+      <nav class="ps-crumb" aria-label="Хлебные крошки">
+        <a href="../../karta/">Схема ТЦ</a>
+        <span aria-hidden="true"> / </span>
+        <span>Заявка на просмотр</span>
+      </nav>
+      <h2 class="ps-title">Заявка на просмотр помещения</h2>
+      <p class="ps-lead">Укажите контакты и удобное время. Отдел аренды свяжется с вами.</p>
+
+      <div id="ps-rooms" class="ps-rooms" hidden>
+        <h3 class="ps-rooms__h">Выбранные помещения</h3>
+        <ul id="ps-rooms-list" class="ps-rooms__list"></ul>
+      </div>
+
+      <form id="ps-form" class="ps-form" novalidate>
+        <div aria-hidden="true" class="ps-hp-wrap">
+          <label for="ps_hp_website">Не заполняйте это поле</label>
+          <input type="text" id="ps_hp_website" name="website" class="ps-hp" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div id="ps-room-manual-wrap" class="ps-field">
+          <label for="ps_room_manual">Номер помещения (если не подставился)</label>
+          <input type="text" id="ps_room_manual" name="room_manual" placeholder="Например: 159" autocomplete="off">
+        </div>
+
+        <div class="ps-field">
+          <label for="ps_name">Имя *</label>
+          <input type="text" id="ps_name" name="name" required autocomplete="name" placeholder="Как к вам обращаться">
+        </div>
+
+        <div class="ps-field">
+          <label for="ps_phone">Телефон *</label>
+          <input type="tel" id="ps_phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="8 (___) ___-__-__">
+        </div>
+
+        <div class="ps-field">
+          <label for="ps_when">Удобная дата и время</label>
+          <input type="text" id="ps_when" name="when" autocomplete="off" placeholder="Например: будний день после 15:00">
+        </div>
+
+        <div class="ps-field ps-field--full">
+          <label for="ps_comment">Комментарий</label>
+          <textarea id="ps_comment" name="comment" rows="3" placeholder="Формат бизнеса, вопросы по помещению"></textarea>
+        </div>
+
+        <div class="ps-field ps-field--full">
+          <label for="ps_antispam_city">В каком городе находится ТЦ «Вишневый»? *</label>
+          <input type="text" id="ps_antispam_city" name="antispam_city" required autocomplete="off" placeholder="Название города">
+        </div>
+
+        <div class="ps-consent ps-field--full">
+          <label>
+            <input type="checkbox" id="ps_consent" name="consent" required>
+            Согласен(на) на <a href="../../politika-pdn/" target="_blank" rel="noopener">обработку персональных данных</a> *
+          </label>
+        </div>
+        <p id="ps-consent-hint" class="ps-hint ps-hint--err" role="alert" hidden>Нужно согласие на обработку персональных данных</p>
+
+        <button type="submit" class="ps-submit">Отправить</button>
+        <p id="ps-status" class="ps-status" role="status" tabindex="-1" hidden></p>
+      </form>
+
+      <p class="ps-contact">Телефон: <a href="tel:+74012000000">8 (4012) 00-00-00</a> · <a href="mailto:mail@xn--80a1acny.xn--p1ai">mail@почта.рф</a></p>
+    </div>
+  </main>
+
+  <footer class="mg-foot">
+    <div class="mg-foot__in">
+      <span>ТЦ «Вишневый», г. Зеленоградск, ул. Волонтёров, 2а</span>
+      <a href="../../politika-pdn/">Политика обработки персональных данных</a>
+    </div>
+  </footer>
+
+  <script src="../../common/nav.js"></script>
+  <script src="../../karta/karta-nav.js"></script>
+  <script src="prosmotr.js"></script>
+</body>
+</html>

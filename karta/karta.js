@@ -1042,6 +1042,9 @@
   function roomSlug(r) {
     return r.floor === 'p' ? r.id : r.number;
   }
+  function prosmotrPomParam(r) {
+    return String(r.floor === 'p' ? r.id : r.number);
+  }
   function ensureMapVisibleForCard(fromPopup) {
     if (!cardWrap || cardWrap.hidden || !mapBox) return;
     requestAnimationFrame(function () {
@@ -1100,6 +1103,11 @@
     if (pom) {
       pom.href = '../pomeshchenie/' + encodeURIComponent(roomSlug(r)) + '/';
       pom.setAttribute('aria-label', 'Данные по помещению ' + roomTitle(r));
+    }
+    var prosm = $('kt-c-prosmotr');
+    if (prosm) {
+      prosm.href = '../arenda/prosmotr/?pom=' + encodeURIComponent(prosmotrPomParam(r));
+      prosm.setAttribute('aria-label', 'Записаться на просмотр помещения ' + roomTitle(r));
     }
     $('kt-c-copied').hidden = true;
     var hk = $('kt-hk');
@@ -1306,6 +1314,21 @@
     var has = savedIds.length > 0;
     if (empty) empty.hidden = has;
     if (table) table.hidden = !has;
+    var savedProsm = $('kt-saved-prosmotr');
+    if (savedProsm) {
+      if (has) {
+        var parts = savedIds.map(function (id) {
+          var rr = byId[id];
+          return rr ? prosmotrPomParam(rr) : null;
+        }).filter(Boolean);
+        savedProsm.href = '../arenda/prosmotr/?pom=' + encodeURIComponent(parts.join(','));
+        savedProsm.hidden = false;
+        savedProsm.removeAttribute('aria-disabled');
+      } else {
+        savedProsm.hidden = true;
+        savedProsm.setAttribute('aria-disabled', 'true');
+      }
+    }
   }
   function renderSavedTable() { updateSavedUI(); }
   function loadSavedFromStorage() {
