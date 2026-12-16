@@ -50,3 +50,6 @@
 .hk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media (max-width:860px){.hk{grid-template-columns:1fr}.hk-calc__form,.hk-form__grid{grid-template-columns:1fr}}
 @media (max-width:480px){.hk__specs,.hk-calc{padding:16px}.hk-modal__box{padding:22px 16px 18px}.hk-specs__row,.hk-calc__row{flex-wrap:wrap}}
+
+/* на телефоне жёлтая стрелка карточки — у верхнего края, чтобы не налезать на характеристики */
+@media (max-width:760px){.kt-card__go{align-self:flex-start;margin-top:44px}}
