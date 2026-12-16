@@ -250,6 +250,9 @@
     var st = $('kt-c-status'); st.textContent = ST[r.status]; st.className = 'kt-status st-' + r.status;
     $('kt-c-rent').hidden = r.status !== 'free';
     $('kt-c-rent').href = '../arenda/zayavka/?tip=pomeshcheniya';
+    /* жёлтая стрелка ведёт на страницу помещения (как в образце) */
+    $('kt-c-go').href = '../magazin/?id=' + encodeURIComponent(r.floor === '1' ? r.number : r.id);
+    $('kt-c-go').setAttribute('aria-label', 'Страница: ' + listName(r));
     $('kt-c-copied').hidden = true;
     cardWrap.hidden = false;
   }

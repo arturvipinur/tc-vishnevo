@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Магазины — ТЦ «Вишневый»</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=PT+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="magaziny.css">
+</head>
+<body>
+  <header class="mg-head">
+    <a href="../" class="mg-logo" aria-label="На главную сайта ТЦ"><img src="../karta/img/logo-tekushchiy.png" alt="ТЦ Вишневый" width="120" height="27"></a>
+    <span class="mg-head__title">Магазины</span>
+    <span class="mg-head__addr">г. Зеленоградск, ул. Волонтёров, 2а</span>
+    <nav class="mg-head__nav" aria-label="Разделы сайта">
+      <a href="./" aria-current="page">Магазины</a>
+      <a href="../karta/">Схема ТЦ</a>
+      <a href="../arenda/" data-hide-mob>Арендаторам</a>
+      <a href="../vakansii/" data-hide-mob>Вакансии</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="mg-hero">
+      <div class="mg-wrap">
+        <nav class="mg-crumbs" aria-label="Навигация"><a href="../">Главная</a><span>/</span>Магазины</nav>
+        <h1 class="mg-h1">Магазины</h1>
+        <div class="mg-tools">
+          <label class="mg-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+            <input id="mg-q" type="search" placeholder="Найти магазин или помещение" autocomplete="off" aria-label="Найти магазин или помещение">
+          </label>
+          <select id="mg-cat" aria-label="Категория"><option value="">Все категории</option></select>
+          <select id="mg-floor" aria-label="Этаж">
+            <option value="">Все этажи</option>
+            <option value="1">1 этаж</option>
+            <option value="p">Павильоны</option>
+          </select>
+          <select id="mg-status" aria-label="Статус">
+            <option value="">Любой статус</option>
+            <option value="free">Свободные</option>
+            <option value="occupied">Занятые</option>
+            <option value="unknown">Статус уточняется</option>
+          </select>
+        </div>
+        <p id="mg-count" class="mg-count" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="mg-listsec">
+      <div class="mg-wrap">
+        <ul id="mg-grid" class="mg-grid" aria-label="Список магазинов и помещений"></ul>
+        <p id="mg-empty" class="mg-empty" hidden>Ничего не найдено. Попробуйте изменить поиск или фильтры.</p>
+        <p id="mg-err" class="mg-empty" hidden>Не удалось загрузить список помещений. Откройте <a href="../karta/">схему ТЦ</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mg-foot">
+    <div class="mg-foot__in">
+      <span>ТЦ «Вишневый», г. Зеленоградск, ул. Волонтёров, 2а</span>
+      <span>Телефон: 8 (4012) 00-00-00 · Почта: mail@почта.рф</span>
+      <a href="../politika-pdn/">Политика обработки персональных данных</a>
+    </div>
+  </footer>
+  <script src="dannye.js"></script>
+  <script src="spisok.js"></script>
+</body>
+</html>

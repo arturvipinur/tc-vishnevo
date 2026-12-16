@@ -1,0 +1,137 @@
+/* Магазины и страница помещения ТЦ «Вишневый». Устройство как у образца ТРЦ «Европейский», стиль — наш (как на карте). */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"PT Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1F2430;background:#fff;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;min-height:100vh}
+main{flex:1}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.mg-wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* шапка */
+.mg-head{display:flex;align-items:center;gap:18px;height:64px;padding:0 24px;background:#1F2A3A;color:#fff}
+.mg-logo{display:flex;align-items:center}
+.mg-logo img{height:27px;width:auto;display:block}
+.mg-head__title{margin:0;font-family:"Oswald",system-ui,sans-serif;font-weight:500;font-size:20px;letter-spacing:.08em;text-transform:uppercase}
+.mg-head__addr{font-size:14px;color:#C5CCD6}
+.mg-head__nav{margin-left:auto;display:flex;gap:20px;font-size:15px}
+.mg-head__nav a{color:#fff;text-decoration:none;border-bottom:1px solid transparent}
+.mg-head__nav a:hover,.mg-head__nav a[aria-current]{border-bottom-color:#FFD54F}
+
+/* крошки и заголовок */
+.mg-crumbs{padding-top:22px;font-size:14px;color:#6B7280}
+.mg-crumbs a{color:#2F6FA8;text-decoration:none}
+.mg-crumbs a:hover{text-decoration:underline}
+.mg-crumbs span{margin:0 6px;color:#A0A7B2}
+.mg-h1{margin:10px 0 18px;font-family:"Oswald",system-ui,sans-serif;font-weight:500;font-size:44px;line-height:1.1;letter-spacing:.03em;text-transform:uppercase}
+
+/* метки */
+.mg-badge{display:inline-block;padding:3px 10px;border:1px solid #D5D9E0;border-radius:4px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#475063;background:#fff;white-space:nowrap}
+.mg-badge--floor{background:#FFD54F;border-color:#FFD54F;color:#1F2430}
+.mg-status.st-free{background:#E3F4E8;border-color:#E3F4E8;color:#1E7A45}
+.mg-status.st-occupied{background:#FBEBD8;border-color:#FBEBD8;color:#8A5A2B}
+.mg-status.st-unknown{background:#EEF0F3;border-color:#EEF0F3;color:#5B6372}
+.mg-onmap{display:inline-flex;align-items:center;gap:6px;color:#2F6FA8;text-decoration:underline;font-size:14px}
+.mg-onmap svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.mg-onmap:hover{color:#1F2A3A}
+
+/* кнопки */
+.mg-btn{display:inline-block;text-align:center;padding:10px 22px;border-radius:999px;border:1.5px solid #1F2430;background:#fff;color:#1F2430;text-decoration:none;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+.mg-btn:hover{background:#FFD54F;border-color:#FFD54F}
+.mg-btn--dark{background:#1F2A3A;border-color:#1F2A3A;color:#fff}
+.mg-btn--dark:hover{color:#1F2430}
+
+/* ---------- список «Магазины» ---------- */
+.mg-hero{background:#E9ECF1;padding:0 0 26px}
+.mg-tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.mg-search{flex:1 1 280px;display:flex;align-items:center;gap:8px;background:#fff;border-radius:8px;padding:0 12px;box-shadow:0 1px 4px rgba(20,30,50,.08)}
+.mg-search svg{flex:none;width:18px;height:18px;fill:none;stroke:#6B7280;stroke-width:2}
+.mg-search input{flex:1;min-width:0;border:0;outline:none;background:none;padding:12px 0;font-size:15px}
+.mg-tools select{flex:0 1 220px;background:#fff;border:0;border-radius:8px;padding:12px 14px;font-size:15px;box-shadow:0 1px 4px rgba(20,30,50,.08)}
+.mg-count{margin:14px 0 0;font-size:14px;color:#5B6372}
+.mg-listsec{padding:30px 0 56px}
+.mg-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #E3E6EB;border-left:1px solid #E3E6EB}
+.mg-grid>li{border-right:1px solid #E3E6EB;border-bottom:1px solid #E3E6EB;display:flex;flex-direction:column;background:#fff}
+.mg-card__logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:170px;background:#F7F8FA;text-decoration:none;color:#1F2A3A;border-bottom:1px solid #EEF0F3}
+.mg-card__logo img{max-width:70%;max-height:110px;object-fit:contain}
+.mg-card__logo-num{font-family:"Oswald",system-ui,sans-serif;font-size:46px;font-weight:600;line-height:1}
+.mg-card__logo small{font-size:11px;color:#9AA1AC;letter-spacing:.06em;text-transform:uppercase}
+.mg-card__body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mg-card__name{margin:0;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.mg-card__name a{text-decoration:none}
+.mg-card__name a:hover{color:#2F6FA8}
+.mg-card__cat{margin:0;font-size:13px;color:#8A919C}
+.mg-card__row{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mg-empty{padding:30px 0;color:#5B6372}
+
+/* ---------- страница помещения ---------- */
+.mg-shop{padding-bottom:40px}
+.mg-cat{margin:0 0 14px;font-size:15px;color:#5B6372}
+.mg-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.mg-meta .mg-onmap{margin-left:6px}
+.mg-text{max-width:860px;font-size:16px;line-height:1.6}
+.mg-text p{margin:0 0 12px}
+.mg-contacts{display:flex;max-width:860px;margin-top:28px;border:2px solid #1F2430;background:#fff}
+.mg-contacts__logo{flex:none;width:46%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:230px;border-right:2px solid #1F2430;background:#F7F8FA;color:#1F2A3A}
+.mg-contacts__logo img{max-width:75%;max-height:170px;object-fit:contain}
+.mg-contacts__logo-num{font-family:"Oswald",system-ui,sans-serif;font-size:72px;font-weight:600;line-height:1}
+.mg-contacts__logo small{font-size:12px;color:#9AA1AC;letter-spacing:.06em;text-transform:uppercase}
+.mg-contacts__info{flex:1;padding:24px 28px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.mg-line{display:grid;grid-template-columns:120px 1fr;gap:10px;font-size:15px}
+.mg-line dt,.mg-line>span:first-child{color:#5B6372}
+.mg-line a{color:#2F6FA8}
+.mg-facts{margin:0;display:flex;flex-direction:column;gap:12px}
+.mg-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.mg-social{display:flex;gap:8px;flex-wrap:wrap}
+.mg-social a{display:inline-block;padding:2px 10px;border:1px solid #C5CCD6;border-radius:999px;font-size:13px;text-decoration:none}
+.mg-back{display:flex;align-items:center;gap:18px;margin:44px 0 0;color:#5B6372;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.mg-back::before,.mg-back::after{content:"";flex:1;height:1px;background:#D5D9E0}
+.mg-back a{text-decoration:none}
+.mg-back a:hover{text-decoration:underline}
+.mg-similar{background:#F7F8FA;padding:44px 0 56px;margin-top:36px}
+.mg-h2{margin:0 0 24px;font-family:"Oswald",system-ui,sans-serif;font-weight:500;font-size:34px;letter-spacing:.03em;text-transform:uppercase}
+.mg-sim{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.mg-sim>li{background:#fff;border:1px solid #E3E6EB;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.mg-sim .mg-card__row{padding-top:10px}
+.mg-notfound{padding:40px 0 60px}
+
+/* подвал */
+.mg-foot{background:#1F2A3A;color:#C5CCD6;font-size:13px;padding:22px 24px}
+.mg-foot__in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 28px}
+.mg-foot a{color:#fff}
+
+@media (max-width:1100px){
+  .mg-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:760px){
+  .mg-head{height:56px;padding:0 14px;gap:12px}
+  .mg-logo img{height:24px}
+  .mg-head__title{font-size:16px}
+  .mg-head__addr{display:none}
+  .mg-head__nav{gap:12px;font-size:14px}
+  .mg-head__nav a[data-hide-mob]{display:none}
+  .mg-wrap{padding:0 14px}
+  .mg-h1{font-size:30px}
+  .mg-h2{font-size:26px}
+  .mg-grid{grid-template-columns:repeat(2,1fr)}
+  .mg-card__logo{height:120px}
+  .mg-card__logo-num{font-size:34px}
+  .mg-card__body{padding:12px 12px 14px}
+  .mg-card__name{font-size:14px}
+  .mg-tools select{flex:1 1 140px}
+  .mg-contacts{flex-direction:column}
+  .mg-contacts__logo{width:auto;min-height:150px;border-right:0;border-bottom:2px solid #1F2430}
+  .mg-contacts__logo-num{font-size:54px}
+  .mg-contacts__info{padding:18px 16px}
+  .mg-line{grid-template-columns:100px 1fr}
+  .mg-sim{grid-template-columns:1fr;gap:14px}
+}
+@media (max-width:340px){
+  .mg-grid{grid-template-columns:1fr}
+}
+/* длинные подписи павильонов вместо логотипа */
+.mg-card__logo-num.is-long,.mg-contacts__logo-num.is-long{font-size:32px;text-align:center;padding:0 10px}
+.mg-card__logo-num.is-xlong,.mg-contacts__logo-num.is-xlong{font-size:24px}
+@media (max-width:760px){.mg-card__logo-num.is-long{font-size:26px}.mg-card__logo-num.is-xlong{font-size:20px}}
