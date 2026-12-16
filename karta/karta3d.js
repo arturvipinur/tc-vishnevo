@@ -271,6 +271,30 @@ export function initKarta3D(opts) {
     needsRender = true;
   }
 
+  function addGenplanGround(gp) {
+    const vb = [-2560, -2400, 5120, 5580];
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb.join(' ') + '" width="' + vb[2] + '" height="' + vb[3] + '">' + gp.innerHTML + '</svg>';
+    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+    const img = new Image();
+    img.onload = () => {
+      const k = 0.6; // разрешение текстуры
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(vb[2] * k); cv.height = Math.round(vb[3] * k);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      const tex = new THREE.CanvasTexture(cv);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      const geo = new THREE.PlaneGeometry(vb[2], vb[3]);
+      geo.rotateX(-Math.PI / 2);
+      const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex }));
+      mesh.position.set(vb[0] + vb[2] / 2, 0, vb[1] + vb[3] / 2);
+      root.add(mesh);
+      needsRender = true;
+    };
+    img.src = url;
+  }
+
   function rebuildFromSvg(svgText, floor) {
     clearScene();
     floorKey = floor;
@@ -283,6 +307,22 @@ export function initKarta3D(opts) {
     fitBoundsFromPts(allPts);
 
     root.position.set(-bounds.cx, 0, -bounds.cy);
+
+    // общий вид «Все»: подложка генплана лежит на земле, отдельное здание — невысокий блок
+    const gp = floor === 'all' ? doc.querySelector('#genplan') : null;
+    if (gp) {
+      addGenplanGround(gp);
+      gp.querySelectorAll('polygon[data-sep]').forEach((el) => {
+        const pts = parsePoints(el.getAttribute('points'));
+        const geo = new THREE.ExtrudeGeometry(makeShapeFromPts(pts), { depth: 42, bevelEnabled: false });
+        geo.rotateX(-Math.PI / 2);
+        const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0xB7A08A }));
+        mesh.position.y = 0.2;
+        const edges = new THREE.EdgesGeometry(geo);
+        mesh.add(new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x7D6A58 })));
+        root.add(mesh);
+      });
+    }
 
     blds.forEach((el) => {
       const pts = parsePoints(el.getAttribute('points'));
@@ -369,18 +409,28 @@ export function initKarta3D(opts) {
     needsRender = true;
   }
 
+  // павильоны на узком (вертикальном) экране: поворачиваем вид на 90°, чтобы полоса шла вдоль высоты
+  function sideView() {
+    return floorKey === 'p' && camera.aspect < 0.9;
+  }
   function fitDist() {
     const t = Math.tan((camera.fov * Math.PI) / 360);
     const a = camera.aspect || 1;
     const visW = Math.max(0.35, 1 - (sideOff * 2) / Math.max(1, vpW));
-    return Math.max((bounds.h * 0.75) / t, (bounds.w * 0.56) / (t * a * visW)) * 1.05;
+    if (sideView()) {
+      // длинная сторона полосы (w) идёт по высоте экрана, короткая (h) — по ширине
+      return Math.max((bounds.w * 0.62) / t, (bounds.h * 1.6) / (t * a)) * 1.05;
+    }
+    return Math.max((bounds.h * 0.75) / t, (bounds.w * 0.56) / (t * a * visW)) * 1.05 * (floorKey === 'all' ? 1.45 : 1);
   }
 
   function setupCamera() {
     const tilt = (50 * Math.PI) / 180;
     const dist = fitDist();
     const topPos = new THREE.Vector3(0, dist * 1.05, 0.001);
-    const tiltPos = new THREE.Vector3(0, dist * Math.sin(tilt), dist * Math.cos(tilt));
+    const tiltPos = sideView()
+      ? new THREE.Vector3(dist * Math.cos(tilt), dist * Math.sin(tilt), 0)
+      : new THREE.Vector3(0, dist * Math.sin(tilt), dist * Math.cos(tilt));
     controls.target.set(0, 0, 0);
     camEnd = { pos: tiltPos.clone(), top: topPos.clone() };
     controls.update();
@@ -497,7 +547,9 @@ export function initKarta3D(opts) {
   function resetView() {
     const tilt = (50 * Math.PI) / 180;
     const dist = fitDist();
-    const tiltPos = new THREE.Vector3(0, dist * Math.sin(tilt), dist * Math.cos(tilt));
+    const tiltPos = sideView()
+      ? new THREE.Vector3(dist * Math.cos(tilt), dist * Math.sin(tilt), 0)
+      : new THREE.Vector3(0, dist * Math.sin(tilt), dist * Math.cos(tilt));
     tweenCam(tiltPos, new THREE.Vector3(0, 0, 0));
   }
 

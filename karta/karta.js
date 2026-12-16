@@ -5,12 +5,12 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var mapBox = document.querySelector('.kt-map'), vp = $('kt-viewport'), stage = $('kt-stage');
-  var FLOORS = { '1': { svg: 'plan-floor-1.svg', name: '1 этаж', dir: 'Помещения 1 этаж' }, p: { svg: 'plan-floor-p.svg', name: 'Павильоны', dir: 'Помещения: павильоны' } };
+  var FLOORS = { all: { name: 'Весь комплекс', dir: 'Помещения: 1 этаж и павильоны' }, '1': { svg: 'plan-floor-1.svg', name: '1 этаж', dir: 'Помещения 1 этаж' }, p: { svg: 'plan-floor-p.svg', name: 'Павильоны', dir: 'Помещения: павильоны' } };
   var ST = { free: 'Свободно', occupied: 'Занято', unknown: 'Уточняется' };
   var FILTERS = [['free', 'СВ', 'Свободные'], ['occupied', 'ЗН', 'Занятые'], ['unknown', 'УТ', 'Статус уточняется']];
   var PHONE = '8 (4012) 00-00-00';
   var rooms = [], byId = {}, pavNames = {}, svgCache = {};
-  var floor = '1', svgEl = null, W = 1, H = 1, selected = null;
+  var floor = 'all', svgEl = null, W = 1, H = 1, selected = null;
   var v = { s: 1, r: 0, tx: 0, ty: 0 };
   var minS = 0.1, maxS = 8, fitS = 1;
   var query = '', fStatus = '';
@@ -25,7 +25,7 @@
     getById: function (id) { return byId[id]; },
     matches: function (r) { return matches(r); },
     isHighlightActive: function () { return !!(query || fStatus); },
-    getSvgText: function (f) { var u = FLOORS[f] && FLOORS[f].svg; return u ? svgCache[u] || null : null; },
+    getSvgText: function (f) { if (f === 'all') return svgCache['__all'] || null; var u = FLOORS[f] && FLOORS[f].svg; return u ? svgCache[u] || null : null; },
     selectShop: null
   };
 
@@ -204,13 +204,74 @@
   function hideTip() { tip.hidden = true; }
 
   /* ---------- этажи ---------- */
+  function fetchText(url) {
+    return svgCache[url] ? Promise.resolve(svgCache[url]) : fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.text(); }).then(function (t) { svgCache[url] = t; return t; });
+  }
+  /* ---------- общий вид: 1 этаж + павильоны рядом, как на спутнике ----------
+     Масштаб: план 1 этажа ~18,7 ед./м, павильоны 10 ед./м (сверено по площадям помещений).
+     Взаимное положение и поворот — по ситуационному плану (экспертное заключение, техплан здания, стр. 18)
+     и спутнику: длинная ось здания с ЮЗ на СВ, ~20° от севера; павильоны параллельно, к северо-западу,
+     через двор; широкий конец (Пом. 1) на севере — приблизительно. */
+  var U1 = 18.7, KP = 18.7 / 10, AXIS = 19.9;
+  var TH1 = AXIS - 90, THP = AXIS + 90;
+  var BC = [(35.1 + 1963.5) / 2, (29.9 + 927.6) / 2];
+  var PC = [(30.0 + 1469.2) / 2, (30.0 + 151.3) / 2];
+  var PAV_ALONG = -32, PAV_OFF = 61;
+  var ALL_VB = [-2560, -2400, 5120, 5580];
+  function mtx(th, k, c, d) {
+    var t = th * Math.PI / 180, a = Math.cos(t) * k, b = Math.sin(t) * k;
+    var e = d[0] - (a * c[0] - b * c[1]), f = d[1] - (b * c[0] + a * c[1]);
+    return { a: a, b: b, c: -b, d: a, e: e, f: f, th: th, k: k };
+  }
+  function pavCenterWorld() {
+    var t = AXIS * Math.PI / 180, ne = [Math.sin(t), -Math.cos(t)], nw = [-Math.cos(t), -Math.sin(t)];
+    return [(PAV_ALONG * ne[0] + PAV_OFF * nw[0]) * U1, (PAV_ALONG * ne[1] + PAV_OFF * nw[1]) * U1];
+  }
+  function tp(m, x, y) { return [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]; }
+  function flatGroup(svgText, m, cls) {
+    var doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
+    var svg = doc.documentElement;
+    svg.querySelectorAll('polygon[points]').forEach(function (el) {
+      var n = el.getAttribute('points').trim().split(/[\s,]+/).map(Number), out = [];
+      for (var i = 0; i + 1 < n.length; i += 2) { var q = tp(m, n[i], n[i + 1]); out.push(q[0].toFixed(1) + ',' + q[1].toFixed(1)); }
+      el.setAttribute('points', out.join(' '));
+    });
+    svg.querySelectorAll('.lbl').forEach(function (g) {
+      var x = +g.getAttribute('data-x'), y = +g.getAttribute('data-y'), q = tp(m, x, y);
+      var dx = q[0] - x, dy = q[1] - y;
+      g.setAttribute('data-x', q[0].toFixed(1)); g.setAttribute('data-y', q[1].toFixed(1));
+      var base = +g.getAttribute('data-base') || 0;
+      g.setAttribute('data-base', (base - m.th).toFixed(2));
+      g.querySelectorAll('text').forEach(function (t) {
+        t.setAttribute('x', (+t.getAttribute('x') + dx).toFixed(1));
+        t.setAttribute('y', (+t.getAttribute('y') + dy).toFixed(1));
+        if (m.k !== 1 && t.style.fontSize) t.style.fontSize = (parseFloat(t.style.fontSize) * m.k).toFixed(1) + 'px';
+      });
+    });
+    return '<g class="' + cls + '">' + svg.innerHTML + '</g>';
+  }
+  function buildAll() {
+    if (svgCache['__all']) return Promise.resolve(svgCache['__all']);
+    return Promise.all([fetchText('plan-floor-1.svg'), fetchText('plan-floor-p.svg'), fetchText('genplan-inner.svg').catch(function () { return ''; })]).then(function (t) {
+      var m1 = mtx(TH1, 1, BC, [0, 0]);
+      var mp = mtx(THP, KP, PC, pavCenterWorld());
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + ALL_VB.join(' ') + '" width="' + ALL_VB[2] + '" height="' + ALL_VB[3] + '" id="plan-all" role="img" aria-label="Весь комплекс: 1 этаж и павильоны">' +
+        '<g id="genplan" pointer-events="none">' + t[2] + '</g>' +
+        flatGroup(t[0], m1, 'fl-1') + flatGroup(t[1], mp, 'fl-p') + '</svg>';
+    }).then(function (t) { svgCache['__all'] = t; return t;
+    });
+  }
+  function setFloorUrl(f) {
+    if (!window.history || !history.replaceState) return;
+    var u = new URL(location.href);
+    if (f === 'all') u.searchParams.delete('floor'); else u.searchParams.set('floor', f);
+    history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+  }
   function loadFloor(f) {
     floor = f;
     document.querySelectorAll('.kt-floor').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-floor') === f)); });
-    var url = FLOORS[f].svg;
-    var p = svgCache[url] ? Promise.resolve(svgCache[url]) : fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.text(); });
+    var p = f === 'all' ? buildAll() : fetchText(FLOORS[f].svg);
     return p.then(function (t) {
-      svgCache[url] = t;
       stage.innerHTML = t;
       svgEl = stage.querySelector('svg');
       var vb = svgEl.viewBox.baseVal; W = vb.width; H = vb.height;
@@ -227,7 +288,7 @@
   document.querySelectorAll('.kt-floor').forEach(function (b) {
     b.onclick = function () {
       var f = b.getAttribute('data-floor');
-      if (f !== floor) { if (selected) closeCard({ url: true }); loadFloor(f); }
+      if (f !== floor) { if (selected) closeCard({ url: true }); loadFloor(f).then(function () { setFloorUrl(f); }); } else if (selected) { closeCard({ url: true }); animate(function () { fit(true); }); }
     };
   });
 
@@ -270,7 +331,7 @@
     opt = opt || {};
     var r = byId[id]; if (!r) return Promise.resolve();
     centerRoomNext = true;
-    var go = r.floor !== floor ? loadFloor(r.floor) : Promise.resolve();
+    var go = (r.floor !== floor && floor !== 'all') ? loadFloor(r.floor) : Promise.resolve();
     return go.then(function () {
       if (window.KartaAPI.is3d() && window.Karta3D) {
         selected = id;
@@ -368,7 +429,7 @@
   }
   function renderList() {
     list.innerHTML = '';
-    var items = rooms.filter(function (r) { return r.floor === floor && matches(r); }).sort(sortRooms);
+    var items = rooms.filter(function (r) { return (floor === 'all' || r.floor === floor) && matches(r); }).sort(sortRooms);
     items.forEach(function (r) {
       var li = document.createElement('li'), b = document.createElement('button');
       b.type = 'button'; b.innerHTML = '<span></span><small></small>';
@@ -414,7 +475,7 @@
   function renderDir() {
     $('kt-dir-title').textContent = FLOORS[floor].dir;
     var ul = $('kt-dir-list'); ul.innerHTML = '';
-    rooms.filter(function (r) { return r.floor === floor; }).sort(sortRooms).forEach(function (r) {
+    rooms.filter(function (r) { return floor === 'all' || r.floor === floor; }).sort(sortRooms).forEach(function (r) {
       var li = document.createElement('li'), b = document.createElement('button');
       b.type = 'button'; b.innerHTML = '<b></b><small></small>';
       b.firstChild.textContent = listName(r);
@@ -438,9 +499,8 @@
     (d[1].sections || []).forEach(function (s) { pavNames[s.id] = s.name; });
     renderFilters(); renderTags();
     var qs = new URLSearchParams(location.search);
-    var f = qs.get('floor') === 'p' ? 'p' : '1';
+    var f = qs.get('floor') === 'p' ? 'p' : (qs.get('floor') === '1' ? '1' : 'all');
     var id = resolveId(qs.get('popup') || qs.get('room'));
-    if (id) f = byId[id].floor;
     window.KartaAPI.selectShop = function (rid, o) { return select(rid, o); };
     return loadFloor(f).then(function () {
       var rr = parseFloat(qs.get('rotate') || '0');
