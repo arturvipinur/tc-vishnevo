@@ -51,9 +51,13 @@
     <button type="button" id="kt-side-toggle" class="kt-side-toggle" aria-label="Скрыть или показать список" aria-expanded="true">‹</button>
 
     <!-- этажи -->
-    <div class="kt-floors" role="tablist" aria-label="Этаж">
+    <div class="kt-floors" role="tablist" aria-label="Этаж и вид">
       <button type="button" role="tab" class="kt-floor" data-floor="1" aria-selected="true" title="1 этаж">1<span class="vh"> этаж</span></button>
       <button type="button" role="tab" class="kt-floor" data-floor="p" aria-selected="false" title="Павильоны">П<span class="vh">авильоны</span></button>
+      <span class="kt-floors__sep" aria-hidden="true"></span>
+      <button type="button" id="kt-view-2d" class="kt-view-mode is-on" aria-pressed="true" title="Схема 2D">2D</button>
+      <button type="button" id="kt-view-3d" class="kt-view-mode" aria-pressed="false" title="Схема 3D" hidden>3D</button>
+      <button type="button" id="kt-view-reset" class="kt-view-reset" hidden title="Сбросить вид 3D">Сбросить вид</button>
     </div>
 
     <div id="kt-viewport" class="kt-viewport" tabindex="0" aria-label="Схема: перетаскивайте, приближайте колёсиком или двумя пальцами, поворачивайте">
@@ -128,5 +132,6 @@
 </div>
 <script src="../magaziny/harakter.js"></script>
 <script src="karta.js"></script>
+<script type="module" src="karta3d.js"></script>
 </body>
 </html>

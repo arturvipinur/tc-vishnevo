@@ -15,6 +15,20 @@
   var minS = 0.1, maxS = 8, fitS = 1;
   var query = '', fStatus = '';
 
+  window.KartaAPI = {
+    _3d: false,
+    ready: false,
+    set3d: function (v) { this._3d = !!v; },
+    is3d: function () { return this._3d; },
+    getFloor: function () { return floor; },
+    getSelected: function () { return selected; },
+    getById: function (id) { return byId[id]; },
+    matches: function (r) { return matches(r); },
+    isHighlightActive: function () { return !!(query || fStatus); },
+    getSvgText: function (f) { var u = FLOORS[f] && FLOORS[f].svg; return u ? svgCache[u] || null : null; },
+    selectShop: null
+  };
+
   function fmt(a) { return String(a).replace('.', ','); }
   function mob() { return window.innerWidth <= 760; }
   function roomTitle(r) {
@@ -89,6 +103,7 @@
     return { cx: (a[0][0] + a[1][0]) / 2, cy: (a[0][1] + a[1][1]) / 2, d: Math.hypot(dx, dy), ang: Math.atan2(dy, dx) * 180 / Math.PI };
   }
   vp.addEventListener('pointerdown', function (e) {
+    if (window.KartaAPI.is3d()) return;
     if (e.button !== undefined && e.button > 0) return;
     vp.setPointerCapture(e.pointerId);
     ptrs.set(e.pointerId, local(e));
@@ -134,6 +149,7 @@
   vp.addEventListener('pointercancel', up);
   vp.addEventListener('pointerleave', hideTip);
   vp.addEventListener('wheel', function (e) {
+    if (window.KartaAPI.is3d()) return;
     e.preventDefault();
     var p = local(e); zoomAt(Math.exp(-e.deltaY * 0.0015), p[0], p[1]); apply();
   }, { passive: false });
@@ -177,7 +193,12 @@
       stage.innerHTML = t;
       svgEl = stage.querySelector('svg');
       var vb = svgEl.viewBox.baseVal; W = vb.width; H = vb.height;
-      if (selected) { var el = $('shop-' + selected); if (el) el.classList.add('is-selected'); }
+      if (selected) {
+        var el = $('shop-' + selected);
+        if (el) el.classList.add('is-selected');
+        if (window.KartaAPI.is3d() && window.Karta3D) window.Karta3D.setSelectedVisual(selected, false);
+      }
+      if (window.KartaAPI.is3d() && window.Karta3D) window.Karta3D.rebuildFromSvg(t, f);
       fit(false); apply();
       renderList(); renderDir(); applyHighlight();
     });
@@ -229,11 +250,17 @@
     var r = byId[id]; if (!r) return Promise.resolve();
     var go = r.floor !== floor ? loadFloor(r.floor) : Promise.resolve();
     return go.then(function () {
-      if (svgEl) svgEl.querySelectorAll('.shop.is-selected').forEach(function (n) { n.classList.remove('is-selected'); });
-      selected = id;
-      var el = $('shop-' + id); if (el) el.classList.add('is-selected');
+      if (window.KartaAPI.is3d() && window.Karta3D) {
+        selected = id;
+        window.Karta3D.setSelectedVisual(id, true);
+        if (opt.zoom !== false) window.Karta3D.focusShop(id);
+      } else {
+        if (svgEl) svgEl.querySelectorAll('.shop.is-selected').forEach(function (n) { n.classList.remove('is-selected'); });
+        selected = id;
+        var el = $('shop-' + id); if (el) el.classList.add('is-selected');
+        if (opt.zoom !== false) zoomTo(id, opt.anim !== false);
+      }
       openCard(r);
-      if (opt.zoom !== false) zoomTo(id, opt.anim !== false);
       if (opt.url) setUrl(id, true);
       renderList(); renderDir();
       $('kt-live').textContent = listName(r) + ', ' + ST[r.status];
@@ -263,9 +290,10 @@
   function closeCard(opt) {
     opt = opt || {};
     cardWrap.hidden = true;
-    if (svgEl) svgEl.querySelectorAll('.shop.is-selected').forEach(function (n) { n.classList.remove('is-selected'); });
+    if (window.KartaAPI.is3d() && window.Karta3D) window.Karta3D.setSelectedVisual(null, false);
+    else if (svgEl) svgEl.querySelectorAll('.shop.is-selected').forEach(function (n) { n.classList.remove('is-selected'); });
     selected = null;
-    if (opt.zoomOut) animate(function () { fit(true); });
+    if (opt.zoomOut && !window.KartaAPI.is3d()) animate(function () { fit(true); });
     if (opt.url) setUrl(null, true);
     renderList(); renderDir();
   }
@@ -332,6 +360,7 @@
     $('kt-q-clear').hidden = !query;
   }
   function applyHighlight() {
+    if (window.KartaAPI.is3d() && window.Karta3D) window.Karta3D.applyHighlightState();
     if (!svgEl) return;
     var active = !!(query || fStatus);
     svgEl.querySelectorAll('.shop').forEach(function (el) {
@@ -355,6 +384,7 @@
     var hidden = mapBox.classList.toggle('side-hidden');
     this.textContent = hidden ? '›' : '‹';
     this.setAttribute('aria-expanded', String(!hidden));
+    if (window.KartaAPI.is3d()) return;
     if (selected) zoomTo(selected, true); else { fit(true); apply(); }
   };
 
@@ -389,9 +419,12 @@
     var f = qs.get('floor') === 'p' ? 'p' : '1';
     var id = resolveId(qs.get('popup') || qs.get('room'));
     if (id) f = byId[id].floor;
+    window.KartaAPI.selectShop = function (rid, o) { return select(rid, o); };
     return loadFloor(f).then(function () {
       var rr = parseFloat(qs.get('rotate') || '0');
       if (qs.has('rotate')) { fit(false, rr); apply(); }
+      window.KartaAPI.ready = true;
+      window.dispatchEvent(new CustomEvent('karta:ready'));
       if (id) return select(id, { zoom: true, anim: false });
     });
   }).catch(function (e) { console.error('Карта: не загрузились данные', e); });
