@@ -31,14 +31,14 @@ body.pm-app{margin:0;min-height:100vh;display:flex;flex-direction:column;backgro
 .pm-gal__frame{position:relative;aspect-ratio:16/10;background:#F2F4F7;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .pm-gal__frame img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
 .pm-gal__empty{color:#6B7280;font-size:15px;text-align:center;padding:24px}
-.pm-gal__nav{display:flex;justify-content:center;gap:12px;margin-top:10px}
-.pm-gal__nav button{border:1px solid #D5D9E0;background:#fff;border-radius:6px;padding:8px 16px;cursor:pointer;font-size:18px}
-.pm-gal__nav button:disabled{opacity:.4;cursor:default}
-.pm-gal__nav span{font-size:14px;color:#6B7280;align-self:center}
-.pm-video video{width:100%;max-height:400px;background:#000;border-radius:6px}
+.pm-gal__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;width:100%;padding:8px;box-sizing:border-box}
+.pm-gal__grid a{display:block;border-radius:4px;overflow:hidden;background:#E2E6EC;aspect-ratio:4/3}
+.pm-gal__grid a:focus-visible{outline:2px solid #2F6FA8;outline-offset:2px}
+.pm-gal__grid img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block}
+.pm-video .plyr{width:100%;max-height:400px;border-radius:6px;--plyr-color-main:#2F6FA8}
 .pm-video__empty{color:#6B7280;font-size:15px;padding:20px;text-align:center;background:#F7F8FA;border-radius:6px}
-.pm-lightbox{position:fixed;inset:0;z-index:900;background:rgba(10,15,25,.92);display:flex;align-items:center;justify-content:center;padding:16px}
-.pm-lightbox[hidden]{display:none}
-.pm-lightbox img{max-width:96vw;max-height:92vh;object-fit:contain}
-.pm-lightbox button{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;font-size:22px;cursor:pointer}
+.pm-map-actions{display:flex;flex-wrap:wrap;gap:10px;margin:-8px 0 20px}
+.pm-map-actions__btn{display:inline-block;padding:10px 16px;border-radius:6px;background:#2F6FA8;color:#fff;text-decoration:none;font-size:14px;font-weight:700}
+.pm-map-actions__btn:hover{background:#255a87}
+.pm-map-actions__btn:focus-visible{outline:2px solid #1F2430;outline-offset:2px}
 .pm-hk-wrap{margin-top:8px}

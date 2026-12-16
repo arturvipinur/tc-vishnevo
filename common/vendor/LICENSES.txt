@@ -1,0 +1,17 @@
+Локальные копии библиотек для страниц pomeshchenie/ (задача 79, 16.12.2026).
+Источник файлов: /workspace/vishnevo/work/vendor-77/staging/common-vendor/
+Проверка: /workspace/vishnevo/work/vendor-77/PROVERKA.md
+
+PhotoSwipe 5.4.4 — MIT
+https://github.com/dimsemenov/photoswipe
+
+Plyr 3.8.5 — MIT
+https://github.com/sampotts/plyr
+
+Файлы:
+- photoswipe.esm.min.js
+- photoswipe-lightbox.esm.min.js
+- photoswipe.css
+- plyr.min.js
+- plyr.css
+- plyr.svg

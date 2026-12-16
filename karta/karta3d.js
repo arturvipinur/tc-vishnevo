@@ -439,7 +439,7 @@ export function initKarta3D(opts) {
   function fitDist() {
     const t = Math.tan((camera.fov * Math.PI) / 360);
     const a = camera.aspect || 1;
-    const visW = Math.max(0.35, 1 - (sideOff * 2) / Math.max(1, vpW));
+    const visW = Math.max(0.35, visFracW);
     if (sideView()) {
       // длинная сторона полосы (w) идёт по высоте экрана, короткая (h) — по ширине
       return Math.max((bounds.w * 0.62) / t, (bounds.h * 1.6) / (t * a)) * 1.05;
@@ -464,8 +464,30 @@ export function initKarta3D(opts) {
     controls.update();
   }
 
-  let sideOff = 0;
+  let viewOffX = 0;
+  let viewOffY = 0;
+  let visFracW = 1;
+  let visFracH = 1;
   let vpW = 1;
+  function applyViewInsets() {
+    const r = vp.getBoundingClientRect();
+    const w = Math.max(1, r.width);
+    const h = Math.max(1, r.height);
+    viewOffX = 0;
+    viewOffY = 0;
+    visFracW = 1;
+    visFracH = 1;
+    if (api.getVisibleMapRect) {
+      const vr = api.getVisibleMapRect();
+      viewOffX = vr.centerX - vr.vpW / 2;
+      viewOffY = vr.centerY - vr.vpH / 2;
+      visFracW = Math.max(0.28, vr.width / vr.vpW);
+      visFracH = Math.max(0.28, vr.height / vr.vpH);
+    }
+    if (viewOffX || viewOffY) camera.setViewOffset(w, h, -viewOffX, -viewOffY, w, h);
+    else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
+  }
   function resize() {
     const r = vp.getBoundingClientRect();
     const w = Math.max(1, r.width);
@@ -473,17 +495,7 @@ export function initKarta3D(opts) {
     vpW = w;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // боковая панель перекрывает схему слева: сдвигаем центр кадра вправо
-    sideOff = 0;
-    const side = document.getElementById('kt-side');
-    if (side && w > 700) {
-      const sr = side.getBoundingClientRect();
-      const overlap = sr.right - r.left;
-      if (sr.width > 0 && sr.height > 0 && overlap > 0 && overlap < w * 0.6 && sr.top < r.bottom && sr.bottom > r.top) sideOff = overlap / 2;
-    }
-    if (sideOff > 0) camera.setViewOffset(w, h, -sideOff, 0, w, h);
-    else camera.clearViewOffset();
-    camera.updateProjectionMatrix();
+    applyViewInsets();
     if (active) syncZoomLimits();
     needsRender = true;
   }
@@ -555,7 +567,45 @@ export function initKarta3D(opts) {
   }
 
   let camTweenId = 0;
-  function tweenCam(toPos, toTarget, dur) {
+  let focusGen = 0;
+  let pendingFocusId = null;
+  function panByScreenPixels(dx, dy) {
+    const el = canvas;
+    const dist = camera.position.distanceTo(controls.target);
+    const t = Math.tan((camera.fov * Math.PI) / 360);
+    const h = Math.max(1, el.clientHeight);
+    const scale = (2 * dist * t) / h;
+    const pan = new THREE.Vector3(-dx * scale, -dy * scale, 0);
+    pan.applyQuaternion(camera.quaternion);
+    controls.target.add(pan);
+    camera.position.add(pan);
+    controls.update();
+    needsRender = true;
+  }
+
+  function alignFocusToVisible(id, attempt, done) {
+    const m = measureRoomCenter3d(id);
+    if (!m || attempt > 20) {
+      if (done) done();
+      return;
+    }
+    if (Math.abs(m.dx) <= 10 && Math.abs(m.dy) <= 10) {
+      if (done) done();
+      return;
+    }
+    const k = 0.88;
+    const maxStep = 72;
+    const pdx = Math.max(-maxStep, Math.min(maxStep, m.dx * k));
+    const pdy = Math.max(-maxStep, Math.min(maxStep, m.dy * k));
+    if (Math.abs(pdx) < 0.5 && Math.abs(pdy) < 0.5) {
+      if (done) done();
+      return;
+    }
+    panByScreenPixels(pdx, pdy);
+    requestAnimationFrame(() => alignFocusToVisible(id, attempt + 1, done));
+  }
+
+  function tweenCam(toPos, toTarget, dur, onDone) {
     const fromPos = camera.position.clone();
     const fromTgt = controls.target.clone();
     const my = ++camTweenId;
@@ -569,6 +619,7 @@ export function initKarta3D(opts) {
       controls.update();
       needsRender = true;
       if (t < 1) requestAnimationFrame(tick);
+      else if (onDone) onDone();
     };
     requestAnimationFrame(tick);
   }
@@ -624,18 +675,124 @@ export function initKarta3D(opts) {
     tweenCam(dir, homeTgt());
   }
 
-  function focusShop(id) {
-    const mesh = shopMeshes.get(id);
-    if (!mesh || !active || transitioning) return;
+  /** Центр помещения в мировых XZ сцены (root сдвинут на −bounds.cx / −bounds.cy). */
+  function shopFootWorldXZ(id, mesh) {
+    if (api.getShopWorldCenter && floorKey !== 'all') {
+      const wm = api.getShopWorldCenter(id);
+      if (wm) return new THREE.Vector3(wm.cx - bounds.cx, 0, wm.cy - bounds.cy);
+    }
     mesh.geometry.computeBoundingBox();
     const center = new THREE.Vector3();
     mesh.geometry.boundingBox.getCenter(center);
     mesh.localToWorld(center);
-    const target = new THREE.Vector3(center.x, 0, center.z);
+    return new THREE.Vector3(center.x, 0, center.z);
+  }
+
+  function shopWorldProjectPoint(id, mesh) {
+    const xz = shopFootWorldXZ(id, mesh);
+    mesh.geometry.computeBoundingBox();
+    const local = new THREE.Vector3();
+    mesh.geometry.boundingBox.getCenter(local);
+    const hPt = local.clone();
+    mesh.localToWorld(hPt);
+    return new THREE.Vector3(xz.x, hPt.y, xz.z);
+  }
+
+  let focusShopTimer = 0;
+  function focusShop(id) {
+    if (!id) return;
+    if (transitioning) {
+      pendingFocusId = id;
+      return;
+    }
+    pendingFocusId = null;
+    clearTimeout(focusShopTimer);
+    focusShopTimer = setTimeout(() => focusShopNow(id), 64);
+  }
+  function focusShopNow(id) {
+    const mesh = shopMeshes.get(id);
+    if (!mesh || !active || transitioning) return;
+    const myGen = ++focusGen;
+    applyViewInsets();
+    const target = shopFootWorldXZ(id, mesh);
+    mesh.geometry.computeBoundingBox();
+    const size = new THREE.Vector3();
+    mesh.geometry.boundingBox.getSize(size);
+    const wm = api.getShopWorldCenter && floorKey !== 'all' ? api.getShopWorldCenter(id) : null;
+    const meshSpan = wm
+      ? Math.max(wm.w || 1, wm.h || 1)
+      : Math.max(size.x, size.z) * Math.max(mesh.scale.x, mesh.scale.z, 1);
+    const frac = 0.42;
+    const t = Math.tan((camera.fov * Math.PI) / 360);
+    const visScale = Math.min(visFracW, visFracH);
+    let wantDist = meshSpan / (frac * 2 * t * Math.max(0.35, visScale));
+    if (!Number.isFinite(wantDist) || wantDist < 1) wantDist = fitDist() * 0.55;
+    const dist = Math.max(fitDist() * 0.28, Math.min(wantDist, fitDist() * 1.05));
     const dir = camera.position.clone().sub(controls.target);
     if (dir.lengthSq() < 1) dir.set(0, 1, 1);
-    dir.normalize().multiplyScalar(fitDist() * 0.6);
-    tweenCam(target.clone().add(dir), target);
+    dir.normalize().multiplyScalar(dist);
+    tweenCam(target.clone().add(dir), target, 420, () => {
+      if (myGen !== focusGen) return;
+      applyViewInsets();
+      requestAnimationFrame(() => {
+        if (myGen !== focusGen) return;
+        alignFocusToVisible(id, 0);
+      });
+    });
+  }
+
+  function projectMeshToViewport(v3) {
+    const p = v3.clone().project(camera);
+    const cr = canvas.getBoundingClientRect();
+    const vr = vp.getBoundingClientRect();
+    return {
+      x: (p.x * 0.5 + 0.5) * cr.width + (cr.left - vr.left),
+      y: (-p.y * 0.5 + 0.5) * cr.height + (cr.top - vr.top)
+    };
+  }
+
+  function measureRoomScreenBox3d(id) {
+    const mesh = shopMeshes.get(id);
+    if (!mesh || !active) return null;
+    mesh.updateWorldMatrix(true, false);
+    mesh.geometry.computeBoundingBox();
+    const bb = mesh.geometry.boundingBox;
+    if (!bb) return measureRoomCenter3d(id);
+    const corners = [
+      new THREE.Vector3(bb.min.x, bb.max.y, bb.min.z),
+      new THREE.Vector3(bb.max.x, bb.max.y, bb.min.z),
+      new THREE.Vector3(bb.max.x, bb.max.y, bb.max.z),
+      new THREE.Vector3(bb.min.x, bb.max.y, bb.max.z)
+    ];
+    const scr = corners.map((c) => {
+      const w = c.clone().applyMatrix4(mesh.matrixWorld);
+      return projectMeshToViewport(w);
+    });
+    let minX = scr[0].x, maxX = scr[0].x, minY = scr[0].y, maxY = scr[0].y;
+    for (let i = 1; i < scr.length; i++) {
+      minX = Math.min(minX, scr[i].x);
+      maxX = Math.max(maxX, scr[i].x);
+      minY = Math.min(minY, scr[i].y);
+      maxY = Math.max(maxY, scr[i].y);
+    }
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+    return {
+      cx, cy, minX, minY, maxX, maxY,
+      halfW: Math.max(6, (maxX - minX) / 2),
+      halfH: Math.max(5, (maxY - minY) / 2)
+    };
+  }
+
+  function measureRoomCenter3d(id) {
+    const box = measureRoomScreenBox3d(id);
+    if (!box) return null;
+    const vr = api.getVisibleMapRect ? api.getVisibleMapRect() : { centerX: vp.getBoundingClientRect().width / 2, centerY: vp.getBoundingClientRect().height / 2 };
+    return {
+      roomX: box.cx, roomY: box.cy, visX: vr.centerX, visY: vr.centerY,
+      dx: box.cx - vr.centerX, dy: box.cy - vr.centerY,
+      halfW: box.halfW, halfH: box.halfH
+    };
   }
 
   function pickShop(clientX, clientY) {
@@ -737,10 +894,19 @@ export function initKarta3D(opts) {
           vp.classList.remove('kt-viewport--3d');
         }
       }
-      if (t >= 1 && active && !transitionFrom3d) transitioning = false;
+      if (t >= 1 && active && !transitionFrom3d) {
+        transitioning = false;
+        const pid = pendingFocusId || api.getSelected();
+        pendingFocusId = null;
+        if (pid) {
+          applyViewInsets();
+          requestAnimationFrame(() => focusShop(pid));
+        }
+      }
       dirty = true;
     }
     if (controls.enabled) controls.update();
+    if (active && api.updateMapRoomBtn) api.updateMapRoomBtn();
     if (needsRender || dirty) {
       renderer.render(scene, camera);
       needsRender = false;
@@ -754,6 +920,9 @@ export function initKarta3D(opts) {
     applyHighlightState,
     focusShop,
     centerAll,
+    syncViewportInsets: applyViewInsets,
+    measureRoomCenter: measureRoomCenter3d,
+    measureRoomScreenBox: measureRoomScreenBox3d,
     isActive: () => active,
     getView: () => ({
       transitioning,
@@ -762,7 +931,7 @@ export function initKarta3D(opts) {
       polar: controls.getPolarAngle(),
       dist: camera.position.distanceTo(controls.target),
       tgt: [controls.target.x, controls.target.y, controls.target.z]
-    })
+    }),
   };
 
   btn2d && (btn2d.onclick = () => setActive(false));

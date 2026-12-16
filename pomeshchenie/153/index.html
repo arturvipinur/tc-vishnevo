@@ -44,6 +44,10 @@
   <main class="pm-main">
     <div class="pm-in">
       <p class="pm-back"><a id="pm-onmap" href="../../karta/?popup=f1-153">← Показать на карте</a></p>
+      <nav class="pm-map-actions" aria-label="Маршруты на карте">
+        <a class="pm-map-actions__btn" id="pm-route-vhod" href="../../karta/?popup=f1-153&amp;route=vhod">Маршрут от входа</a>
+        <a class="pm-map-actions__btn" id="pm-route-wc" href="../../karta/?popup=f1-153&amp;route=wc">До туалетов</a>
+      </nav>
       <header class="pm-head">
         <h1 id="pm-title">Помещение 153</h1>
         <div class="pm-badges">
@@ -64,36 +68,21 @@
       <section class="pm-section" id="pm-sec-room" aria-labelledby="pm-h-room">
         <h2 id="pm-h-room">Фото помещения</h2>
         <div class="pm-gal">
-          <div class="pm-gal__frame"></div>
-          <div class="pm-gal__nav">
-            <button type="button" data-gal-prev aria-label="Предыдущее фото">‹</button>
-            <span data-gal-count></span>
-            <button type="button" data-gal-next aria-label="Следующее фото">›</button>
-          </div>
+          <div class="pm-gal__frame" data-gal-empty="Фото скоро"></div>
         </div>
       </section>
 
       <section class="pm-section" id="pm-sec-vg" aria-labelledby="pm-h-vg">
         <h2 id="pm-h-vg">Входная группа</h2>
         <div class="pm-gal">
-          <div class="pm-gal__frame"></div>
-          <div class="pm-gal__nav">
-            <button type="button" data-gal-prev aria-label="Предыдущее">‹</button>
-            <span data-gal-count></span>
-            <button type="button" data-gal-next aria-label="Следующее">›</button>
-          </div>
+          <div class="pm-gal__frame" data-gal-empty="Фото скоро"></div>
         </div>
       </section>
 
       <section class="pm-section" id="pm-sec-vhod" aria-labelledby="pm-h-vhod">
         <h2 id="pm-h-vhod">Вход</h2>
         <div class="pm-gal">
-          <div class="pm-gal__frame"></div>
-          <div class="pm-gal__nav">
-            <button type="button" data-gal-prev aria-label="Предыдущее">‹</button>
-            <span data-gal-count></span>
-            <button type="button" data-gal-next aria-label="Следующее">›</button>
-          </div>
+          <div class="pm-gal__frame" data-gal-empty="Фото скоро"></div>
         </div>
       </section>
 
@@ -134,7 +123,7 @@
 
   <script>window.PM_ROOM = {"id":"f1-153","floor":"1","number":"153","label":"Помещение 153","tenant":null,"area_m2":80.6,"status":"free","planSvg":"plan-floor-1.svg"};</script>
   <script src="../../magaziny/harakter.js"></script>
-  <script src="../assets/pomeshchenie.js"></script>
+  <script type="module" src="../assets/pomeshchenie.js"></script>
   <script src="../../common/nav.js"></script>
   <script src="../../karta/karta-nav.js"></script>
 </body>

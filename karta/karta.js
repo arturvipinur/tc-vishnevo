@@ -28,6 +28,26 @@
     matches: function (r) { return matches(r); },
     isHighlightActive: function () { return !!(query || fStatus); },
     getSvgText: function (f) { if (f === 'all') return svgCache['__all'] || null; var u = FLOORS[f] && FLOORS[f].svg; return u ? svgCache[u] || null : null; },
+    getVisibleMapRect: function () { return visibleMapRect(); },
+    getShopScreenPoint: function (id) {
+      var el = $('shop-' + id);
+      if (!el || !svgEl || window.KartaAPI.is3d()) return null;
+      var wm = shopWorldMetrics(el);
+      return worldToScreen(wm.cx, wm.cy);
+    },
+    measureRoomCenter2d: function (id) {
+      var sc = window.KartaAPI.getShopScreenPoint(id);
+      if (!sc) return null;
+      var fa = freeArea();
+      var vc = [fa.x + fa.w / 2, fa.y + fa.h / 2];
+      return { roomX: sc[0], roomY: sc[1], visX: vc[0], visY: vc[1], dx: sc[0] - vc[0], dy: sc[1] - vc[1] };
+    },
+    /** Центр помещения в координатах SVG (как shopWorldMetrics), для 3D на этажах 1 и П. */
+    getShopWorldCenter: function (id) {
+      var el = $('shop-' + id);
+      if (!el || !svgEl) return null;
+      return shopWorldMetrics(el);
+    },
     selectShop: null
   };
 
@@ -88,6 +108,7 @@
     stage.style.transform = 'translate(' + v.tx + 'px,' + v.ty + 'px) rotate(' + v.r + 'deg) scale(' + v.s + ')';
     $('kt-north-arrow').style.transform = 'rotate(' + v.r + 'deg)';
     uprightLabels();
+  updateMapRoomBtn();
   }
   function rot(x, y, deg) { var a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [x * c - y * s, x * s + y * c]; }
   function vpRect() { return vp.getBoundingClientRect(); }
@@ -99,29 +120,65 @@
   function rotateAt(d, px, py) {
     var p = rot(v.tx - px, v.ty - py, d); v.tx = px + p[0]; v.ty = py + p[1]; v.r += d;
   }
-  function dockCardInsets() {
-    var wrap = $('kt-card-wrap');
-    if (!mapBox || !mapBox.classList.contains('kt-map--card') || !wrap || wrap.hidden) {
-      return { bottom: 0, right: 0 };
-    }
-    var cr = wrap.getBoundingClientRect(), vr = vpRect();
-    var bottom = 0, right = 0;
-    if (cr.height > 8 && cr.top < vr.bottom) bottom = Math.max(0, vr.bottom - cr.top + 12);
-    if (cr.width > 8 && cr.left < vr.right) right = Math.max(0, vr.right - cr.left + 16);
-    return { bottom: bottom, right: right };
+  function rectsOverlap(a, b) {
+    return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
   }
+  /** Видимая область схемы в координатах #kt-viewport (список слева, карточка справа/снизу). */
   function freeArea() {
-    var b = vpRect(), m = mob();
-    var left = m ? 12 : (mapBox.classList.contains('side-hidden') ? 20 : 350);
-    var top = m ? 12 : 84, right = m ? 64 : 90, bottom = m ? 56 : 60;
-    var dock = dockCardInsets();
-    if (m) {
-      if (dock.bottom) bottom = Math.max(bottom, dock.bottom);
-    } else {
-      if (dock.right) right = Math.max(right, dock.right);
-      if (dock.bottom) bottom = Math.max(bottom, dock.bottom);
+    var b = vpRect();
+    var pad = 10;
+    var left = pad, top = pad, right = pad, bottom = pad;
+    var wrap = $('kt-card-wrap');
+    var cardMax = wrap && !wrap.hidden && wrap.classList.contains('kt-card-wrap--max');
+    if (cardMax || !mapBox || !mapBox.classList.contains('kt-map--card') || !wrap || wrap.hidden) {
+      if (!cardMax && (!wrap || wrap.hidden)) {
+        /* карточка закрыта — вся схема в viewport, кроме перекрытий */
+      } else if (cardMax) {
+        return { x: pad, y: pad, w: Math.max(80, b.width - pad * 2), h: Math.max(80, b.height - pad * 2) };
+      }
+    }
+    if (!mob() && mapBox && !mapBox.classList.contains('side-hidden')) {
+      var side = $('kt-side');
+      if (side) {
+        var sr = side.getBoundingClientRect();
+        if (sr.width > 4 && sr.height > 4 && rectsOverlap(sr, b)) {
+          left = Math.max(left, sr.right - b.left + pad);
+        }
+      }
+    }
+    var tb = document.querySelector('.kt-toolbar');
+    if (tb) {
+      var tr = tb.getBoundingClientRect();
+      if (rectsOverlap(tr, b)) top = Math.max(top, tr.bottom - b.top + pad);
+    }
+    if (mob()) {
+      right = Math.max(right, 78);
+      bottom = Math.max(bottom, 56);
+    }
+    if (mapBox && mapBox.classList.contains('kt-map--card') && wrap && !wrap.hidden && !cardMax) {
+      var cr = wrap.getBoundingClientRect();
+      if (cr.width > 8 && cr.height > 8 && rectsOverlap(cr, b)) {
+        if (mob()) {
+          bottom = Math.max(bottom, b.bottom - cr.top + pad);
+        } else {
+          if (cr.left < b.right - 48) right = Math.max(right, b.right - cr.left + pad);
+          var midX = cr.left + cr.width / 2;
+          if (midX < b.left + b.width * 0.45) {
+            left = Math.max(left, cr.right - b.left + pad);
+          }
+        }
+      }
     }
     return { x: left, y: top, w: Math.max(80, b.width - left - right), h: Math.max(80, b.height - top - bottom) };
+  }
+  function visibleMapRect() {
+    var fa = freeArea();
+    var b = vpRect();
+    return {
+      left: fa.x, top: fa.y, width: fa.w, height: fa.h,
+      centerX: fa.x + fa.w / 2, centerY: fa.y + fa.h / 2,
+      vpW: b.width, vpH: b.height
+    };
   }
   function defaultRot() { return (mob() && W / H > 1.5) ? 90 : 0; }
   function fit(keepRot, r0) {
@@ -279,6 +336,311 @@
   }
   function hideTip() { tip.hidden = true; }
 
+  /* ---------- кнопка на схеме: «Информация по помещению» ---------- */
+  var mapRoomUi = $('kt-map-room-ui');
+  var mapRoomBtn = $('kt-map-room-btn');
+  var mapRoomLead = mapRoomUi ? mapRoomUi.querySelector('.kt-map-room-lead') : null;
+  var mapRoomLeadLine = mapRoomLead ? mapRoomLead.querySelector('polyline') : null;
+  var mapBtnDrag = null;
+  var mapBtnSuppressClick = false;
+  function pomHref(r) {
+    return '../pomeshchenie/' + encodeURIComponent(roomSlug(r)) + '/';
+  }
+  function findLabelGroup(r) {
+    if (!svgEl || !r) return null;
+    var want = String(r.number || '').trim();
+    var groups = svgEl.querySelectorAll('.lbl');
+    for (var i = 0; i < groups.length; i++) {
+      var rn = groups[i].querySelector('.rn');
+      if (rn && String(rn.textContent).trim() === want) return groups[i];
+    }
+    return null;
+  }
+  function shopScreenBox(id) {
+    var el = $('shop-' + id);
+    if (!el || !svgEl || window.KartaAPI.is3d()) return null;
+    var bb = el.getBBox();
+    var pts = [[bb.x, bb.y], [bb.x + bb.width, bb.y], [bb.x + bb.width, bb.y + bb.height], [bb.x, bb.y + bb.height]];
+    var ctm = el.getCTM();
+    var pt = svgEl.createSVGPoint ? svgEl.createSVGPoint() : null;
+    function tr(x, y) {
+      if (!pt) return worldToScreen(x, y);
+      pt.x = x; pt.y = y;
+      var p = ctm ? pt.matrixTransform(ctm) : pt;
+      return worldToScreen(p.x, p.y);
+    }
+    var scr = pts.map(function (q) { return tr(q[0], q[1]); });
+    var minX = Math.min(scr[0][0], scr[1][0], scr[2][0], scr[3][0]);
+    var maxX = Math.max(scr[0][0], scr[1][0], scr[2][0], scr[3][0]);
+    var minY = Math.min(scr[0][1], scr[1][1], scr[2][1], scr[3][1]);
+    var maxY = Math.max(scr[0][1], scr[1][1], scr[2][1], scr[3][1]);
+    return { minX: minX, minY: minY, maxX: maxX, maxY: maxY, cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, w: maxX - minX, h: maxY - minY };
+  }
+  function clampBtnRect(cx, cy, bw, bh) {
+    var fa = freeArea();
+    var x = cx - bw / 2, y = cy - bh / 2;
+    x = Math.max(fa.x + 4, Math.min(x, fa.x + fa.w - bw - 4));
+    y = Math.max(fa.y + 4, Math.min(y, fa.y + fa.h - bh - 4));
+    return { x: x, y: y, w: bw, h: bh, cx: x + bw / 2, cy: y + bh / 2 };
+  }
+  function aabbRayExtent(halfW, halfH, dx, dy) {
+    var ax = Math.abs(dx), ay = Math.abs(dy);
+    if (ax < 1e-6 && ay < 1e-6) return Math.min(halfW, halfH);
+    if (ax < 1e-6) return halfH;
+    if (ay < 1e-6) return halfW;
+    return Math.min(halfW / ax, halfH / ay);
+  }
+  function rectInsideScreenBox(rect, box, pad) {
+    pad = pad == null ? 2 : pad;
+    return rect.x >= box.minX + pad && rect.y >= box.minY + pad &&
+      rect.x + rect.w <= box.maxX - pad && rect.y + rect.h <= box.maxY - pad;
+  }
+  function placeCalloutNear(rcx, rcy, rhw, rhh, btnW, btnH) {
+    var fa = freeArea();
+    var gap = 6;
+    var prefDx = fa.x + fa.w / 2 - rcx, prefDy = fa.y + fa.h / 2 - rcy;
+    var pl = Math.hypot(prefDx, prefDy) || 1;
+    prefDx /= pl; prefDy /= pl;
+    var dirs = [
+      [prefDx, prefDy],
+      [-prefDy, prefDx],
+      [prefDy, -prefDx],
+      [-prefDx, -prefDy],
+      [1, 0], [-1, 0], [0, 1], [0, -1]
+    ];
+    var best = null, bestScore = Infinity, bestMeta = null;
+    for (var i = 0; i < dirs.length; i++) {
+      var dx = dirs[i][0], dy = dirs[i][1];
+      var dl = Math.hypot(dx, dy) || 1;
+      dx /= dl; dy /= dl;
+      var edgeDist = aabbRayExtent(rhw, rhh, dx, dy);
+      var dist = edgeDist + gap + btnH / 2;
+      var idealCx = rcx + dx * dist, idealCy = rcy + dy * dist;
+      var rect = clampBtnRect(idealCx, idealCy, btnW, btnH);
+      var drift = Math.hypot(rect.cx - idealCx, rect.cy - idealCy);
+      var nearRoom = Math.hypot(rect.cx - rcx, rect.cy - rcy) - edgeDist;
+      var overlapRoom = !(rect.x + rect.w < rcx - rhw || rect.x > rcx + rhw ||
+        rect.y + rect.h < rcy - rhh || rect.y > rcy + rhh);
+      var score = drift + (i === 0 ? 0 : 4) + (overlapRoom ? 18 : 0) +
+        Math.max(0, nearRoom - (btnH + gap * 2)) * 0.35;
+      if (score < bestScore) {
+        bestScore = score;
+        best = rect;
+        bestMeta = { leadX: rcx, leadY: rcy, halfW: rhw, halfH: rhh };
+      }
+    }
+    return { rect: best || clampBtnRect(rcx, rcy + rhh + gap + btnH / 2, btnW, btnH), meta: bestMeta };
+  }
+  function hideMapRoomBtn() {
+    if (mapRoomUi) mapRoomUi.hidden = true;
+    if (mapRoomBtn) mapRoomBtn.hidden = true;
+    if (mapRoomLead) mapRoomLead.hidden = true;
+    window.KartaAPI._mapRoomState = { visible: false };
+  }
+  function applyMapRoomBtnLayout(rect, mode, leadX, leadY, r, leadHalfW, leadHalfH) {
+    if (!mapRoomUi || !mapRoomBtn) return;
+    mapRoomBtn.href = pomHref(r);
+    mapRoomBtn.setAttribute('aria-label', 'Информация по помещению ' + roomTitle(r));
+    mapRoomBtn.style.left = rect.x + 'px';
+    mapRoomBtn.style.top = rect.y + 'px';
+    mapRoomBtn.style.width = rect.w + 'px';
+    mapRoomBtn.style.height = rect.h + 'px';
+    mapRoomUi.classList.toggle('kt-map-room-ui--callout', mode === 'callout');
+    if (mode === 'callout' && mapRoomLeadLine && mapRoomLead) {
+      var vb = vpRect();
+      var vw = Math.max(1, Math.round(vb.width)), vh = Math.max(1, Math.round(vb.height));
+      mapRoomLead.setAttribute('viewBox', '0 0 ' + vw + ' ' + vh);
+      mapRoomLead.setAttribute('preserveAspectRatio', 'none');
+      var rhw = leadHalfW > 0 ? leadHalfW : 10, rhh = leadHalfH > 0 ? leadHalfH : 8;
+      var bx = rect.cx, by = rect.cy;
+      var toRoomX = leadX - bx, toRoomY = leadY - by;
+      var tl = Math.hypot(toRoomX, toRoomY) || 1;
+      var tdx = toRoomX / tl, tdy = toRoomY / tl;
+      var edgeDist = aabbRayExtent(rhw, rhh, tdx, tdy);
+      var sx = leadX + tdx * edgeDist;
+      var sy = leadY + tdy * edgeDist;
+      var btnR = Math.max(rect.w, rect.h) / 2 + 2;
+      var ex = bx - tdx * btnR;
+      var ey = by - tdy * btnR;
+      mapRoomLeadLine.setAttribute('points', sx + ',' + sy + ' ' + ex + ',' + ey);
+      mapRoomLead.hidden = false;
+    } else if (mapRoomLead) mapRoomLead.hidden = true;
+    mapRoomUi.hidden = false;
+    mapRoomBtn.hidden = false;
+    var leadInfo = { leadVisible: false, leadLen: 0, calloutGap: 0 };
+    if (mode === 'callout' && mapRoomLead && !mapRoomLead.hidden && mapRoomLeadLine) {
+      leadInfo.leadVisible = true;
+      var pts = mapRoomLeadLine.getAttribute('points') || '';
+      var nums = pts.trim().split(/[\s,]+/).map(Number).filter(function (n) { return !isNaN(n); });
+      if (nums.length >= 4) leadInfo.leadLen = Math.round(Math.hypot(nums[2] - nums[0], nums[3] - nums[1]));
+      var toRoomX = leadX - rect.cx, toRoomY = leadY - rect.cy;
+      var tln = Math.hypot(toRoomX, toRoomY) || 1;
+      var rhwL = leadHalfW > 0 ? leadHalfW : 10;
+      var edgeD = aabbRayExtent(rhwL, leadHalfH > 0 ? leadHalfH : 8, toRoomX / tln, toRoomY / tln);
+      leadInfo.calloutGap = Math.round(Math.max(0, tln - edgeD - Math.max(rect.w, rect.h) / 2));
+    }
+    window.KartaAPI._mapRoomState = Object.assign({ visible: true, href: mapRoomBtn.href, mode: mode }, leadInfo);
+  }
+  function clampBtnInsideBox(cx, cy, bw, bh, box) {
+    var x = cx - bw / 2, y = cy - bh / 2;
+    x = Math.max(box.minX + 2, Math.min(x, box.maxX - bw - 2));
+    y = Math.max(box.minY + 2, Math.min(y, box.maxY - bh - 2));
+    return { x: x, y: y, w: bw, h: bh, cx: x + bw / 2, cy: y + bh / 2 };
+  }
+  function layoutMapRoomBtn2d(r) {
+    var box = shopScreenBox(selected);
+    if (!box) { hideMapRoomBtn(); return; }
+    var btnH = mob() ? 40 : 26;
+    var lbl = findLabelGroup(r);
+    var anchorSx = box.cx, anchorSy = box.cy;
+    if (lbl) {
+      var lx = +lbl.getAttribute('data-x'), ly = +lbl.getAttribute('data-y');
+      var rs = lbl.querySelector('.rs');
+      var belowSvg = ly + (rs ? 20 : 10);
+      var p = worldToScreen(lx, belowSvg);
+      anchorSx = p[0]; anchorSy = p[1];
+    }
+    var wm = shopWorldMetrics($('shop-' + selected));
+    var rhw = Math.max(4, box.w / 2), rhh = Math.max(4, box.h / 2);
+    var insideW = Math.min(mob() ? 168 : 142, Math.max(0, box.w - 4));
+    var inside = wm.w >= 62 && wm.h >= 36;
+    if (inside && (insideW < 58 || box.h < btnH + 4)) inside = false;
+    var mode = inside ? 'inside' : 'callout';
+    var rect;
+    if (mode === 'inside') {
+      var cy = Math.min(anchorSy + btnH / 2 + 3, box.maxY - btnH / 2 - 2);
+      rect = clampBtnInsideBox(anchorSx, cy, insideW, btnH, box);
+      if (!rectInsideScreenBox(rect, box, 2)) mode = 'callout';
+    }
+    if (mode === 'callout') {
+      var btnW = mob() ? 168 : 142;
+      rect = placeCalloutNear(box.cx, box.cy, rhw, rhh, btnW, btnH).rect;
+    }
+    applyMapRoomBtnLayout(rect, mode, box.cx, box.cy, r, rhw, rhh);
+  }
+  function layoutMapRoomBtn3d(r) {
+    var m = window.Karta3D && window.Karta3D.measureRoomScreenBox ? window.Karta3D.measureRoomScreenBox(selected) : null;
+    if (!m && window.Karta3D && window.Karta3D.measureRoomCenter) {
+      var c = window.Karta3D.measureRoomCenter(selected);
+      if (c) m = { cx: c.roomX, cy: c.roomY, halfW: 18, halfH: 12 };
+    }
+    if (!m) { hideMapRoomBtn(); return; }
+    var btnW = mob() ? 168 : 142;
+    var btnH = mob() ? 40 : 26;
+    var rhw = Math.max(6, m.halfW || 18), rhh = Math.max(5, m.halfH || 12);
+    var po = placeCalloutNear(m.cx, m.cy, rhw, rhh, btnW, btnH);
+    applyMapRoomBtnLayout(po.rect, 'callout', m.cx, m.cy, r, rhw, rhh);
+  }
+  function updateMapRoomBtn() {
+    if (!mapRoomUi || !mapRoomBtn) return;
+    if (!selected || !cardWrap || cardWrap.hidden) { hideMapRoomBtn(); return; }
+    var r = byId[selected];
+    if (!r) { hideMapRoomBtn(); return; }
+    if (window.KartaAPI.is3d()) layoutMapRoomBtn3d(r);
+    else layoutMapRoomBtn2d(r);
+  }
+  function forwardPtrToCanvas(e, type) {
+    var canvas = vp && vp.querySelector('.kt-canvas3d');
+    if (!canvas) return;
+    try {
+      canvas.dispatchEvent(new PointerEvent(type, {
+        bubbles: true, cancelable: true,
+        clientX: e.clientX, clientY: e.clientY,
+        pointerId: e.pointerId, pointerType: e.pointerType,
+        button: e.button, buttons: e.buttons, isPrimary: e.isPrimary
+      }));
+    } catch (err) { /* старые браузеры */ }
+  }
+  function startMapBtnDrag(e, href) {
+    if (mapBtnDrag) return;
+    mapBtnDrag = { x: e.clientX, y: e.clientY, moved: 0, last: local(e), href: href || mapRoomBtn.href };
+  }
+  function moveMapBtnDrag(e) {
+    if (!mapBtnDrag) return;
+    mapBtnDrag.moved += Math.abs(e.clientX - mapBtnDrag.x) + Math.abs(e.clientY - mapBtnDrag.y);
+    mapBtnDrag.x = e.clientX; mapBtnDrag.y = e.clientY;
+    if (window.KartaAPI.is3d()) {
+      forwardPtrToCanvas(e, 'pointermove');
+      return;
+    }
+    var p = local(e);
+    v.tx += p[0] - mapBtnDrag.last[0];
+    v.ty += p[1] - mapBtnDrag.last[1];
+    mapBtnDrag.last = p;
+    apply();
+  }
+  function endMapBtnDrag(e, usePointer) {
+    if (!mapBtnDrag) return;
+    if (mapBtnDrag.moved >= PAN_TAP) mapBtnSuppressClick = true;
+    if (usePointer && e.pointerId != null) {
+      try { mapRoomBtn.releasePointerCapture(e.pointerId); } catch (err) { /* noop */ }
+      if (window.KartaAPI.is3d()) forwardPtrToCanvas(e, 'pointerup');
+    }
+    mapBtnDrag = null;
+  }
+  if (mapRoomBtn) {
+    mapRoomBtn.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      e.preventDefault();
+      e.stopPropagation();
+      startMapBtnDrag(e);
+      mapRoomBtn.setPointerCapture(e.pointerId);
+      if (window.KartaAPI.is3d()) forwardPtrToCanvas(e, 'pointerdown');
+    });
+    mapRoomBtn.addEventListener('pointermove', function (e) {
+      if (!mapBtnDrag) return;
+      moveMapBtnDrag(e);
+    });
+    mapRoomBtn.addEventListener('pointerup', function (e) { endMapBtnDrag(e, true); });
+    mapRoomBtn.addEventListener('pointercancel', function (e) { endMapBtnDrag(e, true); });
+    function onDocMouseMove(e) {
+      if (!mapBtnDrag || e.buttons !== 1) return;
+      moveMapBtnDrag(e);
+    }
+    function onDocMouseUp(e) {
+      document.removeEventListener('mousemove', onDocMouseMove);
+      document.removeEventListener('mouseup', onDocMouseUp);
+      if (e.button !== 0) return;
+      endMapBtnDrag(e, false);
+    }
+    mapRoomBtn.addEventListener('mousedown', function (e) {
+      if (e.button !== 0 || window.PointerEvent) return;
+      e.preventDefault();
+      startMapBtnDrag(e);
+      document.addEventListener('mousemove', onDocMouseMove);
+      document.addEventListener('mouseup', onDocMouseUp);
+    });
+    mapRoomBtn.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      if (window.KartaAPI.is3d()) {
+        var canvas = vp && vp.querySelector('.kt-canvas3d');
+        if (canvas) {
+          try {
+            canvas.dispatchEvent(new WheelEvent('wheel', {
+              bubbles: true, cancelable: true,
+              clientX: e.clientX, clientY: e.clientY,
+              deltaY: e.deltaY, deltaMode: e.deltaMode
+            }));
+          } catch (err) { /* noop */ }
+        }
+        return;
+      }
+      var p = local(e);
+      zoomAt(Math.exp(-e.deltaY * 0.0015), p[0], p[1]);
+      apply();
+    }, { passive: false });
+    mapRoomBtn.addEventListener('click', function (e) {
+      if (mapBtnSuppressClick) {
+        e.preventDefault();
+        mapBtnSuppressClick = false;
+      }
+    });
+  }
+  window.KartaAPI.updateMapRoomBtn = updateMapRoomBtn;
+  window.KartaAPI.getMapRoomBtnState = function () {
+    return window.KartaAPI._mapRoomState || { visible: false };
+  };
+
   /* ---------- этажи ---------- */
   function fetchText(url) {
     return svgCache[url] ? Promise.resolve(svgCache[url]) : fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.text(); }).then(function (t) { svgCache[url] = t; return t; });
@@ -368,14 +730,38 @@
     };
   });
 
+  /** Центр и размер помещения в координатах SVG (учёт transform группы на виде «Все»). */
+  function shopWorldMetrics(el) {
+    var bb = el.getBBox();
+    var ctm = el.getCTM();
+    var pt = svgEl && svgEl.createSVGPoint ? svgEl.createSVGPoint() : null;
+    function tr(x, y) {
+      if (!pt) return [x, y];
+      pt.x = x; pt.y = y;
+      var p = ctm ? pt.matrixTransform(ctm) : pt;
+      return [p.x, p.y];
+    }
+    var cs = [tr(bb.x, bb.y), tr(bb.x + bb.width, bb.y), tr(bb.x + bb.width, bb.y + bb.height), tr(bb.x, bb.y + bb.height)];
+    var minX = cs[0][0], maxX = cs[0][0], minY = cs[0][1], maxY = cs[0][1];
+    for (var i = 1; i < cs.length; i++) {
+      minX = Math.min(minX, cs[i][0]); maxX = Math.max(maxX, cs[i][0]);
+      minY = Math.min(minY, cs[i][1]); maxY = Math.max(maxY, cs[i][1]);
+    }
+    return { cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, w: Math.max(0.5, maxX - minX), h: Math.max(0.5, maxY - minY) };
+  }
   /* ---------- приблизить выбранное помещение ---------- */
   function zoomTo(id, anim) {
-    var el = $('shop-' + id); if (!el) return;
-    var bb = el.getBBox();
+    var el = $('shop-' + id); if (!el || !svgEl) return;
+    var wm = shopWorldMetrics(el);
     var fn = function () {
-      var fa = freeArea(), want = Math.min(fa.w, fa.h) / Math.max(bb.width, bb.height, 1) / 1.7;
-      v.s = Math.max(fitS * 1.6, Math.min(want, fitS * 3.4, maxS));
-      centerOn(bb.x + bb.width / 2, bb.y + bb.height / 2);
+      var fa = freeArea();
+      var rw = wm.w, rh = wm.h;
+      var frac = 0.42;
+      var sWant = Math.min(fa.w / (rw * frac), fa.h / (rh * frac));
+      var sFit = Math.min(fa.w / rw, fa.h / rh) * 0.92;
+      sWant = Math.min(sWant, sFit);
+      v.s = Math.max(fitS * 1.12, Math.min(sWant, fitS * 4, maxS));
+      centerOn(wm.cx, wm.cy);
     };
     if (anim) animate(fn); else { fn(); apply(); }
   }
@@ -565,7 +951,14 @@
     return { onOpen: onOpen, onResize: onResize };
   })();
   function refocusRoomForCard(anim) {
-    if (!selected || window.KartaAPI.is3d()) return;
+    if (!selected) return;
+    if (window.KartaAPI.is3d()) {
+      if (window.Karta3D) {
+        window.Karta3D.syncViewportInsets();
+        window.Karta3D.focusShop(selected);
+      }
+      return;
+    }
     if (anim) zoomTo(selected, true);
     else zoomTo(selected, false);
   }
@@ -602,13 +995,12 @@
     opt = opt || {};
     var r = byId[id]; if (!r) return Promise.resolve();
     centerRoomNext = true;
-    var needFloor = opt.forceFloor || (opt.fromPopup && r.floor !== floor);
+    var needFloor = !opt.keepAllView && (opt.forceFloor || (opt.fromPopup && r.floor !== floor));
     var go = (r.floor !== floor && (floor !== 'all' || needFloor)) ? loadFloor(r.floor) : Promise.resolve();
     return go.then(function () {
       if (window.KartaAPI.is3d() && window.Karta3D) {
         selected = id;
         window.Karta3D.setSelectedVisual(id, true);
-        if (opt.zoom !== false) window.Karta3D.focusShop(id);
       } else {
         if (svgEl) svgEl.querySelectorAll('.shop.is-selected').forEach(function (n) { n.classList.remove('is-selected'); });
         selected = id;
@@ -620,6 +1012,7 @@
       renderList(); renderDir();
       scrollListToId(id);
       $('kt-live').textContent = listName(r) + ', ' + ST[r.status];
+      updateMapRoomBtn();
     });
   }
   function openCard(r, opt) {
@@ -658,7 +1051,7 @@
     updateCardStar(r.id);
     ensureMapVisibleForCard(!!opt.fromPopup);
     requestAnimationFrame(function () {
-      requestAnimationFrame(function () { refocusRoomForCard(!!opt.anim); });
+      setTimeout(function () { refocusRoomForCard(!!opt.anim); }, 48);
     });
   }
   function closeCard(opt) {
@@ -672,6 +1065,7 @@
     if (opt.zoomOut && !window.KartaAPI.is3d()) animate(function () { fit(true); });
     if (opt.url) setUrl(null, true);
     renderList(); renderDir();
+    updateMapRoomBtn();
   }
   $('kt-card-close').onclick = function () { closeCard({ url: true, zoomOut: true }); };
   var moreToggle = $('kt-c-more');
@@ -858,7 +1252,13 @@
     var hidden = mapBox.classList.toggle('side-hidden');
     this.textContent = hidden ? '›' : '‹';
     this.setAttribute('aria-expanded', String(!hidden));
-    if (window.KartaAPI.is3d()) return;
+    if (window.KartaAPI.is3d()) {
+      if (window.Karta3D) {
+        window.Karta3D.syncViewportInsets();
+        if (selected) window.Karta3D.focusShop(selected); else window.Karta3D.centerAll();
+      }
+      return;
+    }
     if (selected) zoomTo(selected, true); else { fit(true); apply(); }
   };
 
@@ -892,7 +1292,9 @@
     var qs = new URLSearchParams(location.search);
     var f = qs.get('floor') === 'p' ? 'p' : (qs.get('floor') === '1' ? '1' : 'all');
     var id = resolveId(qs.get('popup') || qs.get('room'));
-    if (id && byId[id] && !qs.has('floor')) f = byId[id].floor;
+    if (id && byId[id] && !qs.has('floor')) {
+      f = qs.get('view') === '3d' ? 'all' : byId[id].floor;
+    }
     loadSavedFromStorage();
     window.KartaAPI.selectShop = function (rid, o) { return select(rid, o); };
     return loadFloor(f).then(function () {
@@ -900,7 +1302,13 @@
       if (qs.has('rotate')) { fit(false, rr); apply(); }
       window.KartaAPI.ready = true;
       window.dispatchEvent(new CustomEvent('karta:ready'));
-      if (id) return select(id, { zoom: true, anim: false, fromPopup: true, forceFloor: true });
+      if (id) return select(id, {
+        zoom: true,
+        anim: false,
+        fromPopup: true,
+        forceFloor: qs.get('view') !== '3d',
+        keepAllView: qs.get('view') === '3d'
+      });
     });
   }).catch(function (e) { console.error('Карта: не загрузились данные', e); });
 })();
