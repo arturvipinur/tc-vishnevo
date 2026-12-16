@@ -4,6 +4,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
   <title>Карта ТЦ «Вишневый»</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,6 +55,11 @@
         <p class="kt-filter__note">Категории магазинов появятся, когда будет готов список арендаторов.</p>
       </div>
       <div id="kt-tags" class="kt-tags" hidden></div>
+      <div class="kt-side__saved">
+        <button type="button" id="kt-saved-toggle" class="kt-saved-toggle" aria-expanded="false" aria-controls="kt-saved-wrap">
+          <span class="kt-star kt-star--btn is-off" aria-hidden="true">★</span> Сохранённые <span id="kt-saved-count" class="kt-saved-count">0</span>
+        </button>
+      </div>
       <ul id="kt-list" class="kt-list" aria-label="Помещения"></ul>
       <p id="kt-list-empty" class="kt-empty" hidden>Ничего не найдено</p>
     </aside>
@@ -89,39 +95,79 @@
       <span><i class="sw sw-unknown"></i>Уточняется</span>
     </div>
 
+    <!-- карточка поверх схемы (не уводит страницу вниз при ?popup=) -->
+    <section id="kt-card-wrap" class="kt-card-wrap kt-card-wrap--dock" aria-live="polite" hidden>
+      <article id="kt-card" class="kt-card kt-card--dock" aria-labelledby="kt-c-title">
+        <button type="button" id="kt-card-close" class="kt-card__close" aria-label="Закрыть карточку">×</button>
+        <div class="kt-card__logo" aria-hidden="true">
+          <span id="kt-c-logo-num" class="kt-card__logo-num"></span>
+          <small>логотип</small>
+        </div>
+        <div class="kt-card__body">
+          <div class="kt-card__head">
+            <h2 id="kt-c-title" class="kt-card__title"></h2>
+            <button type="button" id="kt-c-star" class="kt-star" aria-pressed="false" aria-label="Сохранить помещение" title="Сохранить">☆</button>
+            <span id="kt-c-floor" class="kt-badge kt-badge--floor"></span>
+            <span id="kt-c-num" class="kt-badge"></span>
+          </div>
+          <div class="kt-card__quick">
+            <dl class="kt-card__facts kt-card__facts--mini">
+              <div><dt>Площадь</dt><dd id="kt-c-area-mini"></dd></div>
+              <div><dt>Статус</dt><dd><span id="kt-c-status-mini" class="kt-status"></span></dd></div>
+            </dl>
+            <div class="kt-card__actions kt-card__actions--top">
+              <a id="kt-c-pom" class="kt-btn kt-btn--pom" href="../pomeshchenie/">Данные по помещению</a>
+              <button type="button" id="kt-c-more" class="kt-btn kt-btn--ghost kt-card__more-btn" aria-expanded="false" aria-controls="kt-card-details">Подробнее</button>
+            </div>
+          </div>
+          <div id="kt-card-details" class="kt-card__details">
+            <p id="kt-c-info" class="kt-card__info"></p>
+            <dl class="kt-card__facts">
+              <div><dt>Площадь</dt><dd id="kt-c-area"></dd></div>
+              <div><dt>Статус</dt><dd><span id="kt-c-status" class="kt-status"></span></dd></div>
+              <div><dt>Часы работы</dt><dd id="kt-c-hours">уточняется</dd></div>
+              <div><dt>Телефон</dt><dd><a href="tel:+74012000000">8 (4012) 00-00-00</a></dd></div>
+              <div><dt>Почта</dt><dd><a href="mailto:mail@почта.рф">mail@почта.рф</a></dd></div>
+            </dl>
+            <div class="kt-card__actions">
+              <a id="kt-c-rent" class="kt-btn" href="../arenda/zayavka/?tip=pomeshcheniya">Арендовать</a>
+              <button type="button" id="kt-c-link" class="kt-btn kt-btn--ghost">Ссылка на это помещение</button>
+              <span id="kt-c-copied" class="kt-copied" hidden>Ссылка скопирована</span>
+            </div>
+            <div id="kt-hk" class="hk hk--compact"></div>
+          </div>
+        </div>
+        <a id="kt-c-go" class="kt-card__go" href="../magazin/" aria-label="Страница помещения" title="Страница помещения">›</a>
+      </article>
+    </section>
+
   </section>
 
-  <!-- карточка выбранного помещения (как в образце: под схемой) -->
-  <section id="kt-card-wrap" class="kt-card-wrap" aria-live="polite" hidden>
-    <article id="kt-card" class="kt-card" aria-labelledby="kt-c-title">
-      <button type="button" id="kt-card-close" class="kt-card__close" aria-label="Закрыть карточку">×</button>
-      <div class="kt-card__logo" aria-hidden="true">
-        <span id="kt-c-logo-num" class="kt-card__logo-num"></span>
-        <small>логотип</small>
+  <section id="kt-saved-wrap" class="kt-saved-wrap" hidden aria-labelledby="kt-saved-title">
+    <div class="kt-saved-wrap__in">
+      <h2 id="kt-saved-title" class="kt-saved-wrap__title">Сравнение сохранённых помещений</h2>
+      <p class="kt-saved-wrap__brand">ТЦ «Вишневый»</p>
+      <div class="kt-saved-table-wrap">
+        <table id="kt-saved-table" class="kt-saved-table">
+          <thead>
+            <tr>
+              <th scope="col">Номер</th>
+              <th scope="col">Площадь</th>
+              <th scope="col">Статус</th>
+              <th scope="col">Вход</th>
+              <th scope="col">Цена / ставка</th>
+              <th scope="col" class="kt-saved-no-print"> </th>
+            </tr>
+          </thead>
+          <tbody id="kt-saved-tbody"></tbody>
+        </table>
       </div>
-      <div class="kt-card__body">
-        <div class="kt-card__head">
-          <h2 id="kt-c-title" class="kt-card__title"></h2>
-          <span id="kt-c-floor" class="kt-badge kt-badge--floor"></span>
-          <span id="kt-c-num" class="kt-badge"></span>
-        </div>
-        <p id="kt-c-info" class="kt-card__info"></p>
-        <dl class="kt-card__facts">
-          <div><dt>Площадь</dt><dd id="kt-c-area"></dd></div>
-          <div><dt>Статус</dt><dd><span id="kt-c-status" class="kt-status"></span></dd></div>
-          <div><dt>Часы работы</dt><dd id="kt-c-hours">уточняются</dd></div>
-          <div><dt>Телефон</dt><dd><a href="tel:+74012000000">8 (4012) 00-00-00</a></dd></div>
-          <div><dt>Почта</dt><dd><a href="mailto:mail@почта.рф">mail@почта.рф</a></dd></div>
-        </dl>
-        <div class="kt-card__actions">
-          <a id="kt-c-rent" class="kt-btn" href="../arenda/zayavka/?tip=pomeshcheniya">Арендовать</a>
-          <button type="button" id="kt-c-link" class="kt-btn kt-btn--ghost">Ссылка на это помещение</button>
-          <span id="kt-c-copied" class="kt-copied" hidden>Ссылка скопирована</span>
-        </div>
-        <div id="kt-hk" class="hk hk--compact"></div>
+      <p id="kt-saved-empty" class="kt-saved-empty" hidden>Нет сохранённых помещений. Нажмите ☆ в карточке или в списке слева.</p>
+      <div class="kt-saved-actions kt-saved-no-print">
+        <button type="button" id="kt-saved-print" class="kt-btn">Печать</button>
+        <button type="button" id="kt-saved-clear" class="kt-btn kt-btn--ghost">Очистить всё</button>
       </div>
-      <a id="kt-c-go" class="kt-card__go" href="../magazin/" aria-label="Страница помещения" title="Страница помещения">›</a>
-    </article>
+    </div>
   </section>
 
   <!-- список помещений этажа под схемой -->

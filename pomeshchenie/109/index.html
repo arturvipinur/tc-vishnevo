@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Помещение 109 — ТЦ «Вишневый»</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=PT+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../../common/nav.css">
+  <link rel="stylesheet" href="../../karta/karta-nav.css">
+  <link rel="stylesheet" href="../assets/pomeshchenie.css">
+  <link rel="stylesheet" href="../../magaziny/harakter.css">
+</head>
+<body class="pm-app">
+  <header class="mg-head">
+    <button type="button" class="mg-burger" aria-expanded="false" aria-controls="mg-site-nav" aria-label="Открыть меню">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <a href="../../" class="mg-logo" aria-label="На главную сайта ТЦ"><img src="../../karta/img/logo-tekushchiy.png" alt="ТЦ Вишневый" width="120" height="27"></a>
+    <h1 class="mg-head__title">Помещение</h1>
+    <span class="mg-head__addr">г. Зеленоградск, ул. Волонтёров, 2а</span>
+    <nav class="mg-head__nav" id="mg-site-nav" aria-label="Разделы сайта">
+      <a href="../../">Главная</a>
+      <a href="../../karta/">Схема ТЦ</a>
+      <a href="../../magaziny/">Магазины</a>
+      <a href="../../arenda/">Арендаторам</a>
+      <a href="../../proezd/karta/">Как доехать</a>
+      <a href="../../vakansii/">Вакансии</a>
+      <a href="../../pravila/">Правила для арендаторов</a>
+    </nav>
+  </header>
+
+  <main class="pm-main">
+    <div class="pm-in">
+      <p class="pm-back"><a id="pm-onmap" href="../../karta/?popup=f1-109">← Показать на карте</a></p>
+      <header class="pm-head">
+        <h1 id="pm-title">Помещение 109</h1>
+        <div class="pm-badges">
+          <span id="pm-floor" class="pm-badge"></span>
+          <span id="pm-num" class="pm-badge"></span>
+          <span id="pm-status" class="pm-badge pm-status"></span>
+        </div>
+      </header>
+
+      <dl class="pm-facts">
+        <div><dt>Площадь</dt><dd id="pm-area"></dd></div>
+        <div><dt>Вход</dt><dd id="pm-vhod"></dd></div>
+        <div><dt>Цена / ставка</dt><dd id="pm-price"></dd></div>
+        <div><dt>Телефон ТЦ</dt><dd><a href="tel:+74012000000">8 (4012) 00-00-00</a></dd></div>
+        <div><dt>Почта ТЦ</dt><dd><a href="mailto:mail@почта.рф">mail@почта.рф</a></dd></div>
+      </dl>
+
+      <section class="pm-section" id="pm-sec-room" aria-labelledby="pm-h-room">
+        <h2 id="pm-h-room">Фото помещения</h2>
+        <div class="pm-gal">
+          <div class="pm-gal__frame"></div>
+          <div class="pm-gal__nav">
+            <button type="button" data-gal-prev aria-label="Предыдущее фото">‹</button>
+            <span data-gal-count></span>
+            <button type="button" data-gal-next aria-label="Следующее фото">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="pm-section" id="pm-sec-vg" aria-labelledby="pm-h-vg">
+        <h2 id="pm-h-vg">Входная группа</h2>
+        <div class="pm-gal">
+          <div class="pm-gal__frame"></div>
+          <div class="pm-gal__nav">
+            <button type="button" data-gal-prev aria-label="Предыдущее">‹</button>
+            <span data-gal-count></span>
+            <button type="button" data-gal-next aria-label="Следующее">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="pm-section" id="pm-sec-vhod" aria-labelledby="pm-h-vhod">
+        <h2 id="pm-h-vhod">Вход</h2>
+        <div class="pm-gal">
+          <div class="pm-gal__frame"></div>
+          <div class="pm-gal__nav">
+            <button type="button" data-gal-prev aria-label="Предыдущее">‹</button>
+            <span data-gal-count></span>
+            <button type="button" data-gal-next aria-label="Следующее">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="pm-section" aria-labelledby="pm-h-plan">
+        <h2 id="pm-h-plan">Расположение в ТЦ</h2>
+        <div class="pm-plan-wrap" id="pm-plan" aria-hidden="false"></div>
+      </section>
+
+      <section class="pm-section" aria-labelledby="pm-h-vid1">
+        <h2 id="pm-h-vid1">Видео: путь от входа до помещения</h2>
+        <div class="pm-video" id="pm-video-in"></div>
+      </section>
+
+      <section class="pm-section" aria-labelledby="pm-h-vid2">
+        <h2 id="pm-h-vid2">Видео: путь от помещения до туалетов</h2>
+        <div class="pm-video" id="pm-video-wc"></div>
+      </section>
+
+      <section class="pm-section pm-hk-wrap" aria-labelledby="pm-h-hk">
+        <h2 id="pm-h-hk">Характеристики и калькулятор аренды</h2>
+        <div id="pm-hk" class="hk"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="mg-foot">
+    <div class="mg-foot__in">
+      <span>ТЦ «Вишневый», г. Зеленоградск, ул. Волонтёров, 2а</span>
+      <nav class="mg-foot__nav" aria-label="Разделы сайта">
+        <a href="../../">Главная</a>
+        <a href="../../karta/">Схема ТЦ</a>
+        <a href="../../magaziny/">Магазины</a>
+        <a href="../../arenda/">Арендаторам</a>
+      </nav>
+      <a href="../../politika-pdn/">Политика обработки персональных данных</a>
+    </div>
+  </footer>
+
+  <script>window.PM_ROOM = {"id":"f1-109","floor":"1","number":"109","label":"Помещение 109","tenant":null,"area_m2":1.9,"status":"free","planSvg":"plan-floor-1.svg"};</script>
+  <script src="../../magaziny/harakter.js"></script>
+  <script src="../assets/pomeshchenie.js"></script>
+  <script src="../../common/nav.js"></script>
+  <script src="../../karta/karta-nav.js"></script>
+</body>
+</html>

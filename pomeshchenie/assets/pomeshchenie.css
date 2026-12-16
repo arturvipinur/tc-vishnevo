@@ -1,0 +1,44 @@
+/* Страница помещения (pomeshchenie/<номер>/) — общие стили */
+body.pm-app{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#E9ECF1;font-family:"PT Sans",system-ui,sans-serif;color:#1F2430}
+.pm-main{flex:1;padding:20px 16px 40px}
+.pm-in{max-width:1100px;margin:0 auto}
+.pm-back{margin:0 0 16px}
+.pm-back a{color:#2F6FA8;text-decoration:none;border-bottom:1px dashed #9AA1AC}
+.pm-head{margin:0 0 20px}
+.pm-head h1{margin:0 0 8px;font-family:"Oswald",system-ui,sans-serif;font-weight:500;font-size:clamp(1.5rem,4vw,2rem);text-transform:uppercase;letter-spacing:.04em}
+.pm-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pm-badge{display:inline-block;padding:4px 10px;border-radius:4px;background:#F2F4F7;font-size:13px}
+.pm-status.st-free{background:#E8F5E9;color:#2E7D32}
+.pm-status.st-occupied{background:#FFEBEE;color:#C62828}
+.pm-status.st-unknown{background:#FFF8E1;color:#F57F17}
+.pm-facts{margin:0 0 28px;padding:16px 18px;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(20,30,50,.08);display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 24px}
+.pm-facts div{display:flex;flex-direction:column;gap:2px}
+.pm-facts dt{font-size:12px;color:#6B7280;margin:0}
+.pm-facts dd{margin:0;font-weight:700;font-size:15px}
+.pm-section{margin:0 0 28px;padding:18px 18px 20px;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(20,30,50,.08)}
+.pm-section h2{margin:0 0 14px;font-family:"Oswald",system-ui,sans-serif;font-weight:500;font-size:1.15rem;text-transform:uppercase;letter-spacing:.06em}
+.pm-plan-wrap{overflow:auto;max-height:320px;background:#E9ECF1;border-radius:6px;border:1px solid #E2E6EC}
+.pm-plan-wrap svg{display:block;width:100%;min-width:0;height:auto;max-height:300px}
+/* цвета плана как на карте (karta/karta.css) */
+.pm-plan-wrap .bld{fill:#9EA3AB}
+.pm-plan-wrap .bld-outline{fill:none;stroke:#7E848E;stroke-width:2.5;stroke-linejoin:round}
+.pm-plan-wrap #plan-floor-p .bld{fill:#C9CDD3}
+.pm-plan-wrap .shop{fill:#fff;stroke:#B9BEC6;stroke-width:1.4;opacity:.4}
+.pm-plan-wrap .shop.is-occupied{fill:#FBEBD8}
+.pm-plan-wrap .shop.is-unknown{fill:#EEF0F3}
+.pm-plan-wrap .shop.pm-hl{opacity:1;fill:#FFD54F;stroke:#D9A900;stroke-width:2.4;filter:drop-shadow(0 0 4px rgba(255,111,0,.35))}
+.pm-gal{position:relative}
+.pm-gal__frame{position:relative;aspect-ratio:16/10;background:#F2F4F7;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pm-gal__frame img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+.pm-gal__empty{color:#6B7280;font-size:15px;text-align:center;padding:24px}
+.pm-gal__nav{display:flex;justify-content:center;gap:12px;margin-top:10px}
+.pm-gal__nav button{border:1px solid #D5D9E0;background:#fff;border-radius:6px;padding:8px 16px;cursor:pointer;font-size:18px}
+.pm-gal__nav button:disabled{opacity:.4;cursor:default}
+.pm-gal__nav span{font-size:14px;color:#6B7280;align-self:center}
+.pm-video video{width:100%;max-height:400px;background:#000;border-radius:6px}
+.pm-video__empty{color:#6B7280;font-size:15px;padding:20px;text-align:center;background:#F7F8FA;border-radius:6px}
+.pm-lightbox{position:fixed;inset:0;z-index:900;background:rgba(10,15,25,.92);display:flex;align-items:center;justify-content:center;padding:16px}
+.pm-lightbox[hidden]{display:none}
+.pm-lightbox img{max-width:96vw;max-height:92vh;object-fit:contain}
+.pm-lightbox button{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;font-size:22px;cursor:pointer}
+.pm-hk-wrap{margin-top:8px}

@@ -120,6 +120,7 @@ export function initKarta3D(opts) {
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.screenSpacePanning = true;
+  controls.zoomToCursor = true;
   controls.mouseButtons = {
     LEFT: THREE.MOUSE.ROTATE,
     MIDDLE: THREE.MOUSE.DOLLY,
@@ -128,6 +129,13 @@ export function initKarta3D(opts) {
   controls.minPolarAngle = 0.05;
   controls.maxPolarAngle = (75 * Math.PI) / 180;
   controls.addEventListener('change', () => { needsRender = true; });
+
+  function syncZoomLimits() {
+    const d = fitDist();
+    controls.minDistance = Math.max(60, d * 0.22);
+    controls.maxDistance = Math.max(controls.minDistance + 100, d * 3.2);
+    controls.maxTargetRadius = floorKey === 'all' ? 1200 : 400;
+  }
 
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
@@ -268,6 +276,13 @@ export function initKarta3D(opts) {
     if (mesh.userData.dimmed && !mesh.userData.selected) m.opacity = 0.28;
     else m.opacity = 1;
     m.color.setHex(c);
+    if (mesh.userData.matched && !mesh.userData.selected) {
+      m.emissive.setHex(COLORS.matchStroke);
+      m.emissiveIntensity = 0.22;
+    } else {
+      m.emissive.setHex(0x000000);
+      m.emissiveIntensity = 0;
+    }
     needsRender = true;
   }
 
@@ -318,8 +333,6 @@ export function initKarta3D(opts) {
         geo.rotateX(-Math.PI / 2);
         const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0xECE8DC }));
         mesh.position.y = 0.2;
-        const edges = new THREE.EdgesGeometry(geo);
-        mesh.add(new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0xC9C3B3 })));
         root.add(mesh);
       });
     }
@@ -366,12 +379,6 @@ export function initKarta3D(opts) {
         dimmed: false,
         matched: false
       };
-      const edges = new THREE.EdgesGeometry(geo);
-      const line = new THREE.LineSegments(
-        edges,
-        new THREE.LineBasicMaterial({ color: COLORS.edge, transparent: true, opacity: 0.55 })
-      );
-      mesh.add(line);
       root.add(mesh);
       shopMeshes.set(id, mesh);
 
@@ -387,6 +394,7 @@ export function initKarta3D(opts) {
     applyHighlightState();
     if (selectedId) setSelectedVisual(selectedId, false);
     setupCamera(false);
+    syncZoomLimits();
     if (active && !transitioning && camEnd && camEnd.pos) {
       controls.target.set(0, 0, 0);
       camera.position.copy(camEnd.pos);
@@ -461,6 +469,7 @@ export function initKarta3D(opts) {
     if (sideOff > 0) camera.setViewOffset(w, h, -sideOff, 0, w, h);
     else camera.clearViewOffset();
     camera.updateProjectionMatrix();
+    if (active) syncZoomLimits();
     needsRender = true;
   }
 
@@ -589,12 +598,6 @@ export function initKarta3D(opts) {
       mesh.userData.dimmed = activeFilter && !ok;
       mesh.userData.matched = activeFilter && !!ok;
       applyMeshStyle(mesh);
-      const edges = mesh.children[0];
-      if (edges && edges.material) {
-        edges.material.opacity = mesh.userData.matched ? 0.95 : 0.55;
-        if (mesh.userData.matched) edges.material.color.setHex(COLORS.matchStroke);
-        else edges.material.color.setHex(COLORS.edge);
-      }
     });
   }
 
@@ -734,7 +737,15 @@ export function initKarta3D(opts) {
   loop();
 
   const qs = new URLSearchParams(location.search);
-  if (qs.get('view') === '3d') setTimeout(() => setActive(true), 50);
+  if (qs.get('view') === '3d') {
+    setTimeout(() => {
+      setActive(true);
+      const rid = api.getSelected();
+      if (rid) {
+        api.selectShop(rid, { zoom: true, url: false, anim: true });
+      }
+    }, 80);
+  }
 
   return { supported: true, setActive };
 }

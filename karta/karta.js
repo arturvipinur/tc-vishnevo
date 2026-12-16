@@ -14,6 +14,8 @@
   var v = { s: 1, r: 0, tx: 0, ty: 0 };
   var minS = 0.1, maxS = 8, fitS = 1;
   var query = '', fStatus = '';
+  var SAVED_KEY = 'vishnevo-karta-saved-v1';
+  var savedIds = [];
 
   window.KartaAPI = {
     _3d: false,
@@ -63,10 +65,28 @@
   function rotateAt(d, px, py) {
     var p = rot(v.tx - px, v.ty - py, d); v.tx = px + p[0]; v.ty = py + p[1]; v.r += d;
   }
+  function dockCardInsets() {
+    var wrap = $('kt-card-wrap');
+    if (!mapBox || !mapBox.classList.contains('kt-map--card') || !wrap || wrap.hidden) {
+      return { bottom: 0, right: 0 };
+    }
+    var cr = wrap.getBoundingClientRect(), vr = vpRect();
+    var bottom = 0, right = 0;
+    if (cr.height > 8 && cr.top < vr.bottom) bottom = Math.max(0, vr.bottom - cr.top + 12);
+    if (cr.width > 8 && cr.left < vr.right) right = Math.max(0, vr.right - cr.left + 16);
+    return { bottom: bottom, right: right };
+  }
   function freeArea() {
     var b = vpRect(), m = mob();
     var left = m ? 12 : (mapBox.classList.contains('side-hidden') ? 20 : 350);
     var top = m ? 12 : 84, right = m ? 64 : 90, bottom = m ? 56 : 60;
+    var dock = dockCardInsets();
+    if (m) {
+      if (dock.bottom) bottom = Math.max(bottom, dock.bottom);
+    } else {
+      if (dock.right) right = Math.max(right, dock.right);
+      if (dock.bottom) bottom = Math.max(bottom, dock.bottom);
+    }
     return { x: left, y: top, w: Math.max(80, b.width - left - right), h: Math.max(80, b.height - top - bottom) };
   }
   function defaultRot() { return (mob() && W / H > 1.5) ? 90 : 0; }
@@ -187,7 +207,11 @@
     animate(function () { fit(true); });
   }
   if ($('kt-center')) $('kt-center').onclick = centerPressed;
-  window.addEventListener('resize', function () { if (!svgEl) return; if (selected) zoomTo(selected, false); else { fit(true); apply(); } });
+  window.addEventListener('resize', function () {
+    if (!svgEl) return;
+    if (selected) refocusRoomForCard(false);
+    else { fit(true); apply(); }
+  });
 
   /* подсказка при наведении */
   var tip = $('kt-tip');
@@ -327,11 +351,47 @@
 
   /* ---------- выбор помещения и карточка ---------- */
   var cardWrap = $('kt-card-wrap');
+  var cardEl = $('kt-card');
+  function refocusRoomForCard(anim) {
+    if (!selected || window.KartaAPI.is3d()) return;
+    if (anim) zoomTo(selected, true);
+    else zoomTo(selected, false);
+  }
+  function scrollListToId(id) {
+    if (!list || !id) return;
+    var btn = list.querySelector('.kt-list__item button[data-id="' + id + '"]');
+    if (!btn) return;
+    btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    list.querySelectorAll('button.is-list-pulse').forEach(function (n) { n.classList.remove('is-list-pulse'); });
+    btn.classList.add('is-list-pulse');
+    clearTimeout(scrollListToId.t);
+    scrollListToId.t = setTimeout(function () { btn.classList.remove('is-list-pulse'); }, 1400);
+  }
+  function scrollMapIntoView() {
+    if (mob() && vp) vp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function roomSlug(r) {
+    return r.floor === 'p' ? r.id : r.number;
+  }
+  function ensureMapVisibleForCard(fromPopup) {
+    if (!cardWrap || cardWrap.hidden || !mapBox) return;
+    requestAnimationFrame(function () {
+      if (fromPopup) window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      if (mob() || fromPopup) {
+        var m = mapBox.getBoundingClientRect();
+        if (m.top < 8 || m.bottom < window.innerHeight * 0.4) {
+          mapBox.scrollIntoView({ behavior: fromPopup ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
+
   function select(id, opt) {
     opt = opt || {};
     var r = byId[id]; if (!r) return Promise.resolve();
     centerRoomNext = true;
-    var go = (r.floor !== floor && floor !== 'all') ? loadFloor(r.floor) : Promise.resolve();
+    var needFloor = opt.forceFloor || (opt.fromPopup && r.floor !== floor);
+    var go = (r.floor !== floor && (floor !== 'all' || needFloor)) ? loadFloor(r.floor) : Promise.resolve();
     return go.then(function () {
       if (window.KartaAPI.is3d() && window.Karta3D) {
         selected = id;
@@ -343,36 +403,57 @@
         var el = $('shop-' + id); if (el) el.classList.add('is-selected');
         if (opt.zoom !== false) zoomTo(id, opt.anim !== false);
       }
-      openCard(r);
+      openCard(r, opt);
       if (opt.url) setUrl(id, true);
       renderList(); renderDir();
+      scrollListToId(id);
       $('kt-live').textContent = listName(r) + ', ' + ST[r.status];
-      if (opt.scroll) cardWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
-  function openCard(r) {
+  function openCard(r, opt) {
+    opt = opt || {};
     $('kt-c-logo-num').textContent = r.floor === 'p' ? roomTitle(r).replace(/^(Пом\.|Отсек)\s*/, '') : r.number;
     $('kt-c-title').textContent = r.tenant ? r.tenant : stub(r);
     $('kt-c-floor').textContent = FLOORS[r.floor].name;
     $('kt-c-num').textContent = r.floor === 'p' ? roomTitle(r) : '№ ' + r.number;
     $('kt-c-info').textContent = r.category ? r.category : (r.status === 'free' ? 'Помещение свободно, сдаётся в аренду' : 'Категория и описание появятся, когда будет готов список арендаторов');
-    $('kt-c-area').textContent = r.area_m2 != null ? fmt(r.area_m2) + ' м²' : '—';
+    var areaTxt = r.area_m2 != null ? fmt(r.area_m2) + ' м²' : '—';
+    $('kt-c-area').textContent = areaTxt;
+    var areaMini = $('kt-c-area-mini'); if (areaMini) areaMini.textContent = areaTxt;
     var st = $('kt-c-status'); st.textContent = ST[r.status]; st.className = 'kt-status st-' + r.status;
+    var stMini = $('kt-c-status-mini');
+    if (stMini) { stMini.textContent = ST[r.status]; stMini.className = 'kt-status st-' + r.status; }
     $('kt-c-rent').hidden = r.status !== 'free';
     $('kt-c-rent').href = '../arenda/zayavka/?tip=pomeshcheniya';
     /* жёлтая стрелка ведёт на страницу помещения (как в образце) */
     $('kt-c-go').href = '../magazin/?id=' + encodeURIComponent(r.floor === '1' ? r.number : r.id);
     $('kt-c-go').setAttribute('aria-label', 'Страница: ' + listName(r));
+    var pom = $('kt-c-pom');
+    if (pom) {
+      pom.href = '../pomeshchenie/' + encodeURIComponent(roomSlug(r)) + '/';
+      pom.setAttribute('aria-label', 'Данные по помещению ' + roomTitle(r));
+    }
     $('kt-c-copied').hidden = true;
     var hk = $('kt-hk');
     if (hk && window.HK) {
       window.HK.render(hk, r, { base: '../', compact: true, roomLabel: roomTitle(r) + (r.floor === 'p' ? ' (павильоны)' : ', 1 этаж'), rulesHref: '../pravila/' });
     }
     cardWrap.hidden = false;
+    if (mapBox) mapBox.classList.add('kt-map--card');
+    if (cardEl) cardEl.classList.remove('kt-card--expanded');
+    var moreBtn = $('kt-c-more');
+    if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
+    updateCardStar(r.id);
+    ensureMapVisibleForCard(!!opt.fromPopup);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { refocusRoomForCard(!!opt.anim); });
+    });
   }
   function closeCard(opt) {
     opt = opt || {};
     cardWrap.hidden = true;
+    if (mapBox) mapBox.classList.remove('kt-map--card');
+    if (cardEl) cardEl.classList.remove('kt-card--expanded');
     if (window.KartaAPI.is3d() && window.Karta3D) window.Karta3D.setSelectedVisual(null, false);
     else if (svgEl) svgEl.querySelectorAll('.shop.is-selected').forEach(function (n) { n.classList.remove('is-selected'); });
     selected = null; centerRoomNext = true;
@@ -381,6 +462,33 @@
     renderList(); renderDir();
   }
   $('kt-card-close').onclick = function () { closeCard({ url: true, zoomOut: true }); };
+  var moreToggle = $('kt-c-more');
+  if (moreToggle && cardEl) {
+    moreToggle.onclick = function () {
+      var exp = cardEl.classList.toggle('kt-card--expanded');
+      moreToggle.setAttribute('aria-expanded', String(exp));
+      moreToggle.textContent = exp ? 'Свернуть' : 'Подробнее';
+      requestAnimationFrame(function () { refocusRoomForCard(false); });
+    };
+  }
+  var cardStar = $('kt-c-star');
+  if (cardStar) cardStar.onclick = function () { if (selected) toggleSaved(selected); };
+  var savedToggle = $('kt-saved-toggle');
+  var savedWrap = $('kt-saved-wrap');
+  if (savedToggle && savedWrap) {
+    savedToggle.onclick = function () {
+      var open = savedWrap.hidden;
+      savedWrap.hidden = !open;
+      savedToggle.setAttribute('aria-expanded', String(open));
+      if (open) { renderSavedTable(); savedWrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    };
+  }
+  if ($('kt-saved-print')) $('kt-saved-print').onclick = function () { window.print(); };
+  if ($('kt-saved-clear')) $('kt-saved-clear').onclick = function () {
+    if (!savedIds.length) return;
+    if (!window.confirm('Удалить все сохранённые помещения?')) return;
+    savedIds = []; persistSaved(); renderList(); if (selected) updateCardStar(selected);
+  };
   $('kt-c-link').onclick = function () {
     if (!selected) return;
     var u = new URL(location.href); u.searchParams.set('popup', selected); u.searchParams.delete('room');
@@ -390,7 +498,7 @@
   window.addEventListener('popstate', function () {
     var qs = new URLSearchParams(location.search);
     var id = resolveId(qs.get('popup') || qs.get('room'));
-    if (id) select(id, { zoom: true }); else if (selected) closeCard({ zoomOut: true });
+    if (id) select(id, { zoom: true, fromPopup: true }); else if (selected) closeCard({ zoomOut: true });
   });
 
   /* ---------- боковая панель: поиск, фильтр, список ---------- */
@@ -427,17 +535,88 @@
     b.onclick = function () { fStatus = ''; renderFilters(); renderTags(); renderList(); applyHighlight(); };
     tags.appendChild(b); tags.hidden = false;
   }
+  function isSaved(id) { return savedIds.indexOf(id) >= 0; }
+  function persistSaved() { try { localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds)); } catch (e) { /* квота */ } updateSavedUI(); }
+  function toggleSaved(id) {
+    if (!byId[id]) return;
+    var i = savedIds.indexOf(id);
+    if (i >= 0) savedIds.splice(i, 1); else savedIds.push(id);
+    persistSaved();
+    renderList();
+    if (selected === id) updateCardStar(id);
+  }
+  function updateCardStar(id) {
+    var star = $('kt-c-star');
+    if (!star) return;
+    var on = isSaved(id);
+    star.classList.toggle('is-on', on);
+    star.setAttribute('aria-pressed', String(on));
+    star.textContent = on ? '★' : '☆';
+    star.setAttribute('aria-label', on ? 'Убрать из сохранённых' : 'Сохранить помещение');
+  }
+  function roomNumLabel(r) {
+    return r.floor === 'p' ? roomTitle(r).replace(/^(Пом\.|Отсек)\s*/, '') : String(r.number);
+  }
+  function updateSavedUI() {
+    var cnt = $('kt-saved-count');
+    if (cnt) cnt.textContent = String(savedIds.length);
+    var toggle = $('kt-saved-toggle');
+    if (toggle) toggle.setAttribute('aria-expanded', String($('kt-saved-wrap') && !$('kt-saved-wrap').hidden));
+    var tbody = $('kt-saved-tbody');
+    var empty = $('kt-saved-empty');
+    var table = $('kt-saved-table');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+    savedIds.forEach(function (id) {
+      var r = byId[id]; if (!r) return;
+      var tr = document.createElement('tr');
+      var rm = document.createElement('button');
+      rm.type = 'button'; rm.className = 'kt-saved-rm kt-saved-no-print'; rm.textContent = '×';
+      rm.setAttribute('aria-label', 'Удалить из сохранённых');
+      rm.onclick = function () { toggleSaved(id); renderSavedTable(); };
+      tr.innerHTML = '<td></td><td></td><td></td><td>[уточняется]</td><td>[уточняется]</td><td class="kt-saved-no-print"></td>';
+      tr.children[0].textContent = roomNumLabel(r);
+      tr.children[1].textContent = r.area_m2 != null ? fmt(r.area_m2) + ' м²' : '—';
+      tr.children[2].textContent = ST[r.status];
+      tr.children[5].appendChild(rm);
+      tbody.appendChild(tr);
+    });
+    var has = savedIds.length > 0;
+    if (empty) empty.hidden = has;
+    if (table) table.hidden = !has;
+  }
+  function renderSavedTable() { updateSavedUI(); }
+  function loadSavedFromStorage() {
+    try {
+      var raw = localStorage.getItem(SAVED_KEY);
+      savedIds = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(savedIds)) savedIds = [];
+      savedIds = savedIds.filter(function (id) { return !!byId[id]; });
+    } catch (e) { savedIds = []; }
+    updateSavedUI();
+  }
+
   function renderList() {
     list.innerHTML = '';
     var items = rooms.filter(function (r) { return (floor === 'all' || r.floor === floor) && matches(r); }).sort(sortRooms);
     items.forEach(function (r) {
-      var li = document.createElement('li'), b = document.createElement('button');
-      b.type = 'button'; b.innerHTML = '<span></span><small></small>';
+      var li = document.createElement('li');
+      li.className = 'kt-list__item';
+      var star = document.createElement('button');
+      star.type = 'button';
+      star.className = 'kt-star' + (isSaved(r.id) ? ' is-on' : '');
+      star.textContent = isSaved(r.id) ? '★' : '☆';
+      star.setAttribute('aria-label', isSaved(r.id) ? 'Убрать из сохранённых' : 'Сохранить');
+      star.onclick = function () { toggleSaved(r.id); };
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-id', r.id);
+      b.innerHTML = '<span></span><small></small>';
       b.firstChild.textContent = sideName(r);
       b.lastChild.textContent = fmt(r.area_m2) + ' м²';
       b.className = 'lst-' + r.status + (r.id === selected ? ' is-active' : '');
-      b.onclick = function () { select(r.id, { zoom: true, url: true }); };
-      li.appendChild(b); list.appendChild(li);
+      b.onclick = function () { select(r.id, { zoom: true, url: true }); scrollMapIntoView(); };
+      li.appendChild(star); li.appendChild(b); list.appendChild(li);
     });
     $('kt-list-empty').hidden = items.length !== 0;
     $('kt-q-clear').hidden = !query;
@@ -501,13 +680,15 @@
     var qs = new URLSearchParams(location.search);
     var f = qs.get('floor') === 'p' ? 'p' : (qs.get('floor') === '1' ? '1' : 'all');
     var id = resolveId(qs.get('popup') || qs.get('room'));
+    if (id && byId[id] && !qs.has('floor')) f = byId[id].floor;
+    loadSavedFromStorage();
     window.KartaAPI.selectShop = function (rid, o) { return select(rid, o); };
     return loadFloor(f).then(function () {
       var rr = parseFloat(qs.get('rotate') || '0');
       if (qs.has('rotate')) { fit(false, rr); apply(); }
       window.KartaAPI.ready = true;
       window.dispatchEvent(new CustomEvent('karta:ready'));
-      if (id) return select(id, { zoom: true, anim: false });
+      if (id) return select(id, { zoom: true, anim: false, fromPopup: true, forceFloor: true });
     });
   }).catch(function (e) { console.error('Карта: не загрузились данные', e); });
 })();
