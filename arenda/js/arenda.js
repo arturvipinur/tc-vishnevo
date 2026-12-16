@@ -221,16 +221,6 @@
         return;
       }
 
-      var cityField = qs("#antispam_city", form);
-      if (normalizeCity(cityField.value) !== ANTISPAM_ANSWER) {
-        showFieldError(
-          cityField.closest(".arenda-field"),
-          "Укажите город, в котором находится ТЦ «Вишневый»."
-        );
-        cityField.focus();
-        return;
-      }
-
       var presentation = qs("#presentation_file", form);
       if (presentation && presentation.files[0]) {
         var presErr = validateFile(presentation.files[0], 10 * 1024 * 1024, [
