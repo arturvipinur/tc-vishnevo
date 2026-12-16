@@ -37,3 +37,6 @@
     transition:top .2s ease;
   }
 }
+/* ZADACHA-76: вернуть схеме высоту экрана после полосы «Правила» (задача 75, common/pravila-bar.css сжимал .kt-map до 280 px). Файл подключён после pravila-bar.css. */
+#karta-app.kt-app > .kt-map{flex:0 0 auto;height:calc(100vh - 64px - var(--pravila-bar-h,44px))!important;min-height:480px}
+@media (max-width:760px){#karta-app.kt-app > .kt-map{height:auto!important;min-height:0}}

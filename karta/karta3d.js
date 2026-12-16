@@ -2,7 +2,7 @@
  * 3D-режим карты ТЦ — отдельный модуль (Three.js r160, локальный vendor).
  */
 import * as THREE from './vendor/three.module.min.js';
-import { OrbitControls } from './vendor/OrbitControls.js';
+import { MapControls } from './vendor/MapControls.js';
 
 const COLORS = {
   free: 0xffffff,
@@ -18,6 +18,9 @@ const COLORS = {
 
 const TRANS_MS = 600;
 const TAP_MOVE_PX = 6;
+/** Площадь полигона в координатах SVG (порог «микро-помещения», подпись в 3D) */
+const MICRO_POLY_AREA = 3500;
+const LABEL_SCALE_MIN = 0.72;
 
 function hasWebGL() {
   try {
@@ -116,16 +119,18 @@ export function initKarta3D(opts) {
   scene.add(dir);
 
   const camera = new THREE.PerspectiveCamera(45, 1, 1, 50000);
-  const controls = new OrbitControls(camera, canvas);
+  const controls = new MapControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.screenSpacePanning = true;
   controls.zoomToCursor = true;
   controls.mouseButtons = {
     LEFT: THREE.MOUSE.ROTATE,
-    MIDDLE: THREE.MOUSE.DOLLY,
+    MIDDLE: THREE.MOUSE.PAN,
     RIGHT: THREE.MOUSE.PAN
   };
+  controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+  canvas.addEventListener('contextmenu', (e) => { if (active) e.preventDefault(); });
   controls.minPolarAngle = 0.05;
   controls.maxPolarAngle = (75 * Math.PI) / 180;
   controls.addEventListener('change', () => { needsRender = true; });
@@ -222,8 +227,8 @@ export function initKarta3D(opts) {
     building = null;
   }
 
-  function makeLabelSprite(text, small) {
-    const fs = small ? 22 : 30;
+  function makeLabelSprite(text, compact) {
+    const fs = compact ? 26 : 30;
     const pad = 8;
     const cv = document.createElement('canvas');
     const ctx = cv.getContext('2d');
@@ -259,9 +264,14 @@ export function initKarta3D(opts) {
     tex.needsUpdate = true;
     const mat = new THREE.SpriteMaterial({ map: tex, depthTest: true, transparent: true });
     const sp = new THREE.Sprite(mat);
-    const sc = small ? 0.55 : 0.75;
+    const sc = compact ? LABEL_SCALE_MIN : 0.78;
     sp.scale.set(cv.width * sc, cv.height * sc, 1);
     return sp;
+  }
+
+  /** Микро-помещения: площадь полигона < MICRO_POLY_AREA — подпись только при наведении */
+  function isMicroShopArea(area) {
+    return area < MICRO_POLY_AREA;
   }
 
   function baseColor(mesh) {
@@ -384,10 +394,15 @@ export function initKarta3D(opts) {
 
       const c = centroid2d(pts);
       const lbl = labelText(room) || id.split('-').pop();
-      const sp = makeLabelSprite(lbl, area < 3500);
-      sp.position.set(c.x, fullH * heightAnim + 18, c.y);
+      const sp = makeLabelSprite(lbl, area < 8000);
+      const isMicro = isMicroShopArea(area);
+      if (isMicro) {
+        sp.visible = false;
+        mesh.userData.microLabel = lbl;
+      }
+      sp.position.set(c.x, fullH * heightAnim + 22, c.y);
       root.add(sp);
-      labelSprites.set(id, { sprite: sp, fullH });
+      labelSprites.set(id, { sprite: sp, fullH, micro: isMicro, label: lbl });
     });
 
     updateExtrudeHeights();
@@ -635,15 +650,52 @@ export function initKarta3D(opts) {
     return o && o.userData.shopId ? o.userData.shopId : null;
   }
 
+  const tip3d = document.getElementById('kt-tip');
+  let hoverShopId = null;
+
+  function show3dTip(id, e) {
+    if (!tip3d || !id) return;
+    const room = api.getById(id);
+    const mesh = shopMeshes.get(id);
+    const lbl = (mesh && mesh.userData.microLabel) || (room && labelText(room)) || id.split('-').pop();
+    tip3d.textContent = room ? (room.tenant ? room.tenant + ' · №' + room.number : 'Помещение ' + room.number) : lbl;
+    if (mesh && mesh.userData.microLabel) tip3d.textContent = 'Помещение ' + (room && room.number ? room.number : lbl);
+    const mb = mapBox3d.getBoundingClientRect();
+    tip3d.style.left = (e.clientX - mb.left) + 'px';
+    tip3d.style.top = (e.clientY - mb.top - 14) + 'px';
+    tip3d.hidden = false;
+  }
+  function hide3dTip() {
+    if (tip3d) tip3d.hidden = true;
+    hoverShopId = null;
+  }
+  const mapBox3d = vp;
+
   canvas.addEventListener('pointerdown', (e) => {
     if (!active) return;
     ptrDown = { x: e.clientX, y: e.clientY };
     ptrMoved = 0;
+    hide3dTip();
   });
   canvas.addEventListener('pointermove', (e) => {
-    if (!ptrDown) return;
-    ptrMoved += Math.abs(e.clientX - ptrDown.x) + Math.abs(e.clientY - ptrDown.y);
+    if (ptrDown) {
+      ptrMoved += Math.abs(e.clientX - ptrDown.x) + Math.abs(e.clientY - ptrDown.y);
+      return;
+    }
+    if (!active || transitioning) return;
+    const id = pickShop(e.clientX, e.clientY);
+    if (!id) {
+      hide3dTip();
+      return;
+    }
+  const mesh = shopMeshes.get(id);
+    const rec = labelSprites.get(id);
+    if ((mesh && mesh.userData.microLabel) || (rec && rec.micro)) {
+      if (hoverShopId !== id) hoverShopId = id;
+      show3dTip(id, e);
+    } else if (hoverShopId) hide3dTip();
   });
+  canvas.addEventListener('pointerleave', hide3dTip);
   canvas.addEventListener('pointerup', (e) => {
     if (!active || !ptrDown) return;
     if (ptrMoved < TAP_MOVE_PX) {
@@ -703,7 +755,14 @@ export function initKarta3D(opts) {
     focusShop,
     centerAll,
     isActive: () => active,
-    getView: () => ({ transitioning, heightAnim,  az: controls.getAzimuthalAngle(), polar: controls.getPolarAngle(), dist: camera.position.distanceTo(controls.target) })
+    getView: () => ({
+      transitioning,
+      heightAnim,
+      az: controls.getAzimuthalAngle(),
+      polar: controls.getPolarAngle(),
+      dist: camera.position.distanceTo(controls.target),
+      tgt: [controls.target.x, controls.target.y, controls.target.z]
+    })
   };
 
   btn2d && (btn2d.onclick = () => setActive(false));

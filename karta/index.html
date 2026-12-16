@@ -106,17 +106,21 @@
     <!-- карточка поверх схемы (не уводит страницу вниз при ?popup=) -->
     <section id="kt-card-wrap" class="kt-card-wrap kt-card-wrap--dock" aria-live="polite" hidden>
       <article id="kt-card" class="kt-card kt-card--dock" aria-labelledby="kt-c-title">
+        <button type="button" id="kt-card-mob-resize" class="kt-card__mob-resize" aria-label="Потяните, чтобы изменить высоту карточки"></button>
         <button type="button" id="kt-card-close" class="kt-card__close" aria-label="Закрыть карточку">×</button>
         <div class="kt-card__logo" aria-hidden="true">
           <span id="kt-c-logo-num" class="kt-card__logo-num"></span>
           <small>логотип</small>
         </div>
         <div class="kt-card__body">
-          <div class="kt-card__head">
+          <div class="kt-card__head" id="kt-card-drag">
             <h2 id="kt-c-title" class="kt-card__title"></h2>
             <button type="button" id="kt-c-star" class="kt-star" aria-pressed="false" aria-label="Сохранить помещение" title="Сохранить">☆</button>
-            <span id="kt-c-floor" class="kt-badge kt-badge--floor"></span>
             <span id="kt-c-num" class="kt-badge"></span>
+            <div class="kt-card__winbtns">
+              <button type="button" id="kt-card-max" class="kt-card__winbtn" aria-label="Развернуть на область карты">⛶</button>
+              <button type="button" id="kt-card-restore" class="kt-card__winbtn" aria-label="Вернуть размер окна" hidden>⧉</button>
+            </div>
           </div>
           <div class="kt-card__quick">
             <dl class="kt-card__facts kt-card__facts--mini">
@@ -146,6 +150,7 @@
           </div>
         </div>
         <a id="kt-c-go" class="kt-card__go" href="../magazin/" aria-label="Страница помещения" title="Страница помещения">›</a>
+        <div id="kt-card-resize" class="kt-card__resize" aria-hidden="true"></div>
       </article>
     </section>
 
