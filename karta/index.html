@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+  <meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Карта ТЦ «Вишневый»</title>
@@ -8,19 +9,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=PT+Sans:wght@400;700&display=swap">
   <link rel="stylesheet" href="karta.css">
+  <link rel="stylesheet" href="../common/nav.css">
+  <link rel="stylesheet" href="karta-nav.css">
   <link rel="stylesheet" href="../magaziny/harakter.css">
 </head>
 <body>
 <div id="karta-app" class="kt-app">
 
-  <header class="kt-head">
-    <a href="../" class="kt-logo" aria-label="На главную сайта ТЦ"><img src="img/logo-tekushchiy.png" alt="ТЦ Вишневый" width="120" height="27"></a>
-    <h1 class="kt-head__title">Схема ТЦ</h1>
-    <span class="kt-head__addr">г. Зеленоградск, ул. Волонтёров, 2а</span>
-    <nav class="kt-head__nav" aria-label="Разделы сайта">
+  <header class="mg-head">
+    <button type="button" class="mg-burger" aria-expanded="false" aria-controls="mg-site-nav" aria-label="Открыть меню">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <a href="../" class="mg-logo" aria-label="На главную сайта ТЦ"><img src="img/logo-tekushchiy.png" alt="ТЦ Вишневый" width="120" height="27"></a>
+    <h1 class="mg-head__title">Схема ТЦ</h1>
+    <span class="mg-head__addr">г. Зеленоградск, ул. Волонтёров, 2а</span>
+    <nav class="mg-head__nav" id="mg-site-nav" aria-label="Разделы сайта">
+      <a href="../">Главная</a>
+      <a href="./" aria-current="page">Схема ТЦ</a>
       <a href="../magaziny/">Магазины</a>
       <a href="../arenda/">Арендаторам</a>
+      <a href="../proezd/karta/">Как доехать</a>
       <a href="../vakansii/">Вакансии</a>
+      <a href="../pravila/">Правила для арендаторов</a>
     </nav>
   </header>
 
@@ -122,9 +132,18 @@
     </div>
   </section>
 
-  <footer class="kt-foot">
-    <div class="kt-foot__in">
+  <footer class="mg-foot">
+    <div class="mg-foot__in">
       <span>ТЦ «Вишневый», г. Зеленоградск, ул. Волонтёров, 2а</span>
+      <nav class="mg-foot__nav" aria-label="Разделы сайта">
+        <a href="../">Главная</a>
+        <a href="./" aria-current="page">Схема ТЦ</a>
+        <a href="../magaziny/">Магазины</a>
+        <a href="../arenda/">Арендаторам</a>
+        <a href="../proezd/karta/">Как доехать</a>
+        <a href="../vakansii/">Вакансии</a>
+        <a href="../pravila/">Правила для арендаторов</a>
+      </nav>
       <span>Телефон: 8 (4012) 00-00-00 · Почта: mail@почта.рф</span>
       <a href="../politika-pdn/">Политика обработки персональных данных</a>
     </div>
@@ -135,5 +154,7 @@
 <script src="../magaziny/harakter.js"></script>
 <script src="karta.js"></script>
 <script type="module" src="karta3d.js"></script>
+<script src="../common/nav.js"></script>
+<script src="karta-nav.js"></script>
 </body>
 </html>

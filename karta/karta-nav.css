@@ -1,0 +1,39 @@
+/* Шапка и подвал карты ТЦ — только mg-head/mg-foot, без правил magaziny.css для body/main. */
+.mg-head{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:0 24px;
+  background:#1F2A3A;
+  color:#fff;
+  flex:none;
+}
+.mg-logo{display:flex;align-items:center;text-decoration:none}
+.mg-logo img{height:27px;width:auto;display:block}
+.mg-head__title{margin:0;font-family:"Oswald",system-ui,sans-serif;font-weight:500;font-size:20px;letter-spacing:.08em;text-transform:uppercase}
+.mg-head__addr{font-size:14px;color:#C5CCD6}
+.mg-head__nav a{color:#fff;text-decoration:none;border-bottom:1px solid transparent}
+.mg-head__nav a:hover,.mg-head__nav a[aria-current]{border-bottom-color:#FFD54F}
+
+.mg-foot{background:#1F2A3A;color:#C5CCD6;font-size:13px;padding:22px 24px;flex:none}
+.mg-foot__in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 28px}
+.mg-foot a{color:#fff}
+
+/* Десктоп: нав в строку (на мобиле display задаёт ../common/nav.css). */
+@media (min-width:901px){
+  .mg-head{height:64px}
+  .mg-head__nav{margin-left:auto;display:flex;gap:20px;font-size:15px}
+}
+
+@media (max-width:900px){
+  .mg-logo img{height:24px}
+  .mg-head__title{font-size:16px}
+}
+
+/* Мобильное меню: панель карты уходит вниз под выпадающий список (не перекрывает пункты). */
+@media (max-width:900px){
+  .mg-head.is-nav-open ~ .kt-map .kt-toolbar{
+    top:calc(8px + var(--karta-toolbar-extra-top, 0px));
+    transition:top .2s ease;
+  }
+}
