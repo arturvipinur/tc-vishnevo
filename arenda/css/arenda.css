@@ -1197,6 +1197,12 @@ a:hover {
   display: none;
 }
 
+.arenda-form-status--err {
+  background: #ffebee;
+  border-left-color: #c62828;
+  color: #c62828;
+}
+
 .arenda-submit {
   min-height: 48px;
   min-width: 200px;

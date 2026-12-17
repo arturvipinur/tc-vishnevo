@@ -135,6 +135,10 @@
         </p>
 
         <form id="arenda-rent-form" class="arenda-form" novalidate>
+          <div aria-hidden="true" class="visually-hidden">
+            <label for="arenda_hp_website">Не заполняйте это поле</label>
+            <input type="text" id="arenda_hp_website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
           <section class="arenda-form-section" aria-labelledby="sec-company">
             <h2 id="sec-company">Компания</h2>
             <div class="arenda-form-grid">
@@ -430,6 +434,17 @@
           <section class="arenda-form-section" aria-labelledby="sec-security">
             <h2 id="sec-security" class="visually-hidden">Согласие и защита</h2>
             <div class="arenda-form-grid">
+              <div class="arenda-field arenda-field--full">
+                <label for="antispam_city">В каком городе находится ТЦ «Вишневый»? *</label>
+                <input
+                  type="text"
+                  id="antispam_city"
+                  name="antispam_city"
+                  required
+                  autocomplete="off"
+                  placeholder="Название города"
+                />
+              </div>
               <div class="arenda-field arenda-field--full arenda-consent">
                 <label>
                   <input type="checkbox" id="consent_pdn" name="consent_pdn" required />
@@ -486,9 +501,7 @@
             <p id="form-consent-hint" class="arenda-form-consent-hint" role="alert" hidden>
               Нужно согласие на обработку персональных данных
             </p>
-            <div id="form-draft-status" class="arenda-form-status" role="status" tabindex="-1" hidden>
-              Черновик: отправка ещё не подключена
-            </div>
+            <div id="form-draft-status" class="arenda-form-status" role="status" tabindex="-1" hidden></div>
           </section>
         </form>
 
@@ -627,6 +640,10 @@
       <h2 id="modal-center-title">Написать нам</h2>
       <p>Короткий вопрос по работе ТЦ — не заявка на аренду. Для аренды используйте форму «Заявка на аренду».</p>
       <form id="arenda-feedback-form" novalidate>
+        <div aria-hidden="true" class="visually-hidden">
+          <label for="feedback_hp_website">Не заполняйте</label>
+          <input type="text" id="feedback_hp_website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
         <div class="field">
           <label for="feedback_name">Имя *</label>
           <input type="text" id="feedback_name" name="name" required placeholder="Ваше имя" />
@@ -667,6 +684,8 @@
     </div>
 
     <button type="button" class="arenda-scroll-top" aria-label="Наверх">↑</button>
+    <script src="../js/form-config.js"></script>
+    <script src="../js/form-submit.js"></script>
     <script src="../js/arenda.js"></script>
   </body>
 </html>

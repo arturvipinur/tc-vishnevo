@@ -7,6 +7,7 @@
 
   var roomsByToken = {};
   var parsedFromUrl = [];
+  var isSubmitting = false;
 
   function $(id) {
     return document.getElementById(id);
@@ -129,25 +130,78 @@
     return items;
   }
 
-  function showSuccess(form, save) {
+  function buildSubject(rooms) {
+    if (!rooms.length) return "Заявка на просмотр: помещение не указано";
+    var nums = rooms.map(function (r) {
+      return String(r.number);
+    });
+    if (nums.length === 1) return "Заявка на просмотр: пом. " + nums[0];
+    return "Заявка на просмотр: пом. " + nums.join(", ");
+  }
+
+  function formatRoomsForMail(rooms) {
+    if (!rooms.length) return "не указано";
+    return rooms
+      .map(function (r) {
+        var part = "пом. " + r.number;
+        if (r.area_m2 != null) part += ", " + r.area_m2 + " м²";
+        if (r.tenant) part += " — " + r.tenant;
+        if (!r.known) part += " (нет в каталоге)";
+        return part;
+      })
+      .join("; ");
+  }
+
+  function saveToStorage(record) {
+    try {
+      var arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (!Array.isArray(arr)) arr = [];
+      arr.push(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function showStatus(message, isError) {
+    var status = $("ps-status");
+    if (!status) return;
+    status.hidden = false;
+    status.textContent = message;
+    status.classList.toggle("ps-status--err", !!isError);
+    status.focus();
+  }
+
+  function hideStatus() {
     var status = $("ps-status");
     if (status) {
-      status.hidden = false;
-      status.textContent = STATUS_OK;
-      status.focus();
+      status.hidden = true;
+      status.classList.remove("ps-status--err");
     }
-    if (save) {
-      try {
-        var arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        if (!Array.isArray(arr)) arr = [];
-        arr.push(save);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
-      } catch (e) {
-        /* ignore */
-      }
-    }
+  }
+
+  function showSuccess(form, save) {
+    showStatus(STATUS_OK, false);
+    if (save) saveToStorage(save);
     form.reset();
     renderRoomsList();
+  }
+
+  function buildMailBody(payload) {
+    var fs = window.VishnevoFormSubmit;
+    var body = fs.baseExtras();
+    body._subject = buildSubject(payload.pomeshcheniya);
+    body._honey = "";
+    body["Помещения"] = formatRoomsForMail(payload.pomeshcheniya);
+    body["Имя"] = payload.name;
+    body["Телефон"] = payload.phone;
+    body["Удобная дата и время"] = payload.when || "—";
+    body["Комментарий"] = payload.comment || "—";
+    var src = fs.pageSourceFields();
+    Object.keys(src).forEach(function (k) {
+      body[k] = src[k];
+    });
+    return body;
   }
 
   function initForm() {
@@ -157,10 +211,14 @@
     var consent = $("ps_consent");
     var consentHint = $("ps-consent-hint");
     var consentWrap = consent && consent.closest(".ps-consent");
+    var submitBtn = form.querySelector('button[type="submit"]');
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (isSubmitting) return;
+
       clearErrors(form);
+      hideStatus();
       if (consentHint) consentHint.hidden = true;
       if (consentWrap) consentWrap.classList.remove("is-missing");
 
@@ -200,6 +258,11 @@
         return;
       }
 
+      if (isBot) {
+        showSuccess(form, null);
+        return;
+      }
+
       var payload = {
         pomeshcheniya: collectRoomsForSubmit(),
         name: nameEl.value.trim(),
@@ -209,13 +272,39 @@
         sentAt: new Date().toISOString(),
       };
 
-      // TODO: отправка заявки — почта или Telegram, решит владелец. Сейчас заглушка: только localStorage.
-      if (isBot) {
-        showSuccess(form, null);
+      var fs = window.VishnevoFormSubmit;
+      if (!fs) {
+        showStatus(fs ? fs.ERROR_MSG : "Ошибка конфигурации формы.", true);
         return;
       }
 
-      showSuccess(form, payload);
+      isSubmitting = true;
+      fs.setButtonSubmitting(submitBtn, true);
+
+      fs
+        .submit(buildMailBody(payload))
+        .then(function (result) {
+          isSubmitting = false;
+          fs.setButtonSubmitting(submitBtn, false);
+
+          if (result.ok) {
+            payload.sent = true;
+            showSuccess(form, payload);
+            return;
+          }
+
+          payload.sent = false;
+          if (result.activationPending) payload.activationPending = true;
+          saveToStorage(payload);
+          showStatus(fs.ERROR_MSG, true);
+        })
+        .catch(function () {
+          isSubmitting = false;
+          fs.setButtonSubmitting(submitBtn, false);
+          payload.sent = false;
+          saveToStorage(payload);
+          showStatus(fs.ERROR_MSG, true);
+        });
     });
   }
 

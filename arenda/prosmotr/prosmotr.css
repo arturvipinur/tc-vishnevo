@@ -169,6 +169,10 @@ body.ps-app {
 .ps-status[hidden] {
   display: none !important;
 }
+.ps-status--err {
+  background: #ffebee;
+  color: #c62828;
+}
 .ps-contact {
   margin: 20px 0 0;
   font-size: 14px;
