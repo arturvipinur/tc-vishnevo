@@ -405,7 +405,7 @@
       rect.x + rect.w <= box.maxX - pad && rect.y + rect.h <= box.maxY - pad;
   }
   function placeCalloutNear(rcx, rcy, rhw, rhh, btnW, btnH) {
-    var gap = mob() ? 7 : 9;
+    var gap = mob() ? 6 : 8;
     var cardDirs = [[0, -1], [0, 1], [1, 0], [-1, 0], [0.75, -0.75], [-0.75, -0.75], [0.75, 0.75], [-0.75, 0.75]];
     var best = null, bestScore = Infinity, bestMeta = null;
     for (var i = 0; i < cardDirs.length; i++) {
@@ -414,43 +414,41 @@
       dx /= dl; dy /= dl;
       var edgeDist = aabbRayExtent(rhw, rhh, dx, dy);
       var idealNear = edgeDist + gap + btnH / 2;
-      var idealCx = rcx + dx * idealNear, idealCy = rcy + dy * idealNear;
+      var idealCx = rcx, idealCy = rcy + dy * idealNear;
       var rect = clampBtnRect(idealCx, idealCy, btnW, btnH);
       var drift = Math.hypot(rect.cx - idealCx, rect.cy - idealCy);
+      var xDrift = Math.abs(rect.cx - rcx);
       var nearRoom = Math.hypot(rect.cx - rcx, rect.cy - rcy);
       var overlapRoom = !(rect.x + rect.w < rcx - rhw || rect.x > rcx + rhw ||
         rect.y + rect.h < rcy - rhh || rect.y > rcy + rhh);
       var gapSlack = Math.max(0, nearRoom - idealNear - 6);
-      var score = drift + i * 0.5 + (overlapRoom ? 24 : 0) + gapSlack * 4;
+      var score = drift + xDrift * 6 + i * 0.5 + (overlapRoom ? 24 : 0) + gapSlack * 4;
       if (score < bestScore) {
         bestScore = score;
         best = rect;
         bestMeta = { leadX: rcx, leadY: rcy, halfW: rhw, halfH: rhh };
       }
     }
-    return { rect: best || clampBtnRect(rcx, rcy + rhh + gap + btnH / 2, btnW, btnH), meta: bestMeta };
+    return { rect: best || clampBtnRect(rcx, rcy - rhh - gap - btnH / 2, btnW, btnH), meta: bestMeta };
   }
-  /** 3D: короткая ножка, плашка рядом с крышей (без ухода далеко от здания). */
+  /** 3D: плашка по центру крыши по X, сразу над помещением (без выноски). */
   function placeCalloutNear3d(rcx, rcy, rhw, rhh, btnW, btnH) {
-    var gap = mob() ? 8 : 10;
-    var maxReach = mob() ? 96 : 84;
-    var cardDirs = [[0, -1], [0, 1], [1, 0], [-1, 0], [0.75, -0.75], [-0.75, -0.75], [0.7, 0.65], [-0.7, 0.65]];
+    var gap = mob() ? 6 : 8;
+    var cardDirs = [[0, -1], [0, 1], [0.75, -0.75], [-0.75, -0.75], [1, 0], [-1, 0]];
     var best = null, bestScore = Infinity;
     for (var i = 0; i < cardDirs.length; i++) {
       var dx = cardDirs[i][0], dy = cardDirs[i][1];
       var dl = Math.hypot(dx, dy) || 1;
       dx /= dl; dy /= dl;
       var edgeDist = aabbRayExtent(rhw, rhh, dx, dy);
-      var idealNear = Math.min(edgeDist + gap + btnH / 2, maxReach);
-      var idealCx = rcx + dx * idealNear, idealCy = rcy + dy * idealNear;
+      var idealNear = edgeDist + gap + btnH / 2;
+      var idealCx = rcx, idealCy = rcy + dy * idealNear;
       var rect = clampBtnRect(idealCx, idealCy, btnW, btnH);
       var drift = Math.hypot(rect.cx - idealCx, rect.cy - idealCy);
-      var nearRoom = Math.hypot(rect.cx - rcx, rect.cy - rcy);
+      var xDrift = Math.abs(rect.cx - rcx);
       var overlapRoom = !(rect.x + rect.w < rcx - rhw || rect.x > rcx + rhw ||
         rect.y + rect.h < rcy - rhh || rect.y > rcy + rhh);
-      var gapSlack = Math.max(0, nearRoom - idealNear - 5);
-      var farPenalty = Math.max(0, nearRoom - maxReach - 4) * 10;
-      var score = drift + i * 0.35 + (overlapRoom ? 22 : 0) + gapSlack * 3 + farPenalty;
+      var score = drift + xDrift * 8 + i * 0.35 + (overlapRoom ? 22 : 0);
       if (score < bestScore) { bestScore = score; best = rect; }
     }
     return { rect: best || clampBtnRect(rcx, rcy - rhh - gap - btnH / 2, btnW, btnH) };
@@ -539,10 +537,6 @@
       return { fs: fs, btnW: mob() ? 120 : 128, btnH: mob() ? 40 : 38, twoLine: true };
     }
     ensureMapRoomBtnTwoLineMarkup();
-    if (!mapRoomBtn.hidden) {
-      mapRoomBtn.style.width = '';
-      mapRoomBtn.style.height = '';
-    }
     mapRoomBtn.style.fontSize = fs + 'px';
     mapRoomBtn.classList.add('kt-map-room-btn--twoline');
     mapRoomBtn.classList.remove('kt-map-room-btn--wrap');
@@ -556,7 +550,13 @@
     var domM = mapRoomBtnTwoLineDomMetrics(fs);
     var canvasW = measureMapRoomBtnTwoLineTextPx(fs);
     var domW = domM && domM.textW > 0 ? domM.textW : 0;
-    var textW = Math.max(canvasW, domW);
+    if (domW > 0 && domW + 0.5 < canvasW && mapRoomBtn.style.width) {
+      mapRoomBtn.style.width = '';
+      mapRoomBtn.style.height = '';
+      domM = mapRoomBtnTwoLineDomMetrics(fs);
+      domW = domM && domM.textW > 0 ? domM.textW : 0;
+    }
+    var textW = domW > 0 ? Math.max(canvasW, domW) : canvasW;
     var btnW = Math.ceil(textW + border + sideL + sideR);
     var vert = mapRoomBtnVertMetrics(fs, cs);
     var btnH = domM && domM.btnH > 0 ? Math.max(vert.btnH, domM.btnH) : vert.btnH;
@@ -623,8 +623,6 @@
       btnTypo.fontSizePx = cmIn.fs;
       btnTypo.textLines = 2;
     } else {
-      mapRoomBtn.style.width = '';
-      mapRoomBtn.style.height = '';
       var cmOut = calloutBtnMetrics();
       mapRoomBtn.style.fontSize = cmOut.fs + 'px';
       if (Math.abs(rect.w - cmOut.btnW) > 0.5 || Math.abs(rect.h - cmOut.btnH) > 0.5) {
@@ -641,53 +639,13 @@
     mapRoomBtn.style.top = rect.y + 'px';
     mapRoomBtn.style.width = rect.w + 'px';
     mapRoomBtn.style.height = rect.h + 'px';
-    if (mode === 'callout' && leadAtCenter && window.KartaAPI.is3d() && window.Karta3D && window.Karta3D.measureRoomRoofCenter) {
-      var rf = window.Karta3D.measureRoomRoofCenter(r.id || selected);
-      if (rf) { leadX = rf.x; leadY = rf.y; }
-    }
-    if (mode === 'callout' && mapRoomLeadLine && mapRoomLead) {
-      var vb = vpRect();
-      var vw = Math.max(1, Math.round(vb.width)), vh = Math.max(1, Math.round(vb.height));
-      mapRoomLead.setAttribute('viewBox', '0 0 ' + vw + ' ' + vh);
-      mapRoomLead.setAttribute('preserveAspectRatio', 'none');
-      var rhw = leadHalfW > 0 ? leadHalfW : 10, rhh = leadHalfH > 0 ? leadHalfH : 8;
-      var bx = rect.cx, by = rect.cy;
-      var toRoomX = leadX - bx, toRoomY = leadY - by;
-      var tl = Math.hypot(toRoomX, toRoomY) || 1;
-      var tdx = toRoomX / tl, tdy = toRoomY / tl;
-      var sx, sy;
-      if (leadAtCenter) {
-        sx = leadX;
-        sy = leadY;
-      } else {
-        var edgeDist = aabbRayExtent(rhw, rhh, tdx, tdy);
-        sx = leadX + tdx * edgeDist;
-        sy = leadY + tdy * edgeDist;
-      }
-      var bhw = rect.w / 2, bhh = rect.h / 2;
-      var btnEdge = aabbRayExtent(bhw, bhh, tdx, tdy);
-      var leadPad = 1.5;
-      var ex = bx + tdx * (btnEdge + leadPad);
-      var ey = by + tdy * (btnEdge + leadPad);
-      mapRoomLeadLine.setAttribute('points', sx + ',' + sy + ' ' + ex + ',' + ey);
-      setLeadHidden(false);
-    } else setLeadHidden(true);
+    setLeadHidden(true);
     mapRoomUi.hidden = false;
     mapRoomBtn.hidden = false;
-    var leadInfo = { leadVisible: false, leadLen: 0, calloutGap: 0 };
-    if (mode === 'callout' && mapRoomLead && !leadIsHidden() && mapRoomLeadLine) {
-      leadInfo.leadVisible = true;
-      var pts = mapRoomLeadLine.getAttribute('points') || '';
-      var nums = pts.trim().split(/[\s,]+/).map(Number).filter(function (n) { return !isNaN(n); });
-      if (nums.length >= 4) leadInfo.leadLen = Math.round(Math.hypot(nums[2] - nums[0], nums[3] - nums[1]));
-      var toRoomX = leadX - rect.cx, toRoomY = leadY - rect.cy;
-      var tln = Math.hypot(toRoomX, toRoomY) || 1;
-      var rhwL = leadHalfW > 0 ? leadHalfW : 10;
-      var edgeD = aabbRayExtent(rhwL, leadHalfH > 0 ? leadHalfH : 8, toRoomX / tln, toRoomY / tln);
-      var btnHalf = aabbRayExtent(rect.w / 2, rect.h / 2, toRoomX / tln, toRoomY / tln);
-      leadInfo.calloutGap = Math.round(Math.max(0, tln - edgeD - btnHalf - 1.5));
-    }
-    window.KartaAPI._mapRoomState = Object.assign({ visible: true, href: mapRoomBtn.href, mode: mode }, leadInfo, btnTypo);
+    window.KartaAPI._mapRoomState = Object.assign(
+      { visible: true, href: mapRoomBtn.href, mode: mode, leadVisible: false, leadLen: 0, calloutGap: 0 },
+      btnTypo
+    );
   }
   function clampBtnInsideBox(cx, cy, bw, bh, box) {
     var x = cx - bw / 2, y = cy - bh / 2;
@@ -744,12 +702,16 @@
     var cm3d = calloutBtnMetrics();
     var btnW = cm3d.btnW;
     var btnH = cm3d.btnH;
-    var screenH = m ? Math.max(m.halfW, m.halfH) : 24;
-    var placeCap = screenH > 90 ? 36 : 56;
-    var rhw = Math.min(Math.max(6, m ? m.halfW : 18), placeCap);
-    var rhh = Math.min(Math.max(5, m ? m.halfH : 12), Math.min(42, placeCap));
-    var po = placeCalloutNear3d(rcx, rcy, rhw, rhh, btnW, btnH);
-    applyMapRoomBtnLayout(po.rect, 'callout', rcx, rcy, r, rhw, rhh, true);
+    var gap3d = mob() ? 6 : 8;
+    var rhw = m ? m.halfW : 18;
+    var rhh = m ? m.halfH : 12;
+    var rect;
+    if (m && m.minY != null && !isNaN(m.minY)) {
+      rect = clampBtnRect(rcx, m.minY - gap3d - btnH / 2, btnW, btnH);
+    } else {
+      rect = placeCalloutNear3d(rcx, rcy, rhw, rhh, btnW, btnH).rect;
+    }
+    applyMapRoomBtnLayout(rect, 'callout', rcx, rcy, r, rhw, rhh, true);
   }
   function updateMapRoomBtn() {
     if (!mapRoomUi || !mapRoomBtn) return;
