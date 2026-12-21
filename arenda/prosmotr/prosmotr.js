@@ -2,7 +2,6 @@
   "use strict";
 
   var STORAGE_KEY = "vishnevo-prosmotr-zayavki";
-  var ANTISPAM_ANSWER = "зеленоградск";
   var STATUS_OK = "Заявка принята, мы свяжемся с вами";
 
   var roomsByToken = {};
@@ -11,13 +10,6 @@
 
   function $(id) {
     return document.getElementById(id);
-  }
-
-  function normalizeCity(value) {
-    return String(value || "")
-      .trim()
-      .toLowerCase()
-      .replace(/ё/g, "е");
   }
 
   function indexRooms(rooms) {
@@ -243,13 +235,6 @@
       if (phoneEl && !phoneEl.value.trim()) {
         showFieldError(phoneEl.closest(".ps-field"), "Укажите телефон");
         phoneEl.focus();
-        return;
-      }
-
-      var cityEl = $("ps_antispam_city");
-      if (!isBot && cityEl && normalizeCity(cityEl.value) !== ANTISPAM_ANSWER) {
-        showFieldError(cityEl.closest(".ps-field"), "Укажите город, в котором находится ТЦ «Вишневый».");
-        cityEl.focus();
         return;
       }
 

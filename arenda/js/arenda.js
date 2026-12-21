@@ -2,7 +2,6 @@
   "use strict";
 
   var COOKIE_KEY = "vishnevyy-cookie-ok";
-  var ANTISPAM_ANSWER = "зеленоградск";
   var STATUS_OK = "Заявка принята, мы свяжемся с вами";
   var rentSubmitting = false;
   var feedbackSubmitting = false;
@@ -55,13 +54,6 @@
     "req_anchor",
     "consent_info_optional",
   ];
-
-  function normalizeCity(value) {
-    return String(value || "")
-      .trim()
-      .toLowerCase()
-      .replace(/ё/g, "е");
-  }
 
   function qs(sel, root) {
     return (root || document).querySelector(sel);
@@ -419,16 +411,6 @@
       var areaTo = parseFloat(qs("#area_to", form).value, 10);
       if (!isNaN(areaFrom) && !isNaN(areaTo) && areaFrom > areaTo) {
         showFieldError(qs("#area_to", form).closest(".arenda-field"), "Значение «от» не может быть больше значения «до».");
-        return;
-      }
-
-      var cityField = qs("#antispam_city", form);
-      if (cityField && normalizeCity(cityField.value) !== ANTISPAM_ANSWER) {
-        showFieldError(
-          cityField.closest(".arenda-field"),
-          "Укажите город, в котором находится ТЦ «Вишневый»."
-        );
-        cityField.focus();
         return;
       }
 
