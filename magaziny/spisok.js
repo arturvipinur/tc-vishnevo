@@ -1,13 +1,12 @@
-/* Список «Магазины»: карточки помещений, поиск, фильтры по категории, этажу и статусу. */
+/* Список «Магазины»: карточки помещений, поиск, фильтры по категории и статусу. */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var BASE = '../', M = window.MG;
-  var q = '', fCat = '', fFloor = '', fStatus = '';
+  var q = '', fCat = '', fStatus = '';
 
   function cats(r) { var t = M.tenant(r); return t && t.categories ? t.categories : []; }
   function match(r) {
-    if (fFloor && r.floor !== fFloor) return false;
     if (fStatus && r.status !== fStatus) return false;
     if (fCat && cats(r).indexOf(fCat) < 0) return false;
     if (!q) return true;
@@ -57,11 +56,8 @@
   }
   M.load(BASE).then(function () {
     fillCats();
-    var qs = new URLSearchParams(location.search);
-    if (qs.get('floor') === 'p' || qs.get('floor') === '1') { fFloor = qs.get('floor'); $('mg-floor').value = fFloor; }
     $('mg-q').oninput = function () { q = this.value.trim(); render(); };
     $('mg-cat').onchange = function () { fCat = this.value; render(); };
-    $('mg-floor').onchange = function () { fFloor = this.value; render(); };
     $('mg-status').onchange = function () { fStatus = this.value; render(); };
     render();
   }).catch(function (e) { console.error('Магазины: не загрузились данные', e); $('mg-err').hidden = false; });
