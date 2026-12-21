@@ -1,8 +1,16 @@
 /**
- * Конфигурация FormSubmit (задача 83).
- * После активации формы в почте vbh.life@mail.ru замените formsubmitEndpointId
- * на случайный идентификатор из письма FormSubmit (вместо адреса e-mail).
+ * Конфигурация отправки заявок через Web3Forms (задача 84).
+ *
+ * Как получить web3formsAccessKey:
+ * 1. Откройте https://web3forms.com
+ * 2. В форме «Create your Access Key» введите почту получателя заявок
+ * 3. Подтвердите письмо — в нём будет Access Key (публичный, его можно вставлять в код страницы)
+ * 4. Вставьте ключ в поле web3formsAccessKey ниже (в кавычках).
+ *
+ * Пока ключ пустой, формы не отправляют запросы и показывают сообщение о том, что приём ещё не подключён.
  */
 window.VISHNEVO_FORM_CONFIG = {
-  formsubmitEndpointId: "vbh.life@mail.ru",
+  web3formsAccessKey: "",
+  /** Тайм-аут ожидания ответа api.web3forms.com, мс (по умолчанию 20 с). */
+  timeoutMs: 20000,
 };

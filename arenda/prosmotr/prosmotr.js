@@ -284,26 +284,23 @@
       fs
         .submit(buildMailBody(payload))
         .then(function (result) {
-          isSubmitting = false;
-          fs.setButtonSubmitting(submitBtn, false);
-
           if (result.ok) {
             payload.sent = true;
             showSuccess(form, payload);
             return;
           }
-
           payload.sent = false;
-          if (result.activationPending) payload.activationPending = true;
+          saveToStorage(payload);
+          showStatus(fs.messageForResult(result) || fs.ERROR_MSG, true);
+        })
+        .catch(function () {
+          payload.sent = false;
           saveToStorage(payload);
           showStatus(fs.ERROR_MSG, true);
         })
-        .catch(function () {
+        .finally(function () {
           isSubmitting = false;
           fs.setButtonSubmitting(submitBtn, false);
-          payload.sent = false;
-          saveToStorage(payload);
-          showStatus(fs.ERROR_MSG, true);
         });
     });
   }

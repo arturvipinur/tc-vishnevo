@@ -476,20 +476,20 @@
       fs
         .submit(buildRentMailBody(form))
         .then(function (result) {
-          rentSubmitting = false;
-          fs.setButtonSubmitting(submitBtn, false);
           if (result.ok) {
             setFormStatus(status, STATUS_OK, false);
             form.reset();
             applyVendingFields(form, tipSelect ? tipSelect.value : "");
             return;
           }
-          setFormStatus(status, fs.ERROR_MSG, true);
+          setFormStatus(status, fs.messageForResult(result) || fs.ERROR_MSG, true);
         })
         .catch(function () {
+          setFormStatus(status, fs.ERROR_MSG, true);
+        })
+        .finally(function () {
           rentSubmitting = false;
           fs.setButtonSubmitting(submitBtn, false);
-          setFormStatus(status, fs.ERROR_MSG, true);
         });
     });
   }
@@ -581,20 +581,20 @@
       fs
         .submit(buildFeedbackMailBody(form))
         .then(function (result) {
-          feedbackSubmitting = false;
-          fs.setButtonSubmitting(submitBtn, false);
           if (result.ok) {
             form.reset();
             closeAllModals();
             window.alert(STATUS_OK);
             return;
           }
-          window.alert(fs.ERROR_MSG);
+          window.alert(fs.messageForResult(result) || fs.ERROR_MSG);
         })
         .catch(function () {
+          window.alert(fs.ERROR_MSG);
+        })
+        .finally(function () {
           feedbackSubmitting = false;
           fs.setButtonSubmitting(submitBtn, false);
-          window.alert(fs.ERROR_MSG);
         });
     });
   }
