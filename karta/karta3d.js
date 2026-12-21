@@ -144,7 +144,9 @@ export function initKarta3D(opts) {
     const d = fitDist();
     controls.minDistance = Math.max(60, d * 0.22);
     controls.maxDistance = Math.max(controls.minDistance + 100, d * 3.2);
-    controls.maxTargetRadius = floorKey === 'all' ? 1200 : 400;
+    // Цель камеры — центр сцены (0,0,0) после сдвига root; помещения до ~½ диагонали плана.
+    const planReach = Math.hypot(bounds.w, bounds.h) * 0.55;
+    controls.maxTargetRadius = Math.max(floorKey === 'all' ? 1200 : 0, planReach, 1100);
   }
 
   const raycaster = new THREE.Raycaster();
@@ -446,6 +448,7 @@ export function initKarta3D(opts) {
     return floorKey === 'all' ? new THREE.Vector3(-175, 0, 920) : new THREE.Vector3(0, 0, 0);
   }
   function setupCamera() {
+    if (active) applyViewInsets();
     const tilt = (50 * Math.PI) / 180;
     const dist = fitDist();
     const topPos = new THREE.Vector3(0, dist * 1.05, 0.001);
@@ -579,7 +582,7 @@ export function initKarta3D(opts) {
 
   function alignFocusToVisible(id, attempt, done) {
     const m = measureRoomCenter3d(id);
-    if (!m || attempt > 20) {
+    if (!m || attempt > 24) {
       if (done) done();
       return;
     }
@@ -789,6 +792,17 @@ export function initKarta3D(opts) {
     };
   }
 
+  /** Центр плана в видимой области: на 1/П — origin сцены, на «Все» — homeTgt(). */
+  function measureSceneCenter3d() {
+    if (!active) return null;
+    const pt = projectMeshToViewport(homeTgt());
+    const vr = api.getVisibleMapRect ? api.getVisibleMapRect() : { centerX: vp.getBoundingClientRect().width / 2, centerY: vp.getBoundingClientRect().height / 2 };
+    return {
+      sceneX: pt.x, sceneY: pt.y, visX: vr.centerX, visY: vr.centerY,
+      dx: pt.x - vr.centerX, dy: pt.y - vr.centerY
+    };
+  }
+
   function pickShop(clientX, clientY) {
     const r = canvas.getBoundingClientRect();
     pointer.x = ((clientX - r.left) / r.width) * 2 - 1;
@@ -939,6 +953,7 @@ export function initKarta3D(opts) {
     centerAll,
     syncViewportInsets: applyViewInsets,
     measureRoomCenter: measureRoomCenter3d,
+    measureSceneCenter: measureSceneCenter3d,
     measureRoomScreenBox: measureRoomScreenBox3d,
     setRoutePath,
     isActive: () => active,
