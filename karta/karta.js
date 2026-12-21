@@ -735,14 +735,35 @@
   }
   function startMapBtnDrag(e, href) {
     if (mapBtnDrag) return;
-    mapBtnDrag = { x: e.clientX, y: e.clientY, moved: 0, last: local(e), href: href || mapRoomBtn.href };
+    mapBtnDrag = {
+      x: e.clientX, y: e.clientY, downX: e.clientX, downY: e.clientY,
+      moved: 0, last: local(e), href: href || mapRoomBtn.href,
+      ptr: {
+        pointerId: e.pointerId, pointerType: e.pointerType,
+        button: e.button, isPrimary: e.isPrimary
+      },
+      canvasDown: false
+    };
+  }
+  function ensureMapBtnCanvasPtrDown(e) {
+    if (!mapBtnDrag || mapBtnDrag.canvasDown || !window.KartaAPI.is3d()) return;
+    mapBtnDrag.canvasDown = true;
+    var p = mapBtnDrag.ptr || e;
+    forwardPtrToCanvas({
+      clientX: mapBtnDrag.downX, clientY: mapBtnDrag.downY,
+      pointerId: p.pointerId != null ? p.pointerId : e.pointerId,
+      pointerType: p.pointerType || e.pointerType,
+      button: p.button != null ? p.button : e.button,
+      buttons: 1, isPrimary: p.isPrimary != null ? p.isPrimary : e.isPrimary
+    }, 'pointerdown');
   }
   function moveMapBtnDrag(e) {
     if (!mapBtnDrag) return;
     mapBtnDrag.moved += Math.abs(e.clientX - mapBtnDrag.x) + Math.abs(e.clientY - mapBtnDrag.y);
     mapBtnDrag.x = e.clientX; mapBtnDrag.y = e.clientY;
     if (window.KartaAPI.is3d()) {
-      forwardPtrToCanvas(e, 'pointermove');
+      if (mapBtnDrag.moved >= PAN_TAP) ensureMapBtnCanvasPtrDown(e);
+      if (mapBtnDrag.canvasDown) forwardPtrToCanvas(e, 'pointermove');
       return;
     }
     var p = local(e);
@@ -753,25 +774,25 @@
   }
   function endMapBtnDrag(e, usePointer) {
     if (!mapBtnDrag) return;
-    if (mapBtnDrag.moved >= PAN_TAP) mapBtnSuppressClick = true;
+    var wasPan = mapBtnDrag.moved >= PAN_TAP;
+    if (wasPan) mapBtnSuppressClick = true;
     if (usePointer && e.pointerId != null) {
       try { mapRoomBtn.releasePointerCapture(e.pointerId); } catch (err) { /* noop */ }
-      if (window.KartaAPI.is3d()) forwardPtrToCanvas(e, 'pointerup');
+      if (window.KartaAPI.is3d() && mapBtnDrag.canvasDown) forwardPtrToCanvas(e, 'pointerup');
     }
     mapBtnDrag = null;
   }
   if (mapRoomBtn) {
     mapRoomBtn.addEventListener('pointerdown', function (e) {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
-      e.preventDefault();
       e.stopPropagation();
       startMapBtnDrag(e);
       mapRoomBtn.setPointerCapture(e.pointerId);
-      if (window.KartaAPI.is3d()) forwardPtrToCanvas(e, 'pointerdown');
     });
     mapRoomBtn.addEventListener('pointermove', function (e) {
       if (!mapBtnDrag) return;
       moveMapBtnDrag(e);
+      if (mapBtnDrag.moved >= PAN_TAP) e.preventDefault();
     });
     mapRoomBtn.addEventListener('pointerup', function (e) { endMapBtnDrag(e, true); });
     mapRoomBtn.addEventListener('pointercancel', function (e) { endMapBtnDrag(e, true); });
@@ -814,8 +835,11 @@
     mapRoomBtn.addEventListener('click', function (e) {
       if (mapBtnSuppressClick) {
         e.preventDefault();
+        e.stopPropagation();
         mapBtnSuppressClick = false;
+        return;
       }
+      e.stopPropagation();
     });
   }
   window.KartaAPI.updateMapRoomBtn = updateMapRoomBtn;
