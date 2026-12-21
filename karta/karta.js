@@ -233,7 +233,7 @@
     e.preventDefault();
   });
   vp.addEventListener('pointerdown', function (e) {
-    if (e.target && e.target.closest && (e.target.closest('.kt-toolbar') || e.target.closest('.kt-legend'))) return;
+    if (e.target && e.target.closest && (e.target.closest('.kt-toolbar') || e.target.closest('.kt-legend') || e.target.closest('#kt-card-wrap'))) return;
     if (window.KartaAPI.is3d()) return;
     if (!mapPointerStartsPan(e)) return;
     if (e.button === 1 || e.button === 2) e.preventDefault();
@@ -430,6 +430,31 @@
     }
     return { rect: best || clampBtnRect(rcx, rcy + rhh + gap + btnH / 2, btnW, btnH), meta: bestMeta };
   }
+  /** 3D: короткая ножка, плашка рядом с крышей (без ухода далеко от здания). */
+  function placeCalloutNear3d(rcx, rcy, rhw, rhh, btnW, btnH) {
+    var gap = mob() ? 8 : 10;
+    var maxReach = mob() ? 96 : 84;
+    var cardDirs = [[0, -1], [0, 1], [1, 0], [-1, 0], [0.75, -0.75], [-0.75, -0.75], [0.7, 0.65], [-0.7, 0.65]];
+    var best = null, bestScore = Infinity;
+    for (var i = 0; i < cardDirs.length; i++) {
+      var dx = cardDirs[i][0], dy = cardDirs[i][1];
+      var dl = Math.hypot(dx, dy) || 1;
+      dx /= dl; dy /= dl;
+      var edgeDist = aabbRayExtent(rhw, rhh, dx, dy);
+      var idealNear = Math.min(edgeDist + gap + btnH / 2, maxReach);
+      var idealCx = rcx + dx * idealNear, idealCy = rcy + dy * idealNear;
+      var rect = clampBtnRect(idealCx, idealCy, btnW, btnH);
+      var drift = Math.hypot(rect.cx - idealCx, rect.cy - idealCy);
+      var nearRoom = Math.hypot(rect.cx - rcx, rect.cy - rcy);
+      var overlapRoom = !(rect.x + rect.w < rcx - rhw || rect.x > rcx + rhw ||
+        rect.y + rect.h < rcy - rhh || rect.y > rcy + rhh);
+      var gapSlack = Math.max(0, nearRoom - idealNear - 5);
+      var farPenalty = Math.max(0, nearRoom - maxReach - 4) * 10;
+      var score = drift + i * 0.35 + (overlapRoom ? 22 : 0) + gapSlack * 3 + farPenalty;
+      if (score < bestScore) { bestScore = score; best = rect; }
+    }
+    return { rect: best || clampBtnRect(rcx, rcy - rhh - gap - btnH / 2, btnW, btnH) };
+  }
   var _insideBtnMeasureCtx;
   function insideBtnHorizPad() {
     if (!mapRoomBtn) return mob() ? 19 : 17;
@@ -478,7 +503,7 @@
     }
     window.KartaAPI._mapRoomState = { visible: false };
   }
-  function applyMapRoomBtnLayout(rect, mode, leadX, leadY, r, leadHalfW, leadHalfH) {
+  function applyMapRoomBtnLayout(rect, mode, leadX, leadY, r, leadHalfW, leadHalfH, leadAtCenter) {
     if (!mapRoomUi || !mapRoomBtn) return;
     mapRoomBtn.href = pomHref(r);
     mapRoomBtn.setAttribute('aria-label', 'Информация по помещению ' + roomTitle(r));
@@ -498,9 +523,15 @@
       var toRoomX = leadX - bx, toRoomY = leadY - by;
       var tl = Math.hypot(toRoomX, toRoomY) || 1;
       var tdx = toRoomX / tl, tdy = toRoomY / tl;
-      var edgeDist = aabbRayExtent(rhw, rhh, tdx, tdy);
-      var sx = leadX + tdx * edgeDist;
-      var sy = leadY + tdy * edgeDist;
+      var sx, sy;
+      if (leadAtCenter) {
+        sx = leadX;
+        sy = leadY;
+      } else {
+        var edgeDist = aabbRayExtent(rhw, rhh, tdx, tdy);
+        sx = leadX + tdx * edgeDist;
+        sy = leadY + tdy * edgeDist;
+      }
       var bhw = rect.w / 2, bhh = rect.h / 2;
       var btnEdge = aabbRayExtent(bhw, bhh, tdx, tdy);
       var leadPad = 1.5;
@@ -583,16 +614,19 @@
   }
   function layoutMapRoomBtn3d(r) {
     var m = window.Karta3D && window.Karta3D.measureRoomScreenBox ? window.Karta3D.measureRoomScreenBox(selected) : null;
+    var roof = window.Karta3D && window.Karta3D.measureRoomRoofCenter ? window.Karta3D.measureRoomRoofCenter(selected) : null;
     if (!m && window.Karta3D && window.Karta3D.measureRoomCenter) {
       var c = window.Karta3D.measureRoomCenter(selected);
       if (c) m = { cx: c.roomX, cy: c.roomY, halfW: 18, halfH: 12 };
     }
-    if (!m) { hideMapRoomBtn(); return; }
+    if (!m && !roof) { hideMapRoomBtn(); return; }
+    var rcx = roof ? roof.x : m.cx, rcy = roof ? roof.y : m.cy;
     var btnW = mob() ? 168 : 142;
     var btnH = mob() ? 40 : 26;
-    var rhw = Math.max(6, m.halfW || 18), rhh = Math.max(5, m.halfH || 12);
-    var po = placeCalloutNear(m.cx, m.cy, rhw, rhh, btnW, btnH);
-    applyMapRoomBtnLayout(po.rect, 'callout', m.cx, m.cy, r, rhw, rhh);
+    var rhw = Math.min(Math.max(6, m ? m.halfW : 18), 56);
+    var rhh = Math.min(Math.max(5, m ? m.halfH : 12), 42);
+    var po = placeCalloutNear3d(rcx, rcy, rhw, rhh, btnW, btnH);
+    applyMapRoomBtnLayout(po.rect, 'callout', rcx, rcy, r, rhw, rhh, true);
   }
   function updateMapRoomBtn() {
     if (!mapRoomUi || !mapRoomBtn) return;
@@ -858,12 +892,12 @@
   var cardWin = (function () {
     var dragEl = $('kt-card-drag'), resizeEl = $('kt-card-resize'), mobResize = $('kt-card-mob-resize');
     var btnMax = $('kt-card-max'), btnRestore = $('kt-card-restore');
-    var state = null, beforeMax = null, dragging = null;
-    var DEF_W = 450, MIN_W = 300, MIN_H = 220, PAD = 12;
+    var state = null, beforeMax = null, dragging = null, pendingMove = null;
+    var DEF_W = 450, MIN_W = 300, MIN_H = 220, PAD = 12, KEEP = 80, MOVE_THRESH = 4;
 
     function bounds() {
-      if (!mapBox) return { w: 800, h: 600 };
-      var r = mapBox.getBoundingClientRect();
+      if (!vp) return { w: 800, h: 600 };
+      var r = vp.getBoundingClientRect();
       return { w: r.width, h: r.height };
     }
     function defDesktop() {
@@ -887,8 +921,12 @@
       if (st.max) return { x: PAD, y: PAD, w: Math.max(MIN_W, b.w - PAD * 2), h: Math.max(MIN_H, b.h - PAD * 2), mobH: null, max: true };
       var w = Math.max(MIN_W, Math.min(st.w, b.w - PAD * 2));
       var h = Math.max(MIN_H, Math.min(st.h, b.h - PAD * 2));
-      var x = Math.max(PAD, Math.min(st.x, b.w - w - PAD));
-      var y = Math.max(PAD, Math.min(st.y, b.h - h - PAD));
+      var minX = -(w - KEEP);
+      var maxX = b.w - KEEP;
+      var minY = 0;
+      var maxY = b.h - KEEP;
+      var x = Math.max(minX, Math.min(st.x, maxX));
+      var y = Math.max(minY, Math.min(st.y, maxY));
       return { x: x, y: y, w: w, h: h, mobH: null, max: false };
     }
     function apply(st) {
@@ -940,18 +978,34 @@
       var r = mapBox.getBoundingClientRect();
       return [e.clientX - r.left, e.clientY - r.top];
     }
+    function dragExempt(t) {
+      if (!t || !t.closest) return true;
+      return !!t.closest('button,a,input,textarea,select,label,.kt-star,.kt-card__winbtns,.kt-card__close,.kt-card__resize,.kt-card__mob-resize,.kt-card__go,[contenteditable]');
+    }
+    function bodyScrollbarHit(e) {
+      var body = e.target.closest ? e.target.closest('.kt-card__body') : null;
+      if (!body || body.scrollHeight <= body.clientHeight + 2) return false;
+      var br = body.getBoundingClientRect();
+      return e.clientX > br.right - 18;
+    }
+    function setGrabbing(on) {
+      if (cardWrap) cardWrap.classList.toggle('kt-card--grabbing', !!on);
+    }
     function startDrag(e) {
       if (mob() || !state || state.max) return;
-      if (e.target.closest && e.target.closest('button,a,input,textarea,.kt-star,.kt-card__winbtns')) return;
-      dragging = { kind: 'move', sx: e.clientX, sy: e.clientY, ox: state.x, oy: state.y };
-      if (dragEl) dragEl.setPointerCapture(e.pointerId);
+      if (dragExempt(e.target)) return;
+      if (bodyScrollbarHit(e)) return;
+      pendingMove = { sx: e.clientX, sy: e.clientY, ox: state.x, oy: state.y, pid: e.pointerId };
+      if (cardEl) cardEl.setPointerCapture(e.pointerId);
       e.preventDefault();
+      e.stopPropagation();
     }
     function startResize(e) {
       if (mob() || !state || state.max) return;
       dragging = { kind: 'resize', sx: e.clientX, sy: e.clientY, ow: state.w, oh: state.h, ox: state.x, oy: state.y };
       resizeEl.setPointerCapture(e.pointerId);
       e.preventDefault();
+      e.stopPropagation();
     }
     function startMobResize(e) {
       if (!mob() || !state) return;
@@ -974,18 +1028,37 @@
       }
     }
     function endDrag() {
+      pendingMove = null;
+      setGrabbing(false);
       if (!dragging) return;
+      var wasMove = dragging.kind === 'move';
       dragging = null;
       persist();
-      if (selected) requestAnimationFrame(function () { refocusRoomForCard(false); });
+      if (wasMove && selected) requestAnimationFrame(function () { refocusRoomForCard(false); });
+    }
+    function onCardPtrMove(e) {
+      if (!state) return;
+      if (pendingMove && pendingMove.pid === e.pointerId) {
+        var dx0 = e.clientX - pendingMove.sx, dy0 = e.clientY - pendingMove.sy;
+        if (!dragging) {
+          if (Math.hypot(dx0, dy0) < MOVE_THRESH) return;
+          dragging = { kind: 'move', sx: pendingMove.sx, sy: pendingMove.sy, ox: pendingMove.ox, oy: pendingMove.oy };
+          pendingMove = null;
+          setGrabbing(true);
+        }
+      }
+      if (dragging && dragging.kind === 'move') {
+        moveDrag(e);
+        e.stopPropagation();
+      }
     }
     /* interact.js отключён (правка 2): e.dx/e.dy — приращение за кадр, а не от старта жеста — карточка «залипала».
        Свои pointer-обработчики (clientX/Y от точки нажатия) работают стабильно на ПК и touch. */
-    if (dragEl) {
-      dragEl.addEventListener('pointerdown', startDrag);
-      dragEl.addEventListener('pointermove', function (e) { if (dragging && dragging.kind === 'move') moveDrag(e); });
-      dragEl.addEventListener('pointerup', endDrag);
-      dragEl.addEventListener('pointercancel', endDrag);
+    if (cardEl) {
+      cardEl.addEventListener('pointerdown', startDrag);
+      cardEl.addEventListener('pointermove', onCardPtrMove);
+      cardEl.addEventListener('pointerup', function (e) { endDrag(); e.stopPropagation(); });
+      cardEl.addEventListener('pointercancel', endDrag);
     }
     if (resizeEl) {
       resizeEl.addEventListener('pointerdown', startResize);

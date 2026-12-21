@@ -748,6 +748,26 @@ export function initKarta3D(opts) {
     };
   }
 
+  /** Центр верхней грани (крыши) помещения в координатах #kt-viewport. */
+  function measureRoomRoofCenter3d(id) {
+    const mesh = shopMeshes.get(id);
+    if (!mesh || !active) return null;
+    mesh.updateWorldMatrix(true, false);
+    mesh.geometry.computeBoundingBox();
+    const bb = mesh.geometry.boundingBox;
+    if (!bb) return null;
+    const lx = (bb.min.x + bb.max.x) * 0.5;
+    const lz = (bb.min.z + bb.max.z) * 0.5;
+    const localTop = new THREE.Vector3(lx, bb.max.y, lz);
+    const worldTop = localTop.applyMatrix4(mesh.matrixWorld);
+    if (api.getShopWorldCenter && floorKey !== 'all') {
+      const foot = shopFootWorldXZ(id, mesh);
+      worldTop.x = foot.x;
+      worldTop.z = foot.z;
+    }
+    return projectMeshToViewport(worldTop);
+  }
+
   function measureRoomScreenBox3d(id) {
     const mesh = shopMeshes.get(id);
     if (!mesh || !active) return null;
@@ -772,8 +792,9 @@ export function initKarta3D(opts) {
       minY = Math.min(minY, scr[i].y);
       maxY = Math.max(maxY, scr[i].y);
     }
-    const cx = (minX + maxX) / 2;
-    const cy = (minY + maxY) / 2;
+    const roof = measureRoomRoofCenter3d(id);
+    const cx = roof ? roof.x : (minX + maxX) / 2;
+    const cy = roof ? roof.y : (minY + maxY) / 2;
     return {
       cx, cy, minX, minY, maxX, maxY,
       halfW: Math.max(6, (maxX - minX) / 2),
@@ -955,6 +976,7 @@ export function initKarta3D(opts) {
     measureRoomCenter: measureRoomCenter3d,
     measureSceneCenter: measureSceneCenter3d,
     measureRoomScreenBox: measureRoomScreenBox3d,
+    measureRoomRoofCenter: measureRoomRoofCenter3d,
     setRoutePath,
     isActive: () => active,
     getView: () => ({

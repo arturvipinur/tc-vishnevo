@@ -164,7 +164,9 @@ a{color:inherit}
   .kt-card--dock .kt-card__more-btn{display:none}
   .kt-card--dock .kt-card__go{margin:12px 14px 12px 0;width:40px;height:40px;font-size:26px;line-height:36px;align-self:center;flex:none}
   .kt-card__head--drag,.kt-card__head#kt-card-drag{cursor:grab;user-select:none;touch-action:none}
-  .kt-card__head#kt-card-drag:active{cursor:grabbing}
+  .kt-card--dock .kt-card__logo{cursor:grab;user-select:none;touch-action:none}
+  .kt-card-wrap--dock.kt-card--grabbing,.kt-card-wrap--dock.kt-card--grabbing .kt-card__head,.kt-card-wrap--dock.kt-card--grabbing .kt-card__logo{cursor:grabbing}
+  .kt-card--dock .kt-card__winbtns button,.kt-card__close,.kt-card__go,.kt-card--dock a.kt-btn,.kt-card--dock button.kt-btn{cursor:pointer}
   .kt-card__winbtns{margin-left:auto;display:flex;gap:4px;flex:none}
   .kt-card__winbtn{width:28px;height:28px;border:1px solid #D5D9E0;border-radius:6px;background:#fff;color:#475063;font-size:14px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center}
   .kt-card__winbtn:hover{background:#F2F4F7}
