@@ -62,9 +62,15 @@ a{color:inherit}
 }
 .kt-map-room-btn:hover{background:#F2C722}
 .kt-map-room-btn.kt-map-room-btn--wrap{white-space:normal;line-height:1.12}
+.kt-map-room-btn.kt-map-room-btn--twoline{
+  flex-direction:column;white-space:normal;line-height:1.12;
+  padding:4px 14px;
+}
+.kt-map-room-btn__ln{display:block;width:100%;text-align:center;white-space:nowrap}
 .kt-map-room-ui--inside .kt-map-room-btn{max-width:100%}
 @media (max-width:760px){
   .kt-map-room-btn{font-size:12px;padding:6px 8px;min-height:36px}
+  .kt-map-room-btn.kt-map-room-btn--twoline{padding:6px 12px;min-height:36px}
 }
 .kt-map-room-lead{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
 .kt-map-room-lead polyline{fill:none;stroke:#C99200;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}

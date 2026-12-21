@@ -463,6 +463,9 @@
       parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
   }
   var MAP_ROOM_BTN_TEXT = 'Информация по помещению';
+  var MAP_ROOM_BTN_LINE1 = 'Информация';
+  var MAP_ROOM_BTN_LINE2 = 'по помещению';
+  var MAP_ROOM_BTN_LINES = [MAP_ROOM_BTN_LINE1, MAP_ROOM_BTN_LINE2];
   function mapRoomBtnLetterSpacingPx(fs) {
     if (!mapRoomBtn) return 0.02 * fs;
     var ls = getComputedStyle(mapRoomBtn).letterSpacing;
@@ -470,27 +473,78 @@
     if (String(ls).indexOf('em') >= 0) return parseFloat(ls) * fs;
     return parseFloat(ls) || 0;
   }
-  function measureInsideBtnTextPx(fs) {
+  function measureMapRoomBtnLinePx(fs, lineText) {
     if (!_insideBtnMeasureCtx) {
       var c = document.createElement('canvas');
       _insideBtnMeasureCtx = c.getContext('2d');
     }
     var fam = mapRoomBtn ? getComputedStyle(mapRoomBtn).fontFamily : 'system-ui,sans-serif';
     _insideBtnMeasureCtx.font = '700 ' + fs + 'px ' + fam;
-    var base = _insideBtnMeasureCtx.measureText(MAP_ROOM_BTN_TEXT).width;
-    var n = MAP_ROOM_BTN_TEXT.length;
+    var base = _insideBtnMeasureCtx.measureText(lineText).width;
+    var n = lineText.length;
     return base + mapRoomBtnLetterSpacingPx(fs) * Math.max(0, n - 1);
   }
-  function measureMapRoomBtnTextPx(fs) {
-    return measureInsideBtnTextPx(fs);
+  function measureMapRoomBtnTwoLineTextPx(fs) {
+    var w = 0;
+    for (var i = 0; i < MAP_ROOM_BTN_LINES.length; i++) {
+      w = Math.max(w, measureMapRoomBtnLinePx(fs, MAP_ROOM_BTN_LINES[i]));
+    }
+    return w;
   }
-  function calloutBtnHorizMinPad() { return mob() ? 10 : 12; }
+  function mapRoomBtnTwoLineDomMetrics(fs) {
+    if (!mapRoomBtn) return null;
+    ensureMapRoomBtnTwoLineMarkup();
+    mapRoomBtn.style.fontSize = fs + 'px';
+    mapRoomBtn.classList.add('kt-map-room-btn--twoline');
+    mapRoomBtn.classList.remove('kt-map-room-btn--wrap');
+    var lines = mapRoomBtn.querySelectorAll('.kt-map-room-btn__ln');
+    if (!lines.length) return null;
+    var textW = 0;
+    for (var j = 0; j < lines.length; j++) {
+      textW = Math.max(textW, lines[j].getBoundingClientRect().width);
+    }
+    var cs = getComputedStyle(mapRoomBtn);
+    var borderH = parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+    var padT = parseFloat(cs.paddingTop);
+    var padB = parseFloat(cs.paddingBottom);
+    var lineH = fs * 1.12;
+    var textBlockH = lineH * MAP_ROOM_BTN_LINES.length;
+    return {
+      textW: textW,
+      btnH: Math.ceil(padT + padB + borderH + textBlockH)
+    };
+  }
+  function ensureMapRoomBtnTwoLineMarkup() {
+    if (!mapRoomBtn) return;
+    if (mapRoomBtn.querySelector('.kt-map-room-btn__ln')) return;
+    mapRoomBtn.innerHTML =
+      '<span class="kt-map-room-btn__ln">' + MAP_ROOM_BTN_LINE1 + '</span>' +
+      '<span class="kt-map-room-btn__ln">' + MAP_ROOM_BTN_LINE2 + '</span>';
+    mapRoomBtn.classList.add('kt-map-room-btn--twoline');
+  }
+  function calloutBtnHorizMinPad() { return mob() ? 12 : 14; }
+  function mapRoomBtnVertMetrics(fs, cs) {
+    var borderV = parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+    var padT = parseFloat(cs.paddingTop);
+    var padB = parseFloat(cs.paddingBottom);
+    var lineH = fs * 1.12;
+    var textBlockH = lineH * MAP_ROOM_BTN_LINES.length;
+    var btnH = Math.ceil(padT + padB + borderV + textBlockH);
+    if (mob()) btnH = Math.max(36, btnH);
+    return { btnH: btnH };
+  }
   function calloutBtnMetrics() {
     var fs = mob() ? 12 : 13;
     if (!mapRoomBtn) {
-      return { fs: fs, btnW: mob() ? 186 : 192, btnH: mob() ? 40 : 26 };
+      return { fs: fs, btnW: mob() ? 120 : 128, btnH: mob() ? 40 : 38, twoLine: true };
+    }
+    ensureMapRoomBtnTwoLineMarkup();
+    if (!mapRoomBtn.hidden) {
+      mapRoomBtn.style.width = '';
+      mapRoomBtn.style.height = '';
     }
     mapRoomBtn.style.fontSize = fs + 'px';
+    mapRoomBtn.classList.add('kt-map-room-btn--twoline');
     mapRoomBtn.classList.remove('kt-map-room-btn--wrap');
     var cs = getComputedStyle(mapRoomBtn);
     var border = parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
@@ -499,10 +553,14 @@
     var minSide = calloutBtnHorizMinPad();
     var sideL = Math.max(minSide, padL);
     var sideR = Math.max(minSide, padR);
-    var textW = measureMapRoomBtnTextPx(fs);
+    var domM = mapRoomBtnTwoLineDomMetrics(fs);
+    var canvasW = measureMapRoomBtnTwoLineTextPx(fs);
+    var domW = domM && domM.textW > 0 ? domM.textW : 0;
+    var textW = Math.max(canvasW, domW);
     var btnW = Math.ceil(textW + border + sideL + sideR);
-    var btnH = mob() ? 40 : Math.max(26, fs + 10);
-    return { fs: fs, btnW: btnW, btnH: btnH };
+    var vert = mapRoomBtnVertMetrics(fs, cs);
+    var btnH = domM && domM.btnH > 0 ? Math.max(vert.btnH, domM.btnH) : vert.btnH;
+    return { fs: fs, btnW: btnW, btnH: btnH, twoLine: true };
   }
   function calloutBtnRectFromCenter(cx, cy, cm) {
     var rect = clampBtnRect(cx, cy, cm.btnW, cm.btnH);
@@ -512,26 +570,30 @@
     var roomW = Math.max(0, roomBox.w);
     var fsMin = 12, fsMax = mob() ? 14 : 16;
     var minSide = calloutBtnHorizMinPad();
+    ensureMapRoomBtnTwoLineMarkup();
     var cs = mapRoomBtn ? getComputedStyle(mapRoomBtn) : null;
     var border = cs ? parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth) : 3;
-    var fs = fsMin, wrap = false, btnW = roomW;
+    var fs = fsMin, btnW = roomW;
+    var needWMin = Math.ceil(measureMapRoomBtnTwoLineTextPx(fsMin)) + border + minSide * 2;
+    var fitsText = needWMin <= roomW + 0.5;
     for (var tryFs = fsMax; tryFs >= fsMin; tryFs--) {
-      var tw = measureMapRoomBtnTextPx(tryFs);
+      var tw = measureMapRoomBtnTwoLineTextPx(tryFs);
       var needW = Math.ceil(tw) + border + minSide * 2;
       if (needW <= roomW + 0.5) {
         fs = tryFs;
-        wrap = false;
         btnW = needW;
         break;
       }
     }
-    if (measureMapRoomBtnTextPx(fsMin) + border + minSide * 2 > roomW + 0.5) {
-      wrap = true;
+    if (!fitsText) {
       fs = fsMin;
       btnW = roomW;
     }
-    var btnH = wrap ? Math.max(mob() ? 38 : 34, fs * 2 + 8) : Math.max(mob() ? 36 : 26, fs + 10);
-    return { fs: fs, wrap: wrap, btnH: btnH, btnW: btnW };
+    mapRoomBtn.style.fontSize = fs + 'px';
+    var vert = cs ? mapRoomBtnVertMetrics(fs, cs) : { btnH: Math.max(mob() ? 38 : 34, fs * 2 + 12) };
+    var domM = mapRoomBtnTwoLineDomMetrics(fs);
+    var btnH = domM && domM.btnH > 0 ? Math.max(vert.btnH, domM.btnH) : vert.btnH;
+    return { fs: fs, twoLine: true, btnH: btnH, btnW: btnW, fitsText: fitsText, needW: needWMin };
   }
   function hideMapRoomBtn() {
     if (mapRoomUi) mapRoomUi.hidden = true;
@@ -540,26 +602,31 @@
     if (mapRoomBtn) {
       mapRoomBtn.style.fontSize = '';
       mapRoomBtn.classList.remove('kt-map-room-btn--wrap');
+      ensureMapRoomBtnTwoLineMarkup();
     }
     window.KartaAPI._mapRoomState = { visible: false };
   }
   function applyMapRoomBtnLayout(rect, mode, leadX, leadY, r, leadHalfW, leadHalfH, leadAtCenter) {
     if (!mapRoomUi || !mapRoomBtn) return;
     mapRoomBtn.href = pomHref(r);
+    ensureMapRoomBtnTwoLineMarkup();
     mapRoomBtn.setAttribute('aria-label', 'Информация по помещению ' + roomTitle(r));
+    mapRoomBtn.setAttribute('title', MAP_ROOM_BTN_TEXT);
     mapRoomUi.classList.toggle('kt-map-room-ui--callout', mode === 'callout');
     mapRoomUi.classList.toggle('kt-map-room-ui--inside', mode === 'inside');
-    var btnTypo = { fontSizePx: 0, textLines: 1 };
+    var btnTypo = { fontSizePx: 0, textLines: 2 };
+    mapRoomBtn.classList.add('kt-map-room-btn--twoline');
+    mapRoomBtn.classList.remove('kt-map-room-btn--wrap');
     if (mode === 'inside') {
       var cmIn = insideBtnMetrics({ w: rect.w, h: rect.h });
       mapRoomBtn.style.fontSize = cmIn.fs + 'px';
-      mapRoomBtn.classList.toggle('kt-map-room-btn--wrap', cmIn.wrap);
       btnTypo.fontSizePx = cmIn.fs;
-      btnTypo.textLines = cmIn.wrap ? 2 : 1;
+      btnTypo.textLines = 2;
     } else {
+      mapRoomBtn.style.width = '';
+      mapRoomBtn.style.height = '';
       var cmOut = calloutBtnMetrics();
       mapRoomBtn.style.fontSize = cmOut.fs + 'px';
-      mapRoomBtn.classList.remove('kt-map-room-btn--wrap');
       if (Math.abs(rect.w - cmOut.btnW) > 0.5 || Math.abs(rect.h - cmOut.btnH) > 0.5) {
         var keepCx = rect.cx, keepCy = rect.cy;
         rect = calloutBtnRectFromCenter(keepCx, keepCy, cmOut);
@@ -568,7 +635,7 @@
         rect.h = cmOut.btnH;
       }
       btnTypo.fontSizePx = cmOut.fs;
-      btnTypo.textLines = 1;
+      btnTypo.textLines = 2;
     }
     mapRoomBtn.style.left = rect.x + 'px';
     mapRoomBtn.style.top = rect.y + 'px';
@@ -647,7 +714,7 @@
     var btnH = insideProbe.btnH;
     var btnW = insideProbe.btnW;
     var inside = wm.w >= 62 && wm.h >= 36;
-    if (inside && (btnW < 56 || box.h < btnH + 4)) inside = false;
+    if (inside && (btnW < 56 || box.h < btnH + 4 || !insideProbe.fitsText)) inside = false;
     var mode = inside ? 'inside' : 'callout';
     var rect;
     if (mode === 'inside') {
