@@ -462,6 +462,14 @@
     return parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) +
       parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
   }
+  var MAP_ROOM_BTN_TEXT = 'Информация по помещению';
+  function mapRoomBtnLetterSpacingPx(fs) {
+    if (!mapRoomBtn) return 0.02 * fs;
+    var ls = getComputedStyle(mapRoomBtn).letterSpacing;
+    if (!ls || ls === 'normal') return 0.02 * fs;
+    if (String(ls).indexOf('em') >= 0) return parseFloat(ls) * fs;
+    return parseFloat(ls) || 0;
+  }
   function measureInsideBtnTextPx(fs) {
     if (!_insideBtnMeasureCtx) {
       var c = document.createElement('canvas');
@@ -469,23 +477,55 @@
     }
     var fam = mapRoomBtn ? getComputedStyle(mapRoomBtn).fontFamily : 'system-ui,sans-serif';
     _insideBtnMeasureCtx.font = '700 ' + fs + 'px ' + fam;
-    return _insideBtnMeasureCtx.measureText('Информация по помещению').width;
+    var base = _insideBtnMeasureCtx.measureText(MAP_ROOM_BTN_TEXT).width;
+    var n = MAP_ROOM_BTN_TEXT.length;
+    return base + mapRoomBtnLetterSpacingPx(fs) * Math.max(0, n - 1);
+  }
+  function measureMapRoomBtnTextPx(fs) {
+    return measureInsideBtnTextPx(fs);
+  }
+  function calloutBtnHorizMinPad() { return mob() ? 10 : 12; }
+  function calloutBtnMetrics() {
+    var fs = mob() ? 12 : 13;
+    if (!mapRoomBtn) {
+      return { fs: fs, btnW: mob() ? 186 : 192, btnH: mob() ? 40 : 26 };
+    }
+    mapRoomBtn.style.fontSize = fs + 'px';
+    mapRoomBtn.classList.remove('kt-map-room-btn--wrap');
+    var cs = getComputedStyle(mapRoomBtn);
+    var border = parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+    var padL = parseFloat(cs.paddingLeft);
+    var padR = parseFloat(cs.paddingRight);
+    var minSide = calloutBtnHorizMinPad();
+    var sideL = Math.max(minSide, padL);
+    var sideR = Math.max(minSide, padR);
+    var textW = measureMapRoomBtnTextPx(fs);
+    var btnW = Math.ceil(textW + border + sideL + sideR);
+    var btnH = mob() ? 40 : Math.max(26, fs + 10);
+    return { fs: fs, btnW: btnW, btnH: btnH };
+  }
+  function calloutBtnRectFromCenter(cx, cy, cm) {
+    var rect = clampBtnRect(cx, cy, cm.btnW, cm.btnH);
+    return rect;
   }
   function insideBtnMetrics(roomBox) {
     var roomW = Math.max(0, roomBox.w);
     var fsMin = 12, fsMax = mob() ? 14 : 16;
-    var hPad = insideBtnHorizPad();
+    var minSide = calloutBtnHorizMinPad();
+    var cs = mapRoomBtn ? getComputedStyle(mapRoomBtn) : null;
+    var border = cs ? parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth) : 3;
     var fs = fsMin, wrap = false, btnW = roomW;
     for (var tryFs = fsMax; tryFs >= fsMin; tryFs--) {
-      var tw = measureInsideBtnTextPx(tryFs);
-      if (tw + hPad <= roomW + 0.5) {
+      var tw = measureMapRoomBtnTextPx(tryFs);
+      var needW = Math.ceil(tw) + border + minSide * 2;
+      if (needW <= roomW + 0.5) {
         fs = tryFs;
         wrap = false;
-        btnW = Math.min(roomW, Math.ceil(tw) + hPad);
+        btnW = needW;
         break;
       }
     }
-    if (measureInsideBtnTextPx(fsMin) + hPad > roomW + 0.5) {
+    if (measureMapRoomBtnTextPx(fsMin) + border + minSide * 2 > roomW + 0.5) {
       wrap = true;
       fs = fsMin;
       btnW = roomW;
@@ -507,12 +547,37 @@
     if (!mapRoomUi || !mapRoomBtn) return;
     mapRoomBtn.href = pomHref(r);
     mapRoomBtn.setAttribute('aria-label', 'Информация по помещению ' + roomTitle(r));
+    mapRoomUi.classList.toggle('kt-map-room-ui--callout', mode === 'callout');
+    mapRoomUi.classList.toggle('kt-map-room-ui--inside', mode === 'inside');
+    var btnTypo = { fontSizePx: 0, textLines: 1 };
+    if (mode === 'inside') {
+      var cmIn = insideBtnMetrics({ w: rect.w, h: rect.h });
+      mapRoomBtn.style.fontSize = cmIn.fs + 'px';
+      mapRoomBtn.classList.toggle('kt-map-room-btn--wrap', cmIn.wrap);
+      btnTypo.fontSizePx = cmIn.fs;
+      btnTypo.textLines = cmIn.wrap ? 2 : 1;
+    } else {
+      var cmOut = calloutBtnMetrics();
+      mapRoomBtn.style.fontSize = cmOut.fs + 'px';
+      mapRoomBtn.classList.remove('kt-map-room-btn--wrap');
+      if (Math.abs(rect.w - cmOut.btnW) > 0.5 || Math.abs(rect.h - cmOut.btnH) > 0.5) {
+        var keepCx = rect.cx, keepCy = rect.cy;
+        rect = calloutBtnRectFromCenter(keepCx, keepCy, cmOut);
+      } else {
+        rect.w = cmOut.btnW;
+        rect.h = cmOut.btnH;
+      }
+      btnTypo.fontSizePx = cmOut.fs;
+      btnTypo.textLines = 1;
+    }
     mapRoomBtn.style.left = rect.x + 'px';
     mapRoomBtn.style.top = rect.y + 'px';
     mapRoomBtn.style.width = rect.w + 'px';
     mapRoomBtn.style.height = rect.h + 'px';
-    mapRoomUi.classList.toggle('kt-map-room-ui--callout', mode === 'callout');
-    mapRoomUi.classList.toggle('kt-map-room-ui--inside', mode === 'inside');
+    if (mode === 'callout' && leadAtCenter && window.KartaAPI.is3d() && window.Karta3D && window.Karta3D.measureRoomRoofCenter) {
+      var rf = window.Karta3D.measureRoomRoofCenter(r.id || selected);
+      if (rf) { leadX = rf.x; leadY = rf.y; }
+    }
     if (mode === 'callout' && mapRoomLeadLine && mapRoomLead) {
       var vb = vpRect();
       var vw = Math.max(1, Math.round(vb.width)), vh = Math.max(1, Math.round(vb.height));
@@ -555,19 +620,6 @@
       var btnHalf = aabbRayExtent(rect.w / 2, rect.h / 2, toRoomX / tln, toRoomY / tln);
       leadInfo.calloutGap = Math.round(Math.max(0, tln - edgeD - btnHalf - 1.5));
     }
-    var btnTypo = { fontSizePx: 0, textLines: 1 };
-    if (mode === 'inside') {
-      var cm = insideBtnMetrics({ w: rect.w, h: rect.h });
-      mapRoomBtn.style.fontSize = cm.fs + 'px';
-      mapRoomBtn.classList.toggle('kt-map-room-btn--wrap', cm.wrap);
-      btnTypo.fontSizePx = cm.fs;
-      btnTypo.textLines = cm.wrap ? 2 : 1;
-    } else {
-      mapRoomBtn.style.fontSize = mob() ? '12px' : '13px';
-      mapRoomBtn.classList.remove('kt-map-room-btn--wrap');
-      btnTypo.fontSizePx = mob() ? 12 : 13;
-      btnTypo.textLines = 1;
-    }
     window.KartaAPI._mapRoomState = Object.assign({ visible: true, href: mapRoomBtn.href, mode: mode }, leadInfo, btnTypo);
   }
   function clampBtnInsideBox(cx, cy, bw, bh, box) {
@@ -606,8 +658,9 @@
       if (!rectInsideScreenBox(rect, box, 2)) mode = 'callout';
     }
     if (mode === 'callout') {
-      var btnW = mob() ? 168 : 142;
-      btnH = mob() ? 40 : 26;
+      var cm2d = calloutBtnMetrics();
+      btnW = cm2d.btnW;
+      btnH = cm2d.btnH;
       rect = placeCalloutNear(box.cx, box.cy, rhw, rhh, btnW, btnH).rect;
     }
     applyMapRoomBtnLayout(rect, mode, box.cx, box.cy, r, rhw, rhh);
@@ -621,10 +674,13 @@
     }
     if (!m && !roof) { hideMapRoomBtn(); return; }
     var rcx = roof ? roof.x : m.cx, rcy = roof ? roof.y : m.cy;
-    var btnW = mob() ? 168 : 142;
-    var btnH = mob() ? 40 : 26;
-    var rhw = Math.min(Math.max(6, m ? m.halfW : 18), 56);
-    var rhh = Math.min(Math.max(5, m ? m.halfH : 12), 42);
+    var cm3d = calloutBtnMetrics();
+    var btnW = cm3d.btnW;
+    var btnH = cm3d.btnH;
+    var screenH = m ? Math.max(m.halfW, m.halfH) : 24;
+    var placeCap = screenH > 90 ? 36 : 56;
+    var rhw = Math.min(Math.max(6, m ? m.halfW : 18), placeCap);
+    var rhh = Math.min(Math.max(5, m ? m.halfH : 12), Math.min(42, placeCap));
     var po = placeCalloutNear3d(rcx, rcy, rhw, rhh, btnW, btnH);
     applyMapRoomBtnLayout(po.rect, 'callout', rcx, rcy, r, rhw, rhh, true);
   }
@@ -737,6 +793,9 @@
   window.KartaAPI.getMapRoomBtnState = function () {
     return window.KartaAPI._mapRoomState || { visible: false };
   };
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { updateMapRoomBtn(); }).catch(function () { /* noop */ });
+  }
 
   /* ---------- этажи ---------- */
   function fetchText(url) {

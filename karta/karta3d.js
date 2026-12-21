@@ -138,7 +138,10 @@ export function initKarta3D(opts) {
   canvas.addEventListener('contextmenu', (e) => { if (active) e.preventDefault(); });
   controls.minPolarAngle = 0.05;
   controls.maxPolarAngle = (75 * Math.PI) / 180;
-  controls.addEventListener('change', () => { needsRender = true; });
+  controls.addEventListener('change', () => {
+    needsRender = true;
+    if (active && api.updateMapRoomBtn) api.updateMapRoomBtn();
+  });
 
   function syncZoomLimits() {
     const d = fitDist();
